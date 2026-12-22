@@ -167,7 +167,7 @@ export function EstimatePartsGrid({
         calculate: (row) => row.quantity * row.unitPrice,
         render: (value) => {
           const num = typeof value === 'number' ? value : 0
-          return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          return num.toLocaleString('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
         },
       },
     ]
@@ -186,10 +186,10 @@ export function EstimatePartsGrid({
         precision: 2,
         render: (value, row) => {
           if (row.status === 'rejected') {
-            return <span className="text-red-500 line-through">{row.originalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>
+            return <span className="text-red-500 line-through">{row.originalAmount.toLocaleString('pt-AO', { minimumFractionDigits: 2 })}</span>
           }
           const num = value !== null && value !== undefined ? (value as number) : row.originalAmount
-          return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          return num.toLocaleString('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
         },
       })
 

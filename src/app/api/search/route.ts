@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
       const tenant = await db.query.tenants.findFirst({
         where: eq(tenants.id, session.user.tenantId),
       })
-      const tenantCurrency = tenant?.currency || 'LKR'
+      const tenantCurrency = tenant?.currency || 'AOA'
 
       // Search customers (RLS scopes)
       const customerResults = await db

@@ -88,11 +88,11 @@ export function RevisionComparisonModal({ isOpen, onClose, revisions, estimateId
 
   const formatCurrency = (value: unknown) => {
     const num = parseFloat(String(value || 0))
-    return `LKR ${num.toLocaleString('en-US', { minimumFractionDigits: 2 })}`
+    return `Kz ${num.toLocaleString('pt-AO', { minimumFractionDigits: 2 })}`
   }
 
   const formatDate = (dateStr: string) => {
-    return new Date(dateStr).toLocaleString('en-US', {
+    return new Date(dateStr).toLocaleString('pt-AO', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',

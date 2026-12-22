@@ -248,7 +248,7 @@ export function SupplierFormModal({
                           ? 'text-green-600 dark:text-green-400'
                           : 'text-gray-600 dark:text-gray-400'
                     }`}>
-                      LKR {parseFloat(editSupplier.balance).toLocaleString()}
+                      Kz {parseFloat(editSupplier.balance).toLocaleString()}
                     </span>
                   </div>
                   {parseFloat(editSupplier.balance) < 0 && (
@@ -319,7 +319,7 @@ export function SupplierFormModal({
           {activeTab === 'billing' && (
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium mb-1 dark:text-gray-200">Tax ID / VAT Number</label>
+                <label className="block text-sm font-medium mb-1 dark:text-gray-200">NIF / Número de IVA</label>
                 <input
                   type="text"
                   value={formData.taxId}

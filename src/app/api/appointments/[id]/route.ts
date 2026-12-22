@@ -17,7 +17,7 @@ function isDateTimeInPast(dateStr: string, timeStr: string, timezone: string): b
   const [year, month, day] = dateStr.split('-').map(Number)
   const [hours, minutes] = timeStr.split(':').map(Number)
 
-  const formatter = new Intl.DateTimeFormat('en-US', {
+  const formatter = new Intl.DateTimeFormat('pt-AO', {
     timeZone: timezone,
     year: 'numeric', month: '2-digit', day: '2-digit',
     hour: '2-digit', minute: '2-digit', second: '2-digit',
@@ -263,7 +263,7 @@ export async function PUT(
       where: eq(tenants.id, session.user.tenantId),
       columns: { timezone: true },
     })
-    const timezone = tenant?.timezone || 'Asia/Colombo'
+    const timezone = tenant?.timezone || 'Africa/Luanda'
 
     // Optimistic locking
     if (expectedUpdatedAt) {

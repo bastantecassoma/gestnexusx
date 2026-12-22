@@ -157,7 +157,7 @@ function EditableCell<T extends Record<string, unknown>>({
       )}>
         {column.render ? column.render(displayValue, row, rowIndex) : (
           column.type === 'readonly' && typeof displayValue === 'number'
-            ? displayValue.toLocaleString('en-US', { minimumFractionDigits: column.precision || 2, maximumFractionDigits: column.precision || 2 })
+            ? displayValue.toLocaleString('pt-AO', { minimumFractionDigits: column.precision || 2, maximumFractionDigits: column.precision || 2 })
             : String(displayValue ?? '')
         )}
       </div>
@@ -261,8 +261,8 @@ function EditableCell<T extends Record<string, unknown>>({
           onClick={!disabled && column.editable !== false ? onStartEdit : undefined}
         >
           {column.type === 'currency'
-            ? numValue.toLocaleString('en-US', { minimumFractionDigits: column.precision || 2, maximumFractionDigits: column.precision || 2 })
-            : numValue.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: column.precision || 3 })
+            ? numValue.toLocaleString('pt-AO', { minimumFractionDigits: column.precision || 2, maximumFractionDigits: column.precision || 2 })
+            : numValue.toLocaleString('pt-AO', { minimumFractionDigits: 0, maximumFractionDigits: column.precision || 3 })
           }
         </div>
       )
@@ -847,7 +847,7 @@ export function EditableGrid<T extends Record<string, unknown>>({
                       {totalConfig ? (
                         totalValue !== undefined ? (
                           col.type === 'currency' || col.type === 'number'
-                            ? totalValue.toLocaleString('en-US', { minimumFractionDigits: col.precision || 2, maximumFractionDigits: col.precision || 2 })
+                            ? totalValue.toLocaleString('pt-AO', { minimumFractionDigits: col.precision || 2, maximumFractionDigits: col.precision || 2 })
                             : totalValue
                         ) : (totalConfig.label || '')
                       ) : ''}

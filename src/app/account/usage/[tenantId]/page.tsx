@@ -109,7 +109,7 @@ function formatBytes(bytes: number): string {
 }
 
 function formatDate(date: string): string {
-  return new Date(date).toLocaleDateString('en-US', {
+  return new Date(date).toLocaleDateString('pt-AO', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -120,7 +120,7 @@ function formatDate(date: string): string {
 
 function shortDate(date: string): string {
   if (!date) return '-'
-  return new Date(date).toLocaleDateString('en-US', {
+  return new Date(date).toLocaleDateString('pt-AO', {
     month: 'short',
     day: 'numeric',
     year: 'numeric',

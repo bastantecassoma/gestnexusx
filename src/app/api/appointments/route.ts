@@ -20,7 +20,7 @@ function isDateTimeInPast(dateStr: string, timeStr: string, timezone: string): b
 
   // Use Intl.DateTimeFormat to get the UTC offset for the tenant's timezone
   // Create a date in the tenant's local time, then compare with current time
-  const formatter = new Intl.DateTimeFormat('en-US', {
+  const formatter = new Intl.DateTimeFormat('pt-AO', {
     timeZone: timezone,
     year: 'numeric', month: '2-digit', day: '2-digit',
     hour: '2-digit', minute: '2-digit', second: '2-digit',
@@ -218,7 +218,7 @@ export async function POST(request: NextRequest) {
       where: eq(tenants.id, session.user.tenantId),
       columns: { timezone: true },
     })
-    const timezone = tenant?.timezone || 'Asia/Colombo'
+    const timezone = tenant?.timezone || 'Africa/Luanda'
 
     // Issue #23: Notes are optional - validate date not in the past
     if (isDateTimeInPast(scheduledDate, scheduledTime, timezone)) {

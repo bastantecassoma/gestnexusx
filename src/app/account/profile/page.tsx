@@ -603,7 +603,7 @@ export default function ProfilePage() {
               </div>
               <span className="text-gray-900 dark:text-white font-medium">
                 {profile?.createdAt
-                  ? new Date(profile.createdAt).toLocaleDateString('en-US', {
+                  ? new Date(profile.createdAt).toLocaleDateString('pt-AO', {
                       year: 'numeric',
                       month: 'long',
                       day: 'numeric',

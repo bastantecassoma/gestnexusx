@@ -74,8 +74,8 @@ export function calculateVariance(
  * Format currency for display within POS calculations module.
  * For general use, prefer `formatCurrency` from `@/lib/utils/currency`.
  */
-function formatPOSCurrency(amount: number, currency: string = 'LKR'): string {
-  return new Intl.NumberFormat('en-US', {
+function formatPOSCurrency(amount: number, currency: string = 'AOA'): string {
+  return new Intl.NumberFormat('pt-AO', {
     style: 'currency',
     currency,
     minimumFractionDigits: 2,

@@ -393,8 +393,8 @@ export default function SubscriptionsPage() {
                       <p className="text-gray-900 dark:text-white">{sub.tier?.displayName || sub.tier?.name || 'N/A'}</p>
                       <p className="text-sm text-gray-500 dark:text-gray-400">
                         {sub.subscribedPriceMonthly
-                          ? `${formatCurrencyWithSymbol(Number(sub.subscribedPriceMonthly), 'LKR')}/mo`
-                          : sub.tier?.priceMonthly ? `${formatCurrencyWithSymbol(Number(sub.tier.priceMonthly), 'LKR')}/mo` : ''}
+                          ? `${formatCurrencyWithSymbol(Number(sub.subscribedPriceMonthly), 'Kz')}/mo`
+                          : sub.tier?.priceMonthly ? `${formatCurrencyWithSymbol(Number(sub.tier.priceMonthly), 'Kz')}/mo` : ''}
                       </p>
                       {sub.subscribedPriceMonthly && sub.tier?.priceMonthly && Number(sub.subscribedPriceMonthly) !== Number(sub.tier.priceMonthly) && (
                         <span className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-medium rounded bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 mt-1">

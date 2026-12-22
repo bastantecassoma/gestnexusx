@@ -30,30 +30,30 @@ function ResetPasswordForm() {
 
         <div className="w-full max-w-md relative z-10">
           <div className="flex items-center justify-center mb-8">
-            <Logo variant="full" size={44} subtitle="Point of Sale System" />
+            <Logo variant="full" size={44} subtitle="Sistema de Ponto de Venda" />
           </div>
 
           <div className="glass-card-v2 rounded-2xl p-8 text-center">
             <div className="mx-auto w-16 h-16 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center mb-6">
               <AlertTriangle className="text-amber-400" size={32} />
             </div>
-            <h2 className="text-2xl font-extrabold text-white mb-2">Invalid Reset Link</h2>
+            <h2 className="text-2xl font-extrabold text-white mb-2">Link de redefinição inválido</h2>
             <p className="text-zinc-400 mb-6">
-              This password reset link is invalid or has been used. Please request a new one.
+              Este link de redefinição de senha é inválido ou já foi utilizado. Solicite um novo.
             </p>
             <div className="space-y-3">
               <Link
                 href="/forgot-password"
                 className="w-full py-3 px-4 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white font-semibold rounded-md transition-all shadow-lg shadow-emerald-600/25 hover:shadow-emerald-600/40 flex items-center justify-center gap-2"
               >
-                Request New Reset Link
+                Solicitar Novo Link
               </Link>
               <Link
                 href="/login"
                 className="w-full py-3 px-4 bg-white/5 border border-white/10 hover:bg-white/10 text-white font-semibold rounded-md transition-all flex items-center justify-center gap-2"
               >
                 <ArrowLeft size={18} />
-                Back to Sign In
+                Voltar ao login
               </Link>
             </div>
           </div>
@@ -68,12 +68,12 @@ function ResetPasswordForm() {
 
     // Client-side validation
     if (newPassword.length < 8) {
-      setError('Password must be at least 8 characters long.')
+      setError('Senha must be at least 8 characters long.')
       return
     }
 
     if (newPassword !== confirmPassword) {
-      setError('Passwords do not match.')
+      setError('As senhas não coincidem.')
       return
     }
 
@@ -96,7 +96,7 @@ function ResetPasswordForm() {
 
       setSuccess(true)
     } catch {
-      setError('An error occurred. Please try again.')
+      setError('Ocorreu um erro. Tente novamente.')
     } finally {
       setLoading(false)
     }
@@ -111,7 +111,7 @@ function ResetPasswordForm() {
       <div className="w-full max-w-md relative z-10">
         {/* Logo */}
         <div className="flex items-center justify-center mb-8">
-          <Logo variant="full" size={44} subtitle="Point of Sale System" />
+          <Logo variant="full" size={44} subtitle="Sistema de Ponto de Venda" />
         </div>
 
         {/* Form card */}
@@ -122,24 +122,24 @@ function ResetPasswordForm() {
               <div className="mx-auto w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mb-6">
                 <CheckCircle className="text-emerald-400" size={32} />
               </div>
-              <h2 className="text-2xl font-extrabold text-white mb-2">Password reset!</h2>
+              <h2 className="text-2xl font-extrabold text-white mb-2">Senha redefinida!</h2>
               <p className="text-zinc-400 mb-8">
-                Your password has been successfully reset. You can now sign in with your new password.
+                A sua senha foi redefiniada com sucesso. Pode entrar com a nova senha.
               </p>
               <Link
                 href="/login"
                 className="w-full py-3 px-4 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white font-semibold rounded-md transition-all shadow-lg shadow-emerald-600/25 hover:shadow-emerald-600/40 flex items-center justify-center gap-2"
               >
-                Sign In
+                Entrar
               </Link>
             </div>
           ) : (
             /* Form state */
             <>
               <div className="text-center mb-8">
-                <h2 className="text-2xl font-extrabold text-white">Set new password</h2>
+                <h2 className="text-2xl font-extrabold text-white">Defina a nova senha</h2>
                 <p className="text-zinc-500 mt-1">
-                  Enter your new password below. Must be at least 8 characters.
+                  Introduza a nova senha abaixo. Deve ter pelo menos 8 caracteres.
                 </p>
               </div>
 
@@ -152,7 +152,7 @@ function ResetPasswordForm() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
                   <label htmlFor="newPassword" className="block text-sm font-medium text-zinc-300 mb-2">
-                    New Password
+                    Nova Senha
                   </label>
                   <div className="relative">
                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" size={18} />
@@ -160,7 +160,7 @@ function ResetPasswordForm() {
                       id="newPassword"
                       name="newPassword"
                       type={showPassword ? 'text' : 'password'}
-                      placeholder="Enter new password"
+                      placeholder="Introduza a nova senha"
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       required
@@ -183,7 +183,7 @@ function ResetPasswordForm() {
 
                 <div>
                   <label htmlFor="confirmPassword" className="block text-sm font-medium text-zinc-300 mb-2">
-                    Confirm Password
+                    Confirmar Senha
                   </label>
                   <div className="relative">
                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" size={18} />
@@ -191,7 +191,7 @@ function ResetPasswordForm() {
                       id="confirmPassword"
                       name="confirmPassword"
                       type={showConfirmPassword ? 'text' : 'password'}
-                      placeholder="Confirm new password"
+                      placeholder="Confirme a nova senha"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       required
@@ -207,7 +207,7 @@ function ResetPasswordForm() {
                     </button>
                   </div>
                   {confirmPassword.length > 0 && newPassword !== confirmPassword && (
-                    <p className="text-red-400 text-xs mt-1.5">Passwords do not match</p>
+                    <p className="text-red-400 text-xs mt-1.5">As senhas não coincidem</p>
                   )}
                 </div>
 
@@ -222,7 +222,7 @@ function ResetPasswordForm() {
                       Resetting...
                     </>
                   ) : (
-                    'Reset Password'
+                    'Redefinir Senha'
                   )}
                 </button>
               </form>
@@ -230,7 +230,7 @@ function ResetPasswordForm() {
               <div className="mt-6 text-center">
                 <Link href="/login" className="text-emerald-400 hover:underline font-semibold inline-flex items-center gap-1.5">
                   <ArrowLeft size={16} />
-                  Back to Sign In
+                  Voltar ao login
                 </Link>
               </div>
             </>
@@ -240,7 +240,7 @@ function ResetPasswordForm() {
         {/* Security badge */}
         <div className="mt-6 flex items-center justify-center gap-2 text-zinc-500">
           <ShieldCheck size={14} />
-          <span className="text-xs">Secure &amp; encrypted &middot; Enterprise security</span>
+          <span className="text-xs">Seguro e criptografado · Segurança empresarial</span>
         </div>
       </div>
     </div>
@@ -252,7 +252,7 @@ function ResetPasswordFallback() {
     <div className="min-h-screen flex items-center justify-center bg-[#09090b]">
       <div className="flex items-center gap-3">
         <Loader2 size={24} className="animate-spin text-emerald-500" />
-        <span className="text-zinc-400">Loading...</span>
+        <span className="text-zinc-400">A carregar...</span>
       </div>
     </div>
   )

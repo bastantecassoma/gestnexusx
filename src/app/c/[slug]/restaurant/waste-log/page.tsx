@@ -295,7 +295,7 @@ export default function WasteLogPage() {
   // ============================================
 
   function formatDateTime(dateString: string) {
-    return new Date(dateString).toLocaleString('en-US', {
+    return new Date(dateString).toLocaleString('pt-AO', {
       month: 'short',
       day: 'numeric',
       year: 'numeric',

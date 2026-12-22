@@ -162,7 +162,7 @@ function NewCompanyForm() {
   const [selectedTier, setSelectedTier] = useState('')
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly')
   const [accountCurrency, setAccountCurrency] = useState('USD')
-  const [tierCurrency, setTierCurrency] = useState('LKR')
+  const [tierCurrency, setTierCurrency] = useState('AOA')
   const [exchangeRate, setExchangeRate] = useState(1)
 
   const [step, setStep] = useState(0)
@@ -258,17 +258,17 @@ function NewCompanyForm() {
             setTiers(paidTiers)
             // Store the currency tiers are priced in
             if (paidTiers.length > 0) {
-              setTierCurrency(paidTiers[0].currency || 'LKR')
+              setTierCurrency(paidTiers[0].currency || 'AOA')
             }
           }
 
           if (walletRes.ok) {
             const walletData = await walletRes.json()
-            const userCurrency = walletData.currency || 'LKR'
+            const userCurrency = walletData.currency || 'AOA'
             setAccountCurrency(userCurrency)
 
             // Convert from tier currency to account currency
-            const baseCurrency = paidTiers.length > 0 ? (paidTiers[0].currency || 'LKR') : 'LKR'
+            const baseCurrency = paidTiers.length > 0 ? (paidTiers[0].currency || 'AOA') : 'AOA'
             if (userCurrency !== baseCurrency) {
               const rate = await getExchangeRate(baseCurrency, userCurrency)
               if (rate) {

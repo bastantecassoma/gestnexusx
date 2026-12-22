@@ -91,7 +91,7 @@ export default function PricingPage() {
           ...formData,
           priceMonthly: formData.priceMonthly ? parseFloat(formData.priceMonthly) : null,
           priceYearly: formData.priceYearly ? parseFloat(formData.priceYearly) : (formData.priceMonthly ? parseFloat(formData.priceMonthly) * 10 : null),
-          currency: 'LKR',
+          currency: 'AOA',
           maxUsers: null,
           maxSalesMonthly: null,
           maxDatabaseBytes: gbToBytes(formData.maxDatabaseGB),
@@ -151,7 +151,7 @@ export default function PricingPage() {
           displayName: editData.displayName,
           priceMonthly: editData.priceMonthly ? parseFloat(String(editData.priceMonthly)) : null,
           priceYearly: editData.priceYearly ? parseFloat(String(editData.priceYearly)) : null,
-          currency: 'LKR',
+          currency: 'AOA',
           maxDatabaseBytes: editData.maxDatabaseGB ? gbToBytes(String(editData.maxDatabaseGB)) : null,
           maxFileStorageBytes: editData.maxFileStorageGB ? gbToBytes(String(editData.maxFileStorageGB)) : null,
           sortOrder: editData.sortOrder,
@@ -212,7 +212,7 @@ export default function PricingPage() {
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
             Pricing Tiers
           </h1>
-          <p className="text-gray-500 dark:text-gray-400 mt-1">Manage subscription plans and storage limits (all prices in LKR)</p>
+          <p className="text-gray-500 dark:text-gray-400 mt-1">Manage subscription plans and storage limits (all prices in Kz)</p>
         </div>
         <button
           onClick={() => setShowForm(true)}
@@ -266,7 +266,7 @@ export default function PricingPage() {
             <div />
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Monthly Price (LKR)
+                Monthly Price (Kz)
               </label>
               <input
                 type="number"
@@ -279,7 +279,7 @@ export default function PricingPage() {
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Yearly Price (LKR)
+                Yearly Price (Kz)
               </label>
               <input
                 type="number"
@@ -345,10 +345,10 @@ export default function PricingPage() {
                 Plan
               </th>
               <th className="text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider px-6 py-3">
-                Monthly (LKR)
+                Monthly (Kz)
               </th>
               <th className="text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider px-6 py-3">
-                Yearly (LKR)
+                Yearly (Kz)
               </th>
               <th className="text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider px-6 py-3">
                 DB Storage

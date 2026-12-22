@@ -118,7 +118,7 @@ const emptyFormData: EmployeeFormData = {
 }
 
 function formatCurrency(value: string | number): string {
-  return new Intl.NumberFormat('en-US', { minimumFractionDigits: 2 }).format(Number(value))
+  return new Intl.NumberFormat('pt-AO', { minimumFractionDigits: 2 }).format(Number(value))
 }
 
 // ============================================
@@ -687,7 +687,7 @@ export default function EmployeesPage() {
 
           {/* Statutory IDs */}
           <FormSection title="Statutory IDs" columns={2}>
-            <FormField label="Tax ID">
+            <FormField label="NIF">
               <FormInput
                 value={formData.taxId}
                 onChange={(e) => updateForm('taxId', e.target.value)}
@@ -695,7 +695,7 @@ export default function EmployeesPage() {
               />
             </FormField>
 
-            <FormField label="Tax ID Type">
+            <FormField label="Tipo de NIF">
               <FormInput
                 value={formData.taxIdType}
                 onChange={(e) => updateForm('taxIdType', e.target.value)}

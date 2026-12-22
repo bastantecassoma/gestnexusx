@@ -17,7 +17,7 @@ import { StepPersonalInfo } from './_components/StepPersonalInfo'
 import { StepEmailVerification } from './_components/StepEmailVerification'
 import { StepPassword } from './_components/StepPassword'
 
-const stepLabels = ['Country', 'Details', 'Verify', 'Password']
+const stepLabels = ['País', 'Dados', 'Verificação', 'Senha']
 
 export default function RegisterClient() {
   const router = useRouter()
@@ -74,12 +74,12 @@ export default function RegisterClient() {
       const data = await res.json()
 
       if (!res.ok) {
-        throw new Error(data.error || 'Registration failed')
+        throw new Error(data.error || 'Falha no registro')
       }
 
       router.push('/login?registered=true')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Registration failed')
+      setError(err instanceof Error ? err.message : 'Falha no registro')
     } finally {
       setLoading(false)
     }
@@ -112,16 +112,16 @@ export default function RegisterClient() {
         {/* Content */}
         <div className="relative z-10 flex flex-col justify-between p-12 w-full">
           <div>
-            <Logo variant="full" size={44} subtitle="Point of Sale System" />
+            <Logo variant="full" size={44} subtitle="Sistema de Ponto de Venda" />
           </div>
 
           <div>
             <h2 className="text-4xl xl:text-5xl font-extrabold leading-tight text-white mb-4 tracking-tight">
-              Start your business<br />
-              journey <span className="bg-gradient-to-r from-amber-300 to-emerald-300 bg-clip-text text-transparent">today.</span>
+              Comece o seu negócio<br />
+              hoje <span className="bg-gradient-to-r from-amber-300 to-emerald-300 bg-clip-text text-transparent">.</span>
             </h2>
             <p className="text-lg text-emerald-200 mb-10 max-w-md">
-              Create your free account and add your first business in minutes.
+              Crie a sua conta gratuita e adicione a sua primeira empresa em minutos.
             </p>
 
             {/* App mockup preview */}
@@ -136,10 +136,10 @@ export default function RegisterClient() {
             {/* Benefits list */}
             <div className="space-y-3">
               {[
-                'All features included on every plan',
-                'Unlimited users — no per-user fees',
-                'AI-powered analytics & predictions',
-                'Enterprise-grade security',
+                'Todos os recursos incluídos em todos os planos',
+                'Utilizadores ilimitados — no per-user fees',
+                'Análises com IA e previsões inteligentes',
+                'Segurança de nível empresarial',
               ].map((benefit) => (
                 <div key={benefit} className="flex items-center gap-3">
                   <div className="w-7 h-7 bg-white/15 backdrop-blur-sm rounded flex items-center justify-center border border-white/20 flex-shrink-0">
@@ -154,8 +154,8 @@ export default function RegisterClient() {
           <div className="flex items-center gap-3">
             <ShieldCheck size={20} className="text-emerald-300 flex-shrink-0" />
             <div>
-              <p className="text-sm text-emerald-200">Trusted by businesses everywhere</p>
-              <p className="text-base font-bold text-white">Your First Company is Free Forever</p>
+              <p className="text-sm text-emerald-200">Confiado por empresas em todo o mundo</p>
+              <p className="text-base font-bold text-white">A sua primeira empresa é gratuita para sempre</p>
             </div>
           </div>
         </div>
@@ -170,7 +170,7 @@ export default function RegisterClient() {
         <div className="w-full max-w-md relative z-10">
           {/* Mobile logo */}
           <div className="lg:hidden flex items-center justify-center mb-8">
-            <Logo variant="full" size={44} subtitle="Point of Sale System" />
+            <Logo variant="full" size={44} subtitle="Sistema de Ponto de Venda" />
           </div>
 
           {/* Logged-in banner */}
@@ -183,17 +183,17 @@ export default function RegisterClient() {
                 <X size={16} />
               </button>
               <p className="text-emerald-300 text-sm font-medium mb-2">
-                You&apos;re signed in as <strong>{loggedInUser.fullName || loggedInUser.email}</strong>
+                Está autenticado como <strong>{loggedInUser.fullName || loggedInUser.email}</strong>
               </p>
               <Link
                 href="/account"
                 className="inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white text-sm font-medium rounded hover:from-emerald-700 hover:to-emerald-600 transition-all shadow-sm"
               >
                 <LogIn size={16} />
-                Go to My Account
+                Ir para a Minha Conta
               </Link>
               <p className="text-emerald-400 text-xs mt-2">
-                Or continue below to create a new account
+                Ou continue abaixo para criar uma nova conta
               </p>
             </div>
           )}
@@ -255,7 +255,7 @@ export default function RegisterClient() {
 
           <div className="mt-6 flex items-center justify-center gap-2 text-zinc-500">
             <Lock size={14} />
-            <span className="text-xs">Secure &amp; encrypted &middot; Enterprise security</span>
+            <span className="text-xs">Seguro e criptografado · Segurança empresarial</span>
           </div>
         </div>
       </div>

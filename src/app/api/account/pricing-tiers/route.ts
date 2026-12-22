@@ -25,7 +25,7 @@ export async function GET() {
         displayName: t.displayName,
         priceMonthly: Number(t.priceMonthly), // Convert Decimal to Number
         priceYearly: Number(t.priceYearly),   // Convert Decimal to Number
-        currency: t.currency || 'LKR',         // Include currency field
+        currency: t.currency || 'AOA',         // Include currency field
         maxUsers: t.maxUsers,
         maxSalesMonthly: t.maxSalesMonthly,
         maxDatabaseBytes: t.maxDatabaseBytes,

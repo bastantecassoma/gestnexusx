@@ -190,7 +190,7 @@ export function WorkOrderPartsGrid({
       calculate: (row) => (row.quantity * row.unitPrice) + row.coreCharge,
       render: (value) => {
         const num = typeof value === 'number' ? value : 0
-        return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        return num.toLocaleString('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
       },
     },
     {

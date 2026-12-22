@@ -382,7 +382,7 @@ export default function CustomersPage() {
                     <Field label="Phone" value={selectedCustomer.phone} copyable />
                     <Field label="Mobile" value={selectedCustomer.mobilePhone} />
                     <Field label="City" value={selectedCustomer.city} />
-                    <Field label="Tax ID" value={selectedCustomer.taxId} />
+                    <Field label="NIF" value={selectedCustomer.taxId} />
                     <Field label="Credit Limit" value={selectedCustomer.creditLimit ? formatCurrency(parseFloat(selectedCustomer.creditLimit), currency) : null} />
                   </FieldGrid>
                 </SectionCard>

@@ -33,7 +33,7 @@ export default function ForgotPasswordClient() {
 
       setSubmitted(true)
     } catch {
-      setError('An error occurred. Please try again.')
+      setError('Ocorreu um erro. Tente novamente.')
     } finally {
       setLoading(false)
     }
@@ -48,7 +48,7 @@ export default function ForgotPasswordClient() {
       <div className="w-full max-w-md relative z-10">
         {/* Logo */}
         <div className="flex items-center justify-center mb-8">
-          <Logo variant="full" size={44} subtitle="Point of Sale System" />
+          <Logo variant="full" size={44} subtitle="Sistema de Ponto de Venda" />
         </div>
 
         {/* Form card */}
@@ -59,12 +59,12 @@ export default function ForgotPasswordClient() {
               <div className="mx-auto w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mb-6">
                 <CheckCircle className="text-emerald-400" size={32} />
               </div>
-              <h2 className="text-2xl font-extrabold text-white mb-2">Check your email</h2>
+              <h2 className="text-2xl font-extrabold text-white mb-2">Verifique o seu e-mail</h2>
               <p className="text-zinc-400 mb-6">
-                If an account exists with <span className="text-zinc-300 font-medium">{email}</span>, we&apos;ve sent password reset instructions.
+                Se existe uma conta com <span className="text-zinc-300 font-medium">{email}</span>, enviámos instruções de redefinição de senha.
               </p>
               <p className="text-zinc-500 text-sm mb-8">
-                Didn&apos;t receive an email? Check your spam folder, or try again with a different email address.
+                Não recebeu o e-mail? Verifique a pasta spam ou tente novamente com um endereço de e-mail diferente.
               </p>
               <div className="space-y-3">
                 <button
@@ -74,14 +74,14 @@ export default function ForgotPasswordClient() {
                   }}
                   className="w-full py-3 px-4 bg-white/5 border border-white/10 hover:bg-white/10 text-white font-semibold rounded-md transition-all"
                 >
-                  Try another email
+                  Tentar outro e-mail
                 </button>
                 <Link
                   href="/login"
                   className="w-full py-3 px-4 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white font-semibold rounded-md transition-all shadow-lg shadow-emerald-600/25 hover:shadow-emerald-600/40 flex items-center justify-center gap-2"
                 >
                   <ArrowLeft size={18} />
-                  Back to Sign In
+                  Voltar ao login
                 </Link>
               </div>
             </div>
@@ -89,9 +89,9 @@ export default function ForgotPasswordClient() {
             /* Form state */
             <>
               <div className="text-center mb-8">
-                <h2 className="text-2xl font-extrabold text-white">Forgot password?</h2>
+                <h2 className="text-2xl font-extrabold text-white">Esqueceu a senha?</h2>
                 <p className="text-zinc-500 mt-1">
-                  Enter your email and we&apos;ll send you a link to reset your password.
+                  Introduza o seu e-mail e enviaremos um link para redefinição da sua senha.
                 </p>
               </div>
 
@@ -104,7 +104,7 @@ export default function ForgotPasswordClient() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
                   <label htmlFor="email" className="block text-sm font-medium text-zinc-300 mb-2">
-                    Email Address
+                    Endereço de e-mail
                   </label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" size={18} />
@@ -141,7 +141,7 @@ export default function ForgotPasswordClient() {
               <div className="mt-6 text-center">
                 <Link href="/login" className="text-emerald-400 hover:underline font-semibold inline-flex items-center gap-1.5">
                   <ArrowLeft size={16} />
-                  Back to Sign In
+                  Voltar ao login
                 </Link>
               </div>
             </>
@@ -151,7 +151,7 @@ export default function ForgotPasswordClient() {
         {/* Security badge */}
         <div className="mt-6 flex items-center justify-center gap-2 text-zinc-500">
           <ShieldCheck size={14} />
-          <span className="text-xs">Secure &amp; encrypted &middot; Enterprise security</span>
+          <span className="text-xs">Seguro e criptografado · Segurança empresarial</span>
         </div>
       </div>
     </div>

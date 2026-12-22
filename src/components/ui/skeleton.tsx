@@ -68,7 +68,7 @@ export function SkeletonText({
 }
 
 // ============================================
-// SKELETON AVATAR / CIRCLE
+// SKELETON AIVAAR / CIRCLE
 // ============================================
 
 interface SkeletonAvatarProps {

@@ -148,7 +148,7 @@ export default function StockTransferDetailPage() {
 
   function formatDate(dateString: string | null) {
     if (!dateString) return '-'
-    return new Date(dateString).toLocaleString('en-US', {
+    return new Date(dateString).toLocaleString('pt-AO', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',

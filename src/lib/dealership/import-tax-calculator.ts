@@ -3,8 +3,8 @@ import {
   DEFAULT_SURCHARGE_RATE,
   DEFAULT_EXCISE_DUTY_RATES,
   DEFAULT_LUXURY_TAX_RATES,
-  DEFAULT_VAT_RATE,
-  DEFAULT_VAT_CIF_MARKUP,
+  DEFAULT_IVA_RATE,
+  DEFAULT_IVA_CIF_MARKUP,
   DEFAULT_PAL_RATE,
   DEFAULT_CESS_RATE,
 } from './tax-rates'
@@ -13,7 +13,7 @@ export interface ImportTaxInput {
   fobValue: number          // FOB price in original currency
   freightCost: number       // Freight in original currency
   insuranceCost: number     // Insurance in original currency
-  exchangeRate: number      // Exchange rate to LKR
+  exchangeRate: number      // Exchange rate to Kz
   engineCapacityCc: number  // Engine displacement in CC
   enginePowerKw?: number    // For electric vehicles
   fuelType: 'petrol' | 'diesel' | 'hybrid' | 'electric'
@@ -42,7 +42,7 @@ export interface ImportTaxBreakdown {
   insuranceCost: number
   cifValueOriginal: number    // CIF in original currency
   exchangeRate: number
-  cifValueLkr: number         // CIF in LKR
+  cifValueLkr: number         // CIF in Kz
   // Taxes
   customsImportDuty: number
   customsImportDutyRate: number
@@ -56,13 +56,13 @@ export interface ImportTaxBreakdown {
   palRate: number
   cessFee: number
   cessRate: number
-  vatBase: number             // Base amount for VAT calculation
+  vatBase: number             // Base amount for IVA calculation
   vatAmount: number
   vatRate: number
   // Totals
   totalTaxes: number
   additionalCosts: number     // placeholder for port handling, etc.
-  totalLandedCost: number     // CIF(LKR) + totalTaxes
+  totalLandedCost: number     // CIF(Kz) + totalTaxes
 }
 
 /**
@@ -103,7 +103,7 @@ function getExciseDutyRate(input: ImportTaxInput): number {
 }
 
 /**
- * Get the Luxury Tax rate based on CIF value in LKR
+ * Get the Luxury Tax rate based on CIF value in Kz
  */
 function getLuxuryTaxRate(cifValueLkr: number, overrideRate?: number): number {
   if (overrideRate !== undefined) return overrideRate
@@ -118,15 +118,15 @@ function getLuxuryTaxRate(cifValueLkr: number, overrideRate?: number): number {
  * Calculate the full Sri Lanka import tax breakdown for a vehicle
  *
  * Calculation order:
- * 1. CIF = FOB + Freight + Insurance (converted to LKR)
- * 2. CID = CIF(LKR) x CID rate
+ * 1. CIF = FOB + Freight + Insurance (converted to Kz)
+ * 2. CID = CIF(Kz) x CID rate
  * 3. Surcharge = CID x surcharge rate
  * 4. Excise Duty = (CIF + CID + Surcharge) x excise rate
- * 5. Luxury Tax = CIF(LKR) x luxury rate
- * 6. PAL = CIF(LKR) x PAL rate
+ * 5. Luxury Tax = CIF(Kz) x luxury rate
+ * 6. PAL = CIF(Kz) x PAL rate
  * 7. CESS = (CID + Surcharge) x CESS rate
- * 8. VAT = (CIF x (100% + markup%) + CID + Surcharge + Excise + Luxury + PAL + CESS) x VAT rate
- * 9. Total Landed Cost = CIF(LKR) + all taxes
+ * 8. IVA = (CIF x (100% + markup%) + CID + Surcharge + Excise + Luxury + PAL + CESS) x IVA rate
+ * 9. Total Landed Cost = CIF(Kz) + all taxes
  */
 export function calculateImportTax(input: ImportTaxInput): ImportTaxBreakdown {
   const overrides = input.overrides || {}
@@ -160,9 +160,9 @@ export function calculateImportTax(input: ImportTaxInput): ImportTaxBreakdown {
   const cessRate = overrides.cessRate ?? DEFAULT_CESS_RATE
   const cessFee = Math.round((customsImportDuty + surcharge) * cessRate / 100 * 100) / 100
 
-  // Step 8: VAT
-  const vatRate = overrides.vatRate ?? DEFAULT_VAT_RATE
-  const vatCifMarkup = overrides.vatCifMarkup ?? DEFAULT_VAT_CIF_MARKUP
+  // Step 8: IVA
+  const vatRate = overrides.vatRate ?? DEFAULT_IVA_RATE
+  const vatCifMarkup = overrides.vatCifMarkup ?? DEFAULT_IVA_CIF_MARKUP
   const cifForVat = cifValueLkr * (100 + vatCifMarkup) / 100
   const vatBase = cifForVat + customsImportDuty + surcharge + exciseDuty + luxuryTax + palCharge + cessFee
   const vatAmount = Math.round(vatBase * vatRate / 100 * 100) / 100
@@ -208,19 +208,19 @@ export function calculateImportTax(input: ImportTaxInput): ImportTaxBreakdown {
  */
 export function formatTaxSummary(breakdown: ImportTaxBreakdown): string {
   const lines = [
-    `CIF Value: LKR ${breakdown.cifValueLkr.toLocaleString()}`,
+    `CIF Value: Kz ${breakdown.cifValueLkr.toLocaleString()}`,
     `  (FOB: ${breakdown.fobValue.toLocaleString()} x ${breakdown.exchangeRate} + Freight: ${breakdown.freightCost.toLocaleString()} + Insurance: ${breakdown.insuranceCost.toLocaleString()})`,
     ``,
-    `Customs Import Duty (${breakdown.customsImportDutyRate}%): LKR ${breakdown.customsImportDuty.toLocaleString()}`,
-    `Surcharge (${breakdown.surchargeRate}% of CID): LKR ${breakdown.surcharge.toLocaleString()}`,
-    `Excise Duty (${breakdown.exciseDutyRate}%): LKR ${breakdown.exciseDuty.toLocaleString()}`,
-    `Luxury Tax (${breakdown.luxuryTaxRate}%): LKR ${breakdown.luxuryTax.toLocaleString()}`,
-    `PAL (${breakdown.palRate}%): LKR ${breakdown.palCharge.toLocaleString()}`,
-    `CESS (${breakdown.cessRate}%): LKR ${breakdown.cessFee.toLocaleString()}`,
-    `VAT (${breakdown.vatRate}%): LKR ${breakdown.vatAmount.toLocaleString()}`,
+    `Customs Import Duty (${breakdown.customsImportDutyRate}%): Kz ${breakdown.customsImportDuty.toLocaleString()}`,
+    `Surcharge (${breakdown.surchargeRate}% of CID): Kz ${breakdown.surcharge.toLocaleString()}`,
+    `Excise Duty (${breakdown.exciseDutyRate}%): Kz ${breakdown.exciseDuty.toLocaleString()}`,
+    `Luxury Tax (${breakdown.luxuryTaxRate}%): Kz ${breakdown.luxuryTax.toLocaleString()}`,
+    `PAL (${breakdown.palRate}%): Kz ${breakdown.palCharge.toLocaleString()}`,
+    `CESS (${breakdown.cessRate}%): Kz ${breakdown.cessFee.toLocaleString()}`,
+    `IVA (${breakdown.vatRate}%): Kz ${breakdown.vatAmount.toLocaleString()}`,
     ``,
-    `Total Taxes: LKR ${breakdown.totalTaxes.toLocaleString()}`,
-    `Total Landed Cost: LKR ${breakdown.totalLandedCost.toLocaleString()}`,
+    `Total de IVA: Kz ${breakdown.totalTaxes.toLocaleString()}`,
+    `Total Landed Cost: Kz ${breakdown.totalLandedCost.toLocaleString()}`,
   ]
   return lines.join('\n')
 }

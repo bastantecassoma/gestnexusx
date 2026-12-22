@@ -10,7 +10,8 @@ interface GeoipResult {
 
 // Country to currency mapping (common ones)
 const COUNTRY_CURRENCY_MAP: Record<string, { currency: string; symbol: string }> = {
-  LK: { currency: 'LKR', symbol: 'Rs' },
+  AO: { currency: 'AOA', symbol: 'Kz' },
+  LK: { currency: 'AOA', symbol: 'Rs' },
   US: { currency: 'USD', symbol: '$' },
   GB: { currency: 'GBP', symbol: '£' },
   EU: { currency: 'EUR', symbol: '€' },
@@ -75,9 +76,9 @@ export async function GET(request: NextRequest) {
     // Skip for localhost/private IPs
     if (!ip || ip === '127.0.0.1' || ip === '::1' || ip.startsWith('192.168.') || ip.startsWith('10.')) {
       return NextResponse.json({
-        country: 'LK',
-        currency: 'LKR',
-        symbol: 'Rs',
+        country: 'AO',
+        currency: 'AOA',
+        symbol: 'Kz',
         source: 'default',
       })
     }
@@ -93,9 +94,9 @@ export async function GET(request: NextRequest) {
     // Default to Sri Lanka if all APIs fail
     if (!result) {
       return NextResponse.json({
-        country: 'LK',
-        currency: 'LKR',
-        symbol: 'Rs',
+        country: 'AO',
+        currency: 'AOA',
+        symbol: 'Kz',
         source: 'default',
       })
     }
@@ -104,9 +105,9 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     logError('api/geoip', error)
     return NextResponse.json({
-      country: 'LK',
-      currency: 'LKR',
-      symbol: 'Rs',
+      country: 'AO',
+      currency: 'AOA',
+      symbol: 'Kz',
       source: 'default',
     })
   }

@@ -6,6 +6,7 @@ import {
   customerBusinessTypeSchema,
   customerTypeSchema,
   optionalUuid,
+  nifSchema,
   optimisticLockSchema,
 } from './common'
 
@@ -44,7 +45,7 @@ export const createCustomerSchema = z.object({
   billingCountry: z.string().max(100).nullish(),
 
   // Business/Tax
-  taxId: z.string().max(50).nullish(),
+  taxId: nifSchema,
   taxExempt: z.boolean().default(false),
   businessType: customerBusinessTypeSchema.default('individual'),
 

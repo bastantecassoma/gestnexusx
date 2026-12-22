@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
     // Send OTP email
     await sendOtpEmail(normalizedEmail, otp)
 
-    return NextResponse.json({ success: true, message: 'Verification code sent' })
+    return NextResponse.json({ success: true, message: 'Código de verificação enviado para o seu e-mail.' })
   } catch (error) {
     logError('api/register/send-otp', error)
     return NextResponse.json(

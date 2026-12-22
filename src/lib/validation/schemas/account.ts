@@ -111,6 +111,8 @@ export const createPaymentDepositSchema = z.object({
   notes: z.string().max(1000).optional(),
   periodMonths: z.coerce.number().int().min(0).default(1),
   isWalletDeposit: z.boolean().default(false),
+  receiptUrl: z.string().url().max(2000).optional().or(z.literal('')),
+  paymentMethod: z.enum(['iban', 'referencia']).optional(),
 })
 
 // ==================== Invites ====================

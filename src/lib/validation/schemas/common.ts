@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { isValidNif } from '@/lib/angola'
 
 // ==================== ATOMIC FIELD SCHEMAS ====================
 
@@ -50,6 +51,20 @@ export const phoneSchema = z.string()
     const digits = v.replace(/\D/g, '')
     return hasPlus ? `+${digits}` : digits
   })
+
+/** NIF (Número de Identificação) conforme AGT:
+ *  - Entidade/empresa: 10 dígitos
+ *  - Pessoa singular cidadã: 14 caracteres (9 dígitos + 2 letras da província + 3 dígitos)
+ * Opcional (nullish), mas quando informado deve ser válido.
+ */
+export const nifSchema = z
+  .string()
+  .max(50)
+  .nullish()
+  .refine(
+    (v) => v == null || isValidNif(v),
+    'NIF inválido. Empresas: 10 dígitos; pessoas: 14 caracteres (BI).'
+  )
 
 /** Currency amount (>= 0) */
 export const currencyAmountSchema = z.coerce.number().min(0, 'Amount cannot be negative')

@@ -264,7 +264,7 @@ export default async function AdminDashboard() {
             </div>
           </div>
           <p className="text-sm text-blue-100 mt-2">
-            PayHere + bank deposits since {startOfMonth.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+            PayHere + bank deposits since {startOfMonth.toLocaleDateString('pt-AO', { month: 'short', day: 'numeric' })}
           </p>
         </div>
 

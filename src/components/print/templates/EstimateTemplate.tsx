@@ -72,7 +72,7 @@ export function EstimateTemplate({
   businessAddress,
   businessPhone,
   businessEmail,
-  currencyCode = 'LKR'
+  currencyCode = 'AOA'
 }: EstimateTemplateProps) {
   const isInsurance = estimate.estimateType === 'insurance'
   const showApproved = ['approved', 'partially_approved', 'work_order_created'].includes(estimate.status)
@@ -87,7 +87,7 @@ export function EstimateTemplate({
 
   const formatDate = (date: string | null) => {
     if (!date) return '-'
-    return new Date(date).toLocaleDateString('en-US', {
+    return new Date(date).toLocaleDateString('pt-AO', {
       year: 'numeric',
       month: 'long',
       day: 'numeric'

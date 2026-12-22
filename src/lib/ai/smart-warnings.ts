@@ -512,5 +512,5 @@ export function validatePaymentWarnings(data: {
 // ─── Helpers ────────────────────────────────────────────────────
 
 function formatAmount(amount: number): string {
-  return `LKR ${amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+  return `Kz ${amount.toLocaleString('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }

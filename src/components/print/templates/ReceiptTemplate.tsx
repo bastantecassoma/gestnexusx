@@ -70,7 +70,7 @@ export function ReceiptTemplate({
   receiptHeader,
   receiptFooter,
 }: ReceiptTemplateProps) {
-  const currency = currencyCode || 'LKR'
+  const currency = currencyCode || 'AOA'
   const isThermal = settings.paperSize.startsWith('thermal')
 
   const formatCurrency = (value: string | null) => {
@@ -80,7 +80,7 @@ export function ReceiptTemplate({
   }
 
   const formatDateTime = (date: string) => {
-    return new Date(date).toLocaleString('en-US', {
+    return new Date(date).toLocaleString('pt-AO', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -112,7 +112,7 @@ export function ReceiptTemplate({
             <p className="font-bold text-sm">{businessName}</p>
             {businessAddress && <p className="text-xs">{businessAddress}</p>}
             {businessPhone && <p className="text-xs">{businessPhone}</p>}
-            {taxId && <p className="text-xs">Tax ID: {taxId}</p>}
+            {taxId && <p className="text-xs">NIF: {taxId}</p>}
           </div>
         )}
 
@@ -235,7 +235,7 @@ export function ReceiptTemplate({
             {businessPhone && businessEmail && <span> | </span>}
             {businessEmail && <span>{businessEmail}</span>}
           </div>
-          {taxId && <p className="text-sm text-gray-600">Tax ID: {taxId}</p>}
+          {taxId && <p className="text-sm text-gray-600">NIF: {taxId}</p>}
         </div>
       )}
 

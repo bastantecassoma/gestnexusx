@@ -255,7 +255,7 @@ export default function SalesPage() {
 
 
   function formatDate(dateString: string) {
-    return new Date(dateString).toLocaleString('en-US', {
+    return new Date(dateString).toLocaleString('pt-AO', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',

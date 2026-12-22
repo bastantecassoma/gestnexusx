@@ -5,9 +5,9 @@
 
 /**
  * Preview template with sample data (client-safe)
- * @param currencyCode - Optional currency code for formatting (defaults to 'LKR')
+ * @param currencyCode - Optional currency code for formatting (defaults to 'Kz')
  */
-export function previewTemplate(template: string, currencyCode: string = 'LKR'): string {
+export function previewTemplate(template: string, currencyCode: string = 'AOA'): string {
   const sampleData: Record<string, string> = {
     business_name: 'Auto Care Center',
     business_phone: '0112345678',
@@ -37,7 +37,7 @@ export function previewTemplate(template: string, currencyCode: string = 'LKR'):
     estimate_status: 'Approved',
     estimate_total: formatCurrencyForPreview(150000, currencyCode),
     current_date: new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' }),
-    current_time: new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }),
+    current_time: new Date().toLocaleTimeString('pt-AO', { hour: 'numeric', minute: '2-digit', hour12: true }),
     current_year: new Date().getFullYear().toString(),
   }
 
@@ -52,7 +52,7 @@ export function previewTemplate(template: string, currencyCode: string = 'LKR'):
  */
 function formatCurrencyForPreview(amount: number, currencyCode: string): string {
   const currencySymbols: Record<string, string> = {
-    LKR: 'Rs',
+    Kz: 'Rs',
     USD: '$',
     EUR: '€',
     GBP: '£',
@@ -84,7 +84,7 @@ function formatCurrencyForPreview(amount: number, currencyCode: string): string 
   }
 
   const symbol = currencySymbols[currencyCode] || currencyCode
-  const formatted = amount.toLocaleString('en-US', {
+  const formatted = amount.toLocaleString('pt-AO', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })

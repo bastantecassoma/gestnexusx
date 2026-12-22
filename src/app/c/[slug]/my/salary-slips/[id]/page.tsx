@@ -42,7 +42,7 @@ const MONTHS = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'Jul
 
 function fmt(val: string | number | null) {
   if (val == null) return '—'
-  return new Intl.NumberFormat('en-US', { minimumFractionDigits: 2 }).format(Number(val))
+  return new Intl.NumberFormat('pt-AO', { minimumFractionDigits: 2 }).format(Number(val))
 }
 
 export default function MySalarySlipDetailPage({ params }: { params: Promise<{ slug: string; id: string }> }) {

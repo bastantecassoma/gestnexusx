@@ -6,72 +6,37 @@ import { useTheme } from '@/components/providers/ThemeProvider'
 import { toast } from '@/components/ui/toast'
 
 const TIMEZONES = [
+  { value: 'Africa/Luanda', label: 'Luanda, Angola (WAT)' },
   { value: 'UTC', label: 'UTC' },
-  { value: 'America/New_York', label: 'Eastern Time (US)' },
-  { value: 'America/Chicago', label: 'Central Time (US)' },
-  { value: 'America/Denver', label: 'Mountain Time (US)' },
-  { value: 'America/Los_Angeles', label: 'Pacific Time (US)' },
-  { value: 'Europe/London', label: 'London (UK)' },
-  { value: 'Europe/Paris', label: 'Paris (France)' },
-  { value: 'Asia/Colombo', label: 'Sri Lanka' },
-  { value: 'Asia/Kolkata', label: 'India' },
-  { value: 'Asia/Dubai', label: 'Dubai (UAE)' },
-  { value: 'Asia/Singapore', label: 'Singapore' },
-  { value: 'Asia/Tokyo', label: 'Tokyo (Japan)' },
-  { value: 'Australia/Sydney', label: 'Sydney (Australia)' },
+  { value: 'Europe/Lisbon', label: 'Lisboa (Portugal)' },
+  { value: 'Africa/Maputo', label: 'Maputo (Moçambique)' },
+  { value: 'Africa/Sao_Tome', label: 'São Tomé e Príncipe' },
+  { value: 'Atlantic/Cape_Verde', label: 'Cabo Verde' },
+  { value: 'Europe/London', label: 'Londres (Reino Unido)' },
+  { value: 'America/Sao_Paulo', label: 'São Paulo (Brasil)' },
+  { value: 'Africa/Johannesburg', label: 'Joanesburgo (África do Sul)' },
+  { value: 'America/New_York', label: 'Nova Iorque (EUA)' },
 ]
 
 const LANGUAGES = [
+  { value: 'pt', label: 'Português (Angola)' },
   { value: 'en', label: 'English' },
-  { value: 'es', label: 'Spanish' },
-  { value: 'fr', label: 'French' },
-  { value: 'de', label: 'German' },
-  { value: 'zh', label: 'Chinese' },
-  { value: 'ja', label: 'Japanese' },
-  { value: 'ar', label: 'Arabic' },
-  { value: 'hi', label: 'Hindi' },
-  { value: 'ta', label: 'Tamil' },
-  { value: 'si', label: 'Sinhala' },
 ]
 
 const DATE_FORMATS = [
-  { value: 'MM/DD/YYYY', label: 'MM/DD/YYYY (US)' },
-  { value: 'DD/MM/YYYY', label: 'DD/MM/YYYY (UK/Europe)' },
-  { value: 'YYYY-MM-DD', label: 'YYYY-MM-DD (ISO)' },
-  { value: 'DD-MM-YYYY', label: 'DD-MM-YYYY' },
-  { value: 'DD.MM.YYYY', label: 'DD.MM.YYYY (Europe)' },
+  { value: 'DD/MM/YYYY', label: 'DD/MM/AAAA (31/12/2026)' },
+  { value: 'DD-MM-YYYY', label: 'DD-MM-AAAA (31-12-2026)' },
+  { value: 'YYYY-MM-DD', label: 'AAAA-MM-DD (2026-12-31)' },
+  { value: 'DD.MM.YYYY', label: 'DD.MM.AAAA (31.12.2026)' },
 ]
 
 const CURRENCIES = [
-  { value: 'LKR', label: 'Sri Lankan Rupee (Rs)' },
-  { value: 'USD', label: 'US Dollar ($)' },
+  { value: 'AOA', label: 'Kwanza angolano (Kz)' },
+  { value: 'USD', label: 'Dólar americano ($)' },
   { value: 'EUR', label: 'Euro (€)' },
-  { value: 'GBP', label: 'British Pound (£)' },
-  { value: 'INR', label: 'Indian Rupee (₹)' },
-  { value: 'AUD', label: 'Australian Dollar (A$)' },
-  { value: 'CAD', label: 'Canadian Dollar (C$)' },
-  { value: 'SGD', label: 'Singapore Dollar (S$)' },
-  { value: 'AED', label: 'UAE Dirham (د.إ)' },
-  { value: 'SAR', label: 'Saudi Riyal (﷼)' },
-  { value: 'MYR', label: 'Malaysian Ringgit (RM)' },
-  { value: 'PKR', label: 'Pakistani Rupee (₨)' },
-  { value: 'BDT', label: 'Bangladeshi Taka (৳)' },
-  { value: 'NGN', label: 'Nigerian Naira (₦)' },
-  { value: 'KES', label: 'Kenyan Shilling (KSh)' },
-  { value: 'ZAR', label: 'South African Rand (R)' },
-  { value: 'BRL', label: 'Brazilian Real (R$)' },
-  { value: 'MXN', label: 'Mexican Peso (MX$)' },
-  { value: 'JPY', label: 'Japanese Yen (¥)' },
-  { value: 'KRW', label: 'South Korean Won (₩)' },
-  { value: 'THB', label: 'Thai Baht (฿)' },
-  { value: 'PHP', label: 'Philippine Peso (₱)' },
-  { value: 'IDR', label: 'Indonesian Rupiah (Rp)' },
-  { value: 'TRY', label: 'Turkish Lira (₺)' },
-  { value: 'CHF', label: 'Swiss Franc (CHF)' },
-  { value: 'SEK', label: 'Swedish Krona (kr)' },
-  { value: 'NOK', label: 'Norwegian Krone (kr)' },
-  { value: 'PLN', label: 'Polish Zloty (zł)' },
-  { value: 'NPR', label: 'Nepalese Rupee (रू)' },
+  { value: 'ZAR', label: 'Rand sul-africano (R)' },
+  { value: 'BRL', label: 'Real brasileiro (R$)' },
+  { value: 'GBP', label: 'Libra esterlina (£)' },
 ]
 
 interface PreferencesTabProps {
@@ -95,30 +60,30 @@ export function PreferencesTab({ preferences, onPreferencesChange }: Preferences
 
       if (res.ok) {
         setSaved(true)
-        toast.success('Preferences saved')
+        toast.success('Preferências guardadas')
         setTimeout(() => setSaved(false), 2000)
       } else {
         const data = await res.json()
-        toast.error(data.error || 'Failed to save preferences')
+        toast.error(data.error || 'Falha ao guardar preferências')
       }
     } catch {
-      toast.error('Failed to save preferences')
+      toast.error('Falha ao guardar preferências')
     } finally {
       setSaving(false)
     }
   }
 
   const themeOptions = [
-    { id: 'light', label: 'Light', icon: Sun },
-    { id: 'dark', label: 'Dark', icon: Moon },
-    { id: 'system', label: 'System', icon: Monitor },
+    { id: 'light', label: 'Claro', icon: Sun },
+    { id: 'dark', label: 'Escuro', icon: Moon },
+    { id: 'system', label: 'Sistema', icon: Monitor },
   ] as const
 
   const selectFields = [
-    { label: 'Language', icon: Globe, value: preferences.language, key: 'language', options: LANGUAGES },
-    { label: 'Timezone', value: preferences.timezone, key: 'timezone', options: TIMEZONES },
-    { label: 'Date Format', icon: Calendar, value: preferences.dateFormat, key: 'dateFormat', options: DATE_FORMATS },
-    { label: 'Currency', value: preferences.currency, key: 'currency', options: CURRENCIES, hint: 'This currency will be used for displaying subscription prices and wallet balance' },
+    { label: 'Idioma', icon: Globe, value: preferences.language, key: 'language', options: LANGUAGES },
+    { label: 'Fuso horário', value: preferences.timezone, key: 'timezone', options: TIMEZONES },
+    { label: 'Formato de data', icon: Calendar, value: preferences.dateFormat, key: 'dateFormat', options: DATE_FORMATS },
+    { label: 'Moeda', value: preferences.currency, key: 'currency', options: CURRENCIES, hint: 'Esta moeda é usada para apresentar preços de subscrição e saldo da carteira (padrão: Kwanza - AOA).' },
   ]
 
   return (
@@ -128,15 +93,14 @@ export function PreferencesTab({ preferences, onPreferencesChange }: Preferences
           <Palette className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />
         </div>
         <div>
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Display Preferences</h2>
-          <p className="text-sm text-gray-500 dark:text-gray-400">Customize your experience</p>
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Preferências de apresentação</h2>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Personalize a sua experiência</p>
         </div>
       </div>
       <div className="p-6 space-y-6 max-w-lg">
-        {/* Theme Selection */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Theme</label>
-          <div className="grid grid-cols-3 gap-3" role="radiogroup" aria-label="Theme">
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Tema</label>
+          <div className="grid grid-cols-3 gap-3" role="radiogroup" aria-label="Tema">
             {themeOptions.map((opt) => (
               <button
                 key={opt.id}
@@ -191,12 +155,8 @@ export function PreferencesTab({ preferences, onPreferencesChange }: Preferences
           disabled={saving}
           className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 dark:bg-gray-700 text-white rounded-md hover:bg-gray-800 dark:hover:bg-gray-600 disabled:opacity-50 font-medium transition-colors"
         >
-          {saving ? (
-            <Loader2 className="w-4 h-4 animate-spin" />
-          ) : saved ? (
-            <Check className="w-4 h-4" />
-          ) : null}
-          {saved ? 'Saved' : 'Save Preferences'}
+          {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : saved ? <Check className="w-4 h-4" /> : null}
+          {saved ? 'Guardado' : 'Guardar preferências'}
         </button>
       </div>
     </div>

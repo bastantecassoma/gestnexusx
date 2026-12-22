@@ -69,7 +69,7 @@ export function StockTransferTemplate({
 }: StockTransferTemplateProps) {
   const formatDateTime = (date: string | null) => {
     if (!date) return '-'
-    return new Date(date).toLocaleString('en-US', {
+    return new Date(date).toLocaleString('pt-AO', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',

@@ -11,11 +11,11 @@ import { NotificationsTab } from './_components/NotificationsTab'
 import { PreferencesTab } from './_components/PreferencesTab'
 
 const tabs = [
-  { id: 'profile', name: 'Profile', icon: User },
-  { id: 'security', name: 'Security', icon: Lock },
-  { id: 'sessions', name: 'Sessions', icon: Monitor },
-  { id: 'notifications', name: 'Notifications', icon: Bell },
-  { id: 'preferences', name: 'Preferences', icon: Palette },
+  { id: 'profile', name: 'Perfil', icon: User },
+  { id: 'security', name: 'Segurança', icon: Lock },
+  { id: 'sessions', name: 'Sessões', icon: Monitor },
+  { id: 'notifications', name: 'Notificações', icon: Bell },
+  { id: 'preferences', name: 'Preferências', icon: Palette },
 ]
 
 export default function SettingsPage() {
@@ -29,10 +29,10 @@ export default function SettingsPage() {
   })
 
   const [preferences, setPreferences] = useState({
-    language: 'en',
-    timezone: 'UTC',
-    dateFormat: 'MM/DD/YYYY',
-    currency: 'LKR',
+    language: 'pt',
+    timezone: 'Africa/Luanda',
+    dateFormat: 'DD/MM/YYYY',
+    currency: 'AOA',
   })
 
   const [notifications, setNotifications] = useState({
@@ -44,7 +44,7 @@ export default function SettingsPage() {
 
   // Track original values for unsaved changes detection
   const [originalProfile, setOriginalProfile] = useState({ fullName: '', email: '', phone: '' })
-  const [originalPreferences, setOriginalPreferences] = useState({ language: 'en', timezone: 'UTC', dateFormat: 'MM/DD/YYYY', currency: 'LKR' })
+  const [originalPreferences, setOriginalPreferences] = useState({ language: 'pt', timezone: 'Africa/Luanda', dateFormat: 'DD/MM/YYYY', currency: 'AOA' })
   const [originalNotifications, setOriginalNotifications] = useState({ email: true, billing: true, security: true, marketing: false })
 
   const hasUnsavedChanges = useMemo(() => {
@@ -80,10 +80,10 @@ export default function SettingsPage() {
       if (res.ok) {
         const data = await res.json()
         const prefs = {
-          language: data.language || 'en',
-          timezone: data.timezone || 'UTC',
-          dateFormat: data.dateFormat || 'MM/DD/YYYY',
-          currency: data.currency || 'LKR',
+          language: data.language || 'pt',
+          timezone: data.timezone || 'Africa/Luanda',
+          dateFormat: data.dateFormat || 'DD/MM/YYYY',
+          currency: data.currency || 'AOA',
         }
         const notifs = {
           email: data.notifications?.email ?? true,

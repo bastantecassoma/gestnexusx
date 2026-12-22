@@ -543,10 +543,10 @@ test.describe('UI — Master Data: Categories, Items, Customers, Suppliers', () 
             })
           }
 
-          // Tax ID
+          // NIF
           if (cust.taxId) {
             await tryAction(async () => {
-              const taxInput = inputNearLabel(/Tax ID/)
+              const taxInput = inputNearLabel(/NIF/)
               if (await taxInput.isVisible()) await taxInput.fill(cust.taxId!)
             })
           }

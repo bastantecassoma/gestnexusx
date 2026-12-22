@@ -249,7 +249,7 @@ export default function InsuranceCompaniesPage() {
                   </td>
                   <td className="px-4 py-3 text-right text-sm text-gray-600 dark:text-gray-400">
                     {company.estimateThreshold
-                      ? `LKR ${parseFloat(company.estimateThreshold).toLocaleString()}`
+                      ? `Kz ${parseFloat(company.estimateThreshold).toLocaleString()}`
                       : '-'}
                   </td>
                   <td className="px-4 py-3 text-center">

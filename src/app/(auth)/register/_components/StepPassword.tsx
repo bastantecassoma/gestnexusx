@@ -47,8 +47,8 @@ export function StepPassword({ onSubmit, loading, error, onBack }: StepPasswordP
   return (
     <div>
       <div className="text-center mb-6">
-        <h2 className="text-2xl font-extrabold text-white">Set Your Password</h2>
-        <p className="text-zinc-500 mt-1">Choose a secure password for your account</p>
+        <h2 className="text-2xl font-extrabold text-white">Defina a sua senha</h2>
+        <p className="text-zinc-500 mt-1">Escolha uma senha segura para a sua conta</p>
       </div>
 
       {error && (
@@ -60,7 +60,7 @@ export function StepPassword({ onSubmit, loading, error, onBack }: StepPasswordP
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label htmlFor="password" className="block text-sm font-medium text-zinc-300 mb-1.5">
-            Password
+            Senha
           </label>
           <div className="relative">
             <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" size={18} />
@@ -69,7 +69,7 @@ export function StepPassword({ onSubmit, loading, error, onBack }: StepPasswordP
               type={showPassword ? 'text' : 'password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="At least 8 characters"
+              placeholder="Pelo menos 8 caracteres"
               minLength={8}
               required
               className={inputClass}
@@ -110,7 +110,7 @@ export function StepPassword({ onSubmit, loading, error, onBack }: StepPasswordP
 
         <div>
           <label htmlFor="confirmPassword" className="block text-sm font-medium text-zinc-300 mb-1.5">
-            Confirm Password
+            Confirmar Senha
           </label>
           <div className="relative">
             <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" size={18} />
@@ -119,7 +119,7 @@ export function StepPassword({ onSubmit, loading, error, onBack }: StepPasswordP
               type={showConfirmPassword ? 'text' : 'password'}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="Confirm your password"
+              placeholder="Confirme a sua senha"
               required
               className={inputClass}
             />
@@ -132,7 +132,7 @@ export function StepPassword({ onSubmit, loading, error, onBack }: StepPasswordP
             </button>
           </div>
           {confirmPassword && !passwordsMatch && (
-            <p className="text-xs text-red-400 mt-1.5">Passwords do not match</p>
+            <p className="text-xs text-red-400 mt-1.5">As senhas não coincidem</p>
           )}
         </div>
 
@@ -155,7 +155,7 @@ export function StepPassword({ onSubmit, loading, error, onBack }: StepPasswordP
                 Creating Account...
               </>
             ) : (
-              'Create Account'
+              'Criar Conta'
             )}
           </button>
         </div>

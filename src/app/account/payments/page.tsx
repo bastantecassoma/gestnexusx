@@ -26,6 +26,10 @@ interface BankDetails {
   accountNumber: string
   accountName: string
   branchName: string
+  iban?: string
+  bic?: string
+  referenceEntity?: string
+  referenceNumber?: string
   notes?: string
 }
 
@@ -101,7 +105,7 @@ function PaymentsContent() {
   const [payments, setPayments] = useState<Payment[]>([])
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([])
   const [bankDetails, setBankDetails] = useState<BankDetails | null>(null)
-  const [wallet, setWallet] = useState<WalletInfo>({ balance: 0, currency: 'LKR' })
+  const [wallet, setWallet] = useState<WalletInfo>({ balance: 0, currency: 'AOA' })
   const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(isWalletDeposit || !!pendingCompanyId)
   const [submitting, setSubmitting] = useState(false)
@@ -118,6 +122,9 @@ function PaymentsContent() {
     notes: '',
     periodMonths: 1,
   })
+  const [paymentMethod, setPaymentMethod] = useState<'iban' | 'referencia'>('referencia')
+  const [receiptFile, setReceiptFile] = useState<File | null>(null)
+  const [uploadingReceipt, setUploadingReceipt] = useState(false)
 
   const fetchPayments = useCallback(async () => {
     try {
@@ -162,7 +169,7 @@ function PaymentsContent() {
       const res = await fetch('/api/account/wallet')
       if (res.ok) {
         const data = await res.json()
-        setWallet({ balance: data.balance || 0, currency: data.currency || 'LKR' })
+        setWallet({ balance: data.balance || 0, currency: data.currency || 'AOA' })
       }
     } catch (error) {
       console.error('Failed to fetch wallet:', error)
@@ -177,7 +184,7 @@ function PaymentsContent() {
         const data = await res.json()
         setPendingCompany(data)
 
-        // Calculate amount directly in LKR
+        // Calculate amount directly in Kz
         const price = data.billingCycle === 'yearly'
           ? data.tier.priceYearly || data.tier.priceMonthly * 12 * 0.83
           : data.tier.priceMonthly
@@ -210,33 +217,45 @@ function PaymentsContent() {
     setSubmitting(true)
 
     try {
-      let payload: Record<string, unknown>
-
-      if (depositType === 'wallet') {
-        payload = {
-          amount: formData.amount,
-          bankReference: formData.bankReference,
-          depositDate: formData.depositDate,
-          notes: formData.notes,
-          isWalletDeposit: true,
+      let receiptUrl: string | undefined
+      if (receiptFile) {
+        setUploadingReceipt(true)
+        const fd = new FormData()
+        fd.append('receipt', receiptFile)
+        const up = await fetch('/api/account/payments/receipt', { method: 'POST', body: fd })
+        const upData = await up.json().catch(() => ({}))
+        setUploadingReceipt(false)
+        if (!up.ok) {
+          toast.error(upData.error || 'Falha ao enviar o comprovativo')
+          setSubmitting(false)
+          return
         }
+        receiptUrl = upData.receiptUrl
+      }
+
+      const basePayload = {
+        amount: formData.amount,
+        bankReference: formData.bankReference,
+        depositDate: formData.depositDate,
+        notes: formData.notes,
+        receiptUrl,
+        paymentMethod,
+      }
+
+      let payload: Record<string, unknown>
+      if (depositType === 'wallet') {
+        payload = { ...basePayload, isWalletDeposit: true }
       } else if (depositType === 'pending_company' && pendingCompany) {
         payload = {
-          amount: formData.amount,
-          bankReference: formData.bankReference,
-          depositDate: formData.depositDate,
-          notes: formData.notes,
+          ...basePayload,
           pendingCompanyId: pendingCompany.id,
           periodMonths: pendingCompany.billingCycle === 'yearly' ? 12 : 1,
           isWalletDeposit: false,
         }
       } else {
         payload = {
+          ...basePayload,
           subscriptionId: formData.subscriptionId,
-          amount: formData.amount,
-          bankReference: formData.bankReference,
-          depositDate: formData.depositDate,
-          notes: formData.notes,
           periodMonths: formData.periodMonths,
           isWalletDeposit: false,
         }
@@ -249,7 +268,7 @@ function PaymentsContent() {
       })
 
       if (res.ok) {
-        toast.success('Payment submitted successfully. It will be reviewed shortly.')
+        toast.success('Pagamento enviado com sucesso. Será analisado em breve.')
         setShowForm(false)
         setFormData({
           subscriptionId: '',
@@ -259,17 +278,19 @@ function PaymentsContent() {
           notes: '',
           periodMonths: 1,
         })
+        setReceiptFile(null)
         setDepositType('subscription')
         setPendingCompany(null)
         fetchPayments()
       } else {
-        const data = await res.json()
-        toast.error(data.error || 'Failed to submit payment')
+        const data = await res.json().catch(() => ({}))
+        toast.error(data.error || 'Falha ao enviar o pagamento')
       }
     } catch (error) {
       console.error('Failed to submit payment:', error)
-      toast.error('Failed to submit payment')
+      toast.error('Falha ao enviar o pagamento')
     } finally {
+      setUploadingReceipt(false)
       setSubmitting(false)
     }
   }
@@ -334,40 +355,45 @@ function PaymentsContent() {
           className="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 rounded-md hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors font-medium"
         >
           <Plus className="w-4 h-4" />
-          Submit Payment
+          Enviar pagamento
         </button>
       </div>
 
-      {/* Bank Details Card - LKR domestic, no SWIFT */}
+      {/* Dados para pagamento (IBAN / Referência) */}
       <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-2xl border border-blue-200 dark:border-blue-800 overflow-hidden">
         <div className="px-6 py-4 border-b border-blue-200 dark:border-blue-800 flex items-center gap-3">
           <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/40 rounded-md flex items-center justify-center">
             <Banknote className="w-5 h-5 text-blue-600 dark:text-blue-400" />
           </div>
           <div>
-            <h2 className="text-lg font-semibold text-blue-900 dark:text-blue-100">Bank Transfer Details</h2>
-            <p className="text-sm text-blue-700 dark:text-blue-300">Transfer to this account and submit your receipt</p>
+            <h2 className="text-lg font-semibold text-blue-900 dark:text-blue-100">Dados para pagamento</h2>
+            <p className="text-sm text-blue-700 dark:text-blue-300">Pague por transferência (IBAN) ou por Referência e envie o comprovativo</p>
           </div>
         </div>
         <div className="p-6">
           {bankDetails ? (
             <>
               <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
-                <div className="bg-white/60 dark:bg-gray-800/60 rounded-md p-4">
-                  <p className="text-sm font-medium text-blue-600 dark:text-blue-400 mb-1">Bank Name</p>
+                <div className="bg-white/60 dark:bg-gray-800/60 rounded-md p-4 md:col-span-2">
+                  <p className="text-sm font-medium text-blue-600 dark:text-blue-400 mb-1">Banco / Titular</p>
                   <p className="text-lg text-blue-900 dark:text-blue-100 font-semibold">{bankDetails.bankName}</p>
+                  <p className="text-sm text-blue-800 dark:text-blue-200">{bankDetails.accountName} — Conta {bankDetails.accountNumber} ({bankDetails.branchName})</p>
                 </div>
                 <div className="bg-white/60 dark:bg-gray-800/60 rounded-md p-4">
-                  <p className="text-sm font-medium text-blue-600 dark:text-blue-400 mb-1">Account Number</p>
-                  <p className="text-lg text-blue-900 dark:text-blue-100 font-mono font-semibold">{bankDetails.accountNumber}</p>
+                  <p className="text-sm font-medium text-blue-600 dark:text-blue-400 mb-1">IBAN</p>
+                  <p className="text-base text-blue-900 dark:text-blue-100 font-mono font-semibold break-all">{bankDetails.iban || '-'}</p>
                 </div>
                 <div className="bg-white/60 dark:bg-gray-800/60 rounded-md p-4">
-                  <p className="text-sm font-medium text-blue-600 dark:text-blue-400 mb-1">Account Name</p>
-                  <p className="text-lg text-blue-900 dark:text-blue-100 font-semibold">{bankDetails.accountName}</p>
+                  <p className="text-sm font-medium text-blue-600 dark:text-blue-400 mb-1">BIC</p>
+                  <p className="text-base text-blue-900 dark:text-blue-100 font-mono font-semibold break-all">{bankDetails.bic || '-'}</p>
                 </div>
                 <div className="bg-white/60 dark:bg-gray-800/60 rounded-md p-4">
-                  <p className="text-sm font-medium text-blue-600 dark:text-blue-400 mb-1">Branch</p>
-                  <p className="text-lg text-blue-900 dark:text-blue-100 font-semibold">{bankDetails.branchName}</p>
+                  <p className="text-sm font-medium text-blue-600 dark:text-blue-400 mb-1">Pagamento por Referência (Entidade)</p>
+                  <p className="text-lg text-blue-900 dark:text-blue-100 font-mono font-semibold">{bankDetails.referenceEntity || '-'}</p>
+                </div>
+                <div className="bg-white/60 dark:bg-gray-800/60 rounded-md p-4">
+                  <p className="text-sm font-medium text-blue-600 dark:text-blue-400 mb-1">Referência</p>
+                  <p className="text-lg text-blue-900 dark:text-blue-100 font-mono font-semibold">{bankDetails.referenceNumber || '-'}</p>
                 </div>
               </div>
               {bankDetails.notes && (
@@ -379,7 +405,7 @@ function PaymentsContent() {
           ) : (
             <div className="text-center py-6 text-blue-700 dark:text-blue-300">
               <AlertCircle className="w-8 h-8 mx-auto mb-2 text-blue-400 dark:text-blue-500" />
-              <p>Bank details not configured yet. Please contact support.</p>
+              <p>Dados bancários não configurados. Contacte o suporte.</p>
             </div>
           )}
         </div>
@@ -393,8 +419,8 @@ function PaymentsContent() {
               <CreditCard className="w-5 h-5 text-green-600 dark:text-green-400" />
             </div>
             <div>
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Submit Payment Details</h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400">Fill in the details of your bank deposit</p>
+              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Enviar comprovativo de pagamento</h2>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Indique o método (IBAN/Referência), os dados do depósito e anexe o comprovativo</p>
             </div>
           </div>
           <div className="p-6">
@@ -402,7 +428,7 @@ function PaymentsContent() {
               {/* Deposit Type Selection */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-                  Payment Type
+                  Tipo de pagamento
                 </label>
                 {pendingCompany && (
                   <div className="mb-4 p-4 bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800 rounded-md">
@@ -431,9 +457,9 @@ function PaymentsContent() {
                     >
                       <Building2 className={`w-6 h-6 ${depositType === 'pending_company' ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400 dark:text-gray-500'}`} />
                       <div className="text-left">
-                        <p className="font-semibold text-gray-900 dark:text-white">Payment for {pendingCompany.name}</p>
+                        <p className="font-semibold text-gray-900 dark:text-white">Pagamento para {pendingCompany.name}</p>
                         <p className="text-sm text-gray-500 dark:text-gray-400">
-                          {pendingCompany.tier.displayName} - {pendingCompany.billingCycle === 'yearly' ? 'Annual' : 'Monthly'} plan
+                          {pendingCompany.tier.displayName} - plano {pendingCompany.billingCycle === 'yearly' ? 'anual' : 'mensal'}
                         </p>
                       </div>
                     </button>
@@ -450,8 +476,8 @@ function PaymentsContent() {
                       >
                         <Building2 className={`w-6 h-6 ${depositType === 'subscription' ? 'text-gray-900 dark:text-white' : 'text-gray-400 dark:text-gray-500'}`} />
                         <div className="text-left">
-                          <p className="font-semibold text-gray-900 dark:text-white">Subscription Payment</p>
-                          <p className="text-sm text-gray-500 dark:text-gray-400">Pay for a specific subscription</p>
+                          <p className="font-semibold text-gray-900 dark:text-white">Pagamento de subscrição</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">Pagar uma subscrição específica</p>
                         </div>
                       </button>
                       <button
@@ -465,8 +491,8 @@ function PaymentsContent() {
                       >
                         <Wallet className={`w-6 h-6 ${depositType === 'wallet' ? 'text-gray-900 dark:text-white' : 'text-gray-400 dark:text-gray-500'}`} />
                         <div className="text-left">
-                          <p className="font-semibold text-gray-900 dark:text-white">Wallet Credit</p>
-                          <p className="text-sm text-gray-500 dark:text-gray-400">Add funds to your wallet</p>
+                          <p className="font-semibold text-gray-900 dark:text-white">Crédito na carteira</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">Adicionar fundos à sua carteira</p>
                         </div>
                       </button>
                     </>
@@ -479,7 +505,7 @@ function PaymentsContent() {
                   <>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Company / Subscription
+                        Empresa / Subscrição
                       </label>
                       <select
                         value={formData.subscriptionId}
@@ -495,7 +521,7 @@ function PaymentsContent() {
                         required
                         className="w-full px-4 py-3 border border-gray-200 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-gray-900 dark:focus:ring-gray-100 focus:border-gray-900 dark:focus:border-gray-100 bg-white dark:bg-gray-700 dark:text-white"
                       >
-                        <option value="">Select a subscription</option>
+                        <option value="">Selecione uma subscrição</option>
                         {subscriptions.map((sub) => (
                           <option key={sub.id} value={sub.id}>
                             {sub.tenant?.name || 'Unknown'} - {sub.tier?.displayName || sub.tier?.name || 'N/A'}
@@ -506,7 +532,7 @@ function PaymentsContent() {
 
                     <div>
                       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Period (Months)
+                        Período (meses)
                       </label>
                       <select
                         value={formData.periodMonths}
@@ -521,18 +547,55 @@ function PaymentsContent() {
                         required
                         className="w-full px-4 py-3 border border-gray-200 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-gray-900 dark:focus:ring-gray-100 focus:border-gray-900 dark:focus:border-gray-100 bg-white dark:bg-gray-700 dark:text-white"
                       >
-                        <option value={1}>1 Month</option>
-                        <option value={3}>3 Months</option>
-                        <option value={6}>6 Months</option>
-                        <option value={12}>12 Months (1 Year)</option>
+                        <option value={1}>1 mês</option>
+                        <option value={3}>3 meses</option>
+                        <option value={6}>6 meses</option>
+                        <option value={12}>12 meses (1 ano)</option>
                       </select>
                     </div>
                   </>
                 )}
 
+                <div className="md:col-span-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Método de pagamento
+                  </label>
+                  <div className="grid grid-cols-2 gap-3">
+                    <button type="button" onClick={() => setPaymentMethod('referencia')}
+                      className={`p-3 rounded-md border-2 text-left transition-all ${paymentMethod === 'referencia' ? 'border-blue-600 bg-blue-50 dark:bg-blue-900/30' : 'border-gray-200 dark:border-gray-600'}`}>
+                      <p className="font-medium text-gray-900 dark:text-white">Pagamento por Referência</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">Entidade 00252 · Ref. 921193115</p>
+                    </button>
+                    <button type="button" onClick={() => setPaymentMethod('iban')}
+                      className={`p-3 rounded-md border-2 text-left transition-all ${paymentMethod === 'iban' ? 'border-blue-600 bg-blue-50 dark:bg-blue-900/30' : 'border-gray-200 dark:border-gray-600'}`}>
+                      <p className="font-medium text-gray-900 dark:text-white">Transferência (IBAN)</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">BFA · IBAN BFA000600005240713230132</p>
+                    </button>
+                  </div>
+                  <p className="text-xs text-blue-700 dark:text-blue-300 mt-2">
+                    {paymentMethod === 'referencia'
+                      ? 'Use a Entidade 00252 e a Referência 921193115 no Multicaixa/serviço de pagamentos.'
+                      : 'Transfira para o IBAN BFA000600005240713230132 (BIC 005100002271454910116) e guarde o comprovativo.'}
+                  </p>
+                </div>
+
+                <div className="md:col-span-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Comprovativo de pagamento <span className="text-gray-400 font-normal">(imagem ou PDF)</span>
+                  </label>
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp,application/pdf"
+                    onChange={(e) => setReceiptFile(e.target.files?.[0] || null)}
+                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 dark:text-white file:mr-4 file:py-1 file:px-3 file:rounded file:border-0 file:bg-gray-100 dark:file:bg-gray-600 file:text-sm"
+                  />
+                  {receiptFile && <p className="text-sm text-green-700 dark:text-green-400 mt-2">Ficheiro selecionado: {receiptFile.name}</p>}
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Envie o comprovativo para validar o seu pagamento mais rápido.</p>
+                </div>
+
                 <div className={depositType === 'wallet' ? 'md:col-span-1' : ''}>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Amount
+                    Valor
                   </label>
                   <input
                     type="number"
@@ -546,32 +609,32 @@ function PaymentsContent() {
                   />
                   {depositType === 'subscription' && monthlyPrice > 0 && (
                     <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
-                      Expected: {formatCurrencyWithSymbol(monthlyPrice * formData.periodMonths, selectedSubscription?.tier?.currency || wallet.currency)}
+                      Previsto: {formatCurrencyWithSymbol(monthlyPrice * formData.periodMonths, selectedSubscription?.tier?.currency || wallet.currency)}
                     </p>
                   )}
                   {depositType === 'wallet' && (
                     <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
-                      Current wallet balance: {formatCurrencyWithSymbol(wallet.balance, wallet.currency)}
+                      Saldo atual da carteira: {formatCurrencyWithSymbol(wallet.balance, wallet.currency)}
                     </p>
                   )}
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Bank Reference / Receipt No.
+                    Referência bancária / Nº do recibo
                   </label>
                   <input
                     type="text"
                     value={formData.bankReference}
                     onChange={(e) => setFormData({ ...formData, bankReference: e.target.value })}
-                    placeholder="e.g., TXN123456789"
+                    placeholder="ex.: nº da operação / referência"
                     className="w-full px-4 py-3 border border-gray-200 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-gray-900 dark:focus:ring-gray-100 focus:border-gray-900 dark:focus:border-gray-100 dark:bg-gray-700 dark:text-white"
                   />
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Deposit Date
+                    Data do depósito
                   </label>
                   <input
                     type="date"
@@ -586,13 +649,13 @@ function PaymentsContent() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Notes (Optional)
+                  Observações (opcional)
                 </label>
                 <textarea
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                   rows={3}
-                  placeholder="Any additional information about the payment..."
+                  placeholder="Informação adicional sobre o pagamento..."
                   className="w-full px-4 py-3 border border-gray-200 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-gray-900 dark:focus:ring-gray-100 focus:border-gray-900 dark:focus:border-gray-100 dark:bg-gray-700 dark:text-white resize-none"
                 />
               </div>
@@ -610,13 +673,13 @@ function PaymentsContent() {
                 </button>
                 <button
                   type="submit"
-                  disabled={submitting}
+                  disabled={submitting || uploadingReceipt}
                   className="inline-flex items-center gap-2 px-6 py-2.5 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 rounded-md hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors disabled:opacity-50 font-medium"
                 >
                   {submitting ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      Submitting...
+                      A enviar comprovativo...
                     </>
                   ) : (
                     <>
@@ -631,7 +694,7 @@ function PaymentsContent() {
         </div>
       )}
 
-      {/* Payment History */}
+      {/* Histórico de pagamentos */}
       <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center gap-3">
           <div className="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-md flex items-center justify-center">
@@ -647,8 +710,8 @@ function PaymentsContent() {
             <div className="w-16 h-16 bg-gray-100 dark:bg-gray-700 rounded-2xl flex items-center justify-center mx-auto mb-4">
               <FileText className="w-8 h-8 text-gray-300 dark:text-gray-500" />
             </div>
-            <p className="text-gray-500 dark:text-gray-400 font-medium">No payment submissions yet</p>
-            <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">Submit your first bank deposit to get started</p>
+            <p className="text-gray-500 dark:text-gray-400 font-medium">Ainda não há pagamentos</p>
+            <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">Envie o seu primeiro depósito para começar</p>
           </div>
         ) : (
           <div className="divide-y divide-gray-100 dark:divide-gray-700">
@@ -670,12 +733,12 @@ function PaymentsContent() {
                   <div>
                     <p className="font-medium text-gray-900 dark:text-white">
                       {payment.isWalletDeposit
-                        ? 'Wallet Credit Deposit'
+                        ? 'Depósito de crédito na carteira'
                         : payment.subscription?.tenant?.name || 'Unknown Company'}
                     </p>
                     <p className="text-sm text-gray-500 dark:text-gray-400">
                       {payment.isWalletDeposit
-                        ? 'Adding funds to wallet'
+                        ? 'Adicionar fundos à carteira'
                         : `${payment.subscription?.tier?.displayName || 'Subscription'} - ${payment.periodMonths} month${payment.periodMonths > 1 ? 's' : ''}`}
                     </p>
                     <div className="flex items-center gap-4 mt-2 text-sm text-gray-500 dark:text-gray-400">
@@ -691,7 +754,7 @@ function PaymentsContent() {
                     </div>
                     {payment.status === 'rejected' && payment.reviewNotes && (
                       <p className="text-sm text-red-600 dark:text-red-400 mt-2 bg-red-50 dark:bg-red-900/30 px-3 py-2 rounded">
-                        Rejection reason: {payment.reviewNotes}
+                        Motivo da rejeição: {payment.reviewNotes}
                       </p>
                     )}
                   </div>

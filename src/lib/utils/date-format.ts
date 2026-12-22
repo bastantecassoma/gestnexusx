@@ -47,7 +47,7 @@ export function formatDate(
     const dateObj = typeof date === 'string' ? new Date(date) : date
     if (isNaN(dateObj.getTime())) return '-'
 
-    return dateObj.toLocaleDateString('en-US', DATE_FORMATS[format])
+    return dateObj.toLocaleDateString('pt-AO', DATE_FORMATS[format])
   } catch {
     return '-'
   }
@@ -69,7 +69,7 @@ export function formatTime(
     const dateObj = typeof date === 'string' ? new Date(date) : date
     if (isNaN(dateObj.getTime())) return '-'
 
-    return dateObj.toLocaleTimeString('en-US', TIME_FORMATS[format])
+    return dateObj.toLocaleTimeString('pt-AO', TIME_FORMATS[format])
   } catch {
     return '-'
   }
@@ -253,7 +253,7 @@ export function formatTenantDateTime(
 
   try {
     const d = typeof date === 'string' ? new Date(date) : date
-    const timePart = d.toLocaleTimeString('en-US', {
+    const timePart = d.toLocaleTimeString('pt-AO', {
       hour: 'numeric',
       minute: '2-digit',
       hour12: timeFormatStr === '12h',

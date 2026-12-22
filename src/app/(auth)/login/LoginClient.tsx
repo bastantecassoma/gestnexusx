@@ -52,7 +52,7 @@ function LoginForm() {
       })
 
       if (result?.error) {
-        setError('Invalid email or password')
+        setError('E-mail ou senha inválidos')
         setLoading(false)
       } else {
         broadcastAuthEvent('login', 'account')
@@ -60,7 +60,7 @@ function LoginForm() {
         router.refresh()
       }
     } catch {
-      setError('An error occurred. Please try again.')
+      setError('Ocorreu um erro. Tente novamente.')
       setLoading(false)
     }
   }
@@ -96,16 +96,16 @@ function LoginForm() {
         {/* Content */}
         <div className="relative z-10 flex flex-col justify-between p-12 w-full">
           <div>
-            <Logo variant="full" size={44} subtitle="Point of Sale System" />
+            <Logo variant="full" size={44} subtitle="Sistema de Ponto de Venda" />
           </div>
 
           <div>
             <h2 className="text-4xl xl:text-5xl font-extrabold leading-tight text-white mb-4 tracking-tight">
-              Welcome back to<br />
-              your <span className="bg-gradient-to-r from-amber-300 to-emerald-300 bg-clip-text text-transparent">dashboard.</span>
+              Bem-vindo de volta ao<br />
+              seu <span className="bg-gradient-to-r from-amber-300 to-emerald-300 bg-clip-text text-transparent">painel.</span>
             </h2>
             <p className="text-lg text-emerald-200 mb-10 max-w-md">
-              AI-powered POS & ERP for retail, restaurants, supermarkets, and auto service centers.
+              POS e ERP com IA para lojas, restaurantes, supermercados e centros de serviços automáticos.
             </p>
 
             {/* App mockup preview */}
@@ -120,10 +120,10 @@ function LoginForm() {
             {/* Feature highlights */}
             <div className="grid grid-cols-2 gap-3">
               {[
-                { icon: Sparkles, label: 'AI Analytics', desc: 'Smart predictions & insights', color: 'text-amber-300' },
-                { icon: Zap, label: 'Real-Time Sync', desc: 'Live updates everywhere', color: 'text-emerald-300' },
-                { icon: Users, label: 'Unlimited Users', desc: 'No per-user fees ever', color: 'text-violet-300' },
-                { icon: BarChart3, label: 'All Features', desc: 'Included on every plan', color: 'text-sky-300' },
+                { icon: Sparkles, label: 'Análises com IA', desc: 'Previsões inteligentes e insights', color: 'text-amber-300' },
+                { icon: Zap, label: 'Sincronização em tempo real', desc: 'Atualizações em tempo real em todos os locais', color: 'text-emerald-300' },
+                { icon: Users, label: 'Utilizadores ilimitados', desc: 'Sem cobrança por utilizador', color: 'text-violet-300' },
+                { icon: BarChart3, label: 'Todos os recursos', desc: 'Incluído em todos os planos', color: 'text-sky-300' },
               ].map((f) => (
                 <div key={f.label} className="flex items-center gap-3 p-3 rounded-md bg-white/10 backdrop-blur-sm border border-white/10">
                   <f.icon size={20} className={`${f.color} flex-shrink-0`} />
@@ -139,9 +139,9 @@ function LoginForm() {
           {/* Stats bar */}
           <div className="flex items-center gap-8 text-sm">
             {[
-              { value: '4', label: 'Business Types' },
-              { value: '100%', label: 'Data Isolation' },
-              { value: '99.9%', label: 'Uptime SLA' },
+              { value: '4', label: 'Tipos de negócio' },
+              { value: '100%', label: 'Isolamento de dados' },
+              { value: '99.9%', label: 'Disponibilidade (SLA)' },
             ].map((stat, i) => (
               <div key={stat.label} className="flex items-center gap-3">
                 {i > 0 && <div className="w-px h-8 bg-white/20" />}
@@ -164,22 +164,22 @@ function LoginForm() {
         <div className="w-full max-w-md relative z-10">
           {/* Mobile logo */}
           <div className="lg:hidden flex items-center justify-center mb-8">
-            <Logo variant="full" size={44} subtitle="Point of Sale System" />
+            <Logo variant="full" size={44} subtitle="Sistema de Ponto de Venda" />
           </div>
 
           {/* Form card */}
           <div className="glass-card-v2 rounded-2xl p-8">
             <div className="text-center mb-8">
-              <h2 className="text-2xl font-extrabold text-white">Welcome back</h2>
-              <p className="text-zinc-500 mt-1">Sign in to your account</p>
+              <h2 className="text-2xl font-extrabold text-white">Bem-vindo de volta</h2>
+              <p className="text-zinc-500 mt-1">Entre na sua conta</p>
             </div>
 
             {registered && (
               <div className="mb-6 p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-md flex items-center gap-3">
                 <CheckCircle className="text-emerald-400 flex-shrink-0" size={20} />
                 <div>
-                  <p className="text-emerald-300 font-semibold">Account created!</p>
-                  <p className="text-emerald-400 text-sm">Sign in to add your first business.</p>
+                  <p className="text-emerald-300 font-semibold">Conta criada!</p>
+                  <p className="text-emerald-400 text-sm">Entre para adicionar a sua primeira empresa.</p>
                 </div>
               </div>
             )}
@@ -193,7 +193,7 @@ function LoginForm() {
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-zinc-300 mb-2">
-                  Email Address
+                  Endereço de e-mail
                 </label>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" size={18} />
@@ -212,7 +212,7 @@ function LoginForm() {
 
               <div>
                 <label htmlFor="password" className="block text-sm font-medium text-zinc-300 mb-2">
-                  Password
+                  Senha
                 </label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" size={18} />
@@ -220,7 +220,7 @@ function LoginForm() {
                     id="password"
                     name="password"
                     type={showPassword ? 'text' : 'password'}
-                    placeholder="Enter your password"
+                    placeholder="Introduza a sua senha"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
@@ -238,7 +238,7 @@ function LoginForm() {
 
               <div className="flex justify-end">
                 <Link href="/forgot-password" className="text-sm text-emerald-400 hover:underline">
-                  Forgot password?
+                  Esqueceu a senha?
                 </Link>
               </div>
 
@@ -250,19 +250,19 @@ function LoginForm() {
                 {loading ? (
                   <>
                     <Loader2 size={20} className="animate-spin" />
-                    Signing in...
+                    A entrar...
                   </>
                 ) : (
-                  'Sign In'
+                  'Entrar'
                 )}
               </button>
             </form>
 
             <div className="mt-6 text-center">
               <p className="text-zinc-400">
-                Don&apos;t have an account?{' '}
+                Não tem uma conta?{' '}
                 <Link href="/register" className="text-emerald-400 hover:underline font-semibold">
-                  Create account
+                  Criar conta
                 </Link>
               </p>
             </div>
@@ -271,7 +271,7 @@ function LoginForm() {
           {/* Security badge */}
           <div className="mt-6 flex items-center justify-center gap-2 text-zinc-500">
             <ShieldCheck size={14} />
-            <span className="text-xs">Secure &amp; encrypted &middot; Enterprise security</span>
+            <span className="text-xs">Seguro e criptografado · Segurança empresarial</span>
           </div>
         </div>
       </div>
@@ -284,7 +284,7 @@ function LoginFallback() {
     <div className="min-h-screen flex items-center justify-center bg-[#09090b]">
       <div className="flex items-center gap-3">
         <Loader2 size={24} className="animate-spin text-emerald-500" />
-        <span className="text-zinc-400">Loading...</span>
+        <span className="text-zinc-400">A carregar...</span>
       </div>
     </div>
   )

@@ -29,7 +29,7 @@ interface PipelineData {
 }
 
 function formatCurrency(amount: number): string {
-  return (Number(amount) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  return (Number(amount) || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 }
 
 const FUNNEL_COLORS = ['#3b82f6', '#f59e0b', '#22c55e']

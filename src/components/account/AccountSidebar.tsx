@@ -21,48 +21,48 @@ import { formatCurrencyWithSymbol } from '@/lib/utils/currency'
 
 const navigation = [
   {
-    name: 'Overview',
+    name: 'Visão geral',
     href: '/account',
     icon: BarChart3,
     exact: true,
   },
   {
-    name: 'Sites',
+    name: 'Empresas',
     href: '/account/sites',
     icon: Building2,
   },
   {
-    name: 'Billing',
+    name: 'Facturação',
     href: '/account/billing',
     icon: CreditCard,
   },
   {
-    name: 'Plans',
+    name: 'Planos',
     href: '/account/plans',
     icon: Sparkles,
   },
   {
-    name: 'Payments',
+    name: 'Pagamentos',
     href: '/account/payments',
     icon: Banknote,
   },
   {
-    name: 'Wallet',
+    name: 'Carteira',
     href: '/account/wallet',
     icon: Wallet,
   },
   {
-    name: 'Team',
+    name: 'Equipa',
     href: '/account/team',
     icon: Users,
   },
   {
-    name: 'Activity',
+    name: 'Actividade',
     href: '/account/activity',
     icon: FileText,
   },
   {
-    name: 'Settings',
+    name: 'Definições',
     href: '/account/settings',
     icon: Settings,
   },
@@ -70,17 +70,17 @@ const navigation = [
 
 const secondaryNavigation = [
   {
-    name: 'Messages',
+    name: 'Mensagens',
     href: '/account/messages',
     icon: MessageSquare,
   },
   {
-    name: 'Notifications',
+    name: 'Notificações',
     href: '/account/notifications',
     icon: Bell,
   },
   {
-    name: 'Support',
+    name: 'Suporte',
     href: '/account/support',
     icon: HelpCircle,
   },
@@ -94,7 +94,7 @@ interface AccountSidebarProps {
 export function AccountSidebar({ mobileOpen = false, onMobileClose }: AccountSidebarProps) {
   const pathname = usePathname()
   const [walletBalance, setWalletBalance] = useState(0)
-  const [currency, setCurrency] = useState('LKR')
+  const [currency, setCurrency] = useState('AOA')
 
   // Close mobile sidebar on route change
   useEffect(() => {
@@ -109,7 +109,7 @@ export function AccountSidebar({ mobileOpen = false, onMobileClose }: AccountSid
         if (res.ok) {
           const data = await res.json()
           setWalletBalance(data.balance || 0)
-          setCurrency(data.currency || 'LKR')
+          setCurrency(data.currency || 'AOA')
         }
       } catch (error) {
         console.error('Failed to fetch wallet:', error)
@@ -155,7 +155,7 @@ export function AccountSidebar({ mobileOpen = false, onMobileClose }: AccountSid
 
         <div className="mt-8 pt-4 border-t border-gray-200 dark:border-gray-700">
           <p className="px-3 text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2">
-            Support
+            Suporte
           </p>
           {secondaryNavigation.map((item) => {
             const active = isActive(item.href)
@@ -186,13 +186,13 @@ export function AccountSidebar({ mobileOpen = false, onMobileClose }: AccountSid
       <div className="border-t border-gray-200 dark:border-gray-700 p-4">
         <div className="rounded bg-gray-50 dark:bg-gray-900/50 p-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Wallet Balance</span>
+            <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Saldo da carteira</span>
             <Link
               href="/account/wallet"
               onClick={onMobileClose}
               className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
             >
-              Add
+              Carregar
             </Link>
           </div>
           <p className="mt-1 text-lg font-semibold text-gray-900 dark:text-white">

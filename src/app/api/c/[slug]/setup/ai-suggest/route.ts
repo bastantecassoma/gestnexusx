@@ -73,7 +73,7 @@ export async function POST(
 
       const prompt = `Business type: ${context?.businessType || 'retail'}
 Country: ${context?.countryName || context?.country || 'Unknown'}
-Currency: ${context?.currency || 'LKR'}
+Currency: ${context?.currency || 'AOA'}
 Company: ${context?.companyName || 'New Business'}
 
 User question: ${trimmedQuestion}`
@@ -115,7 +115,7 @@ User question: ${trimmedQuestion}`
       if (isTenantAIEnabled(tenant) && country && taxSuggestion.taxRate === 0) {
         const aiResult = await generateJSON<BusinessProfileSuggestion>(
           `For a ${businessType} business in ${countryName || country}, suggest:
-1. Standard VAT/GST/Sales tax rate (number)
+1. Standard IVA/GST/Sales tax rate (number)
 2. Whether prices are typically tax-inclusive (boolean)
 3. A brief note about the tax (1 sentence)
 
@@ -193,7 +193,7 @@ Return JSON: { "suggestedCenters": ["Center 1", "Center 2", ...] }`,
     if (step === 'business_config') {
       const businessType = context?.businessType || 'retail'
       const countryName = context?.countryName || context?.country || 'any country'
-      const currency = context?.currency || 'LKR'
+      const currency = context?.currency || 'AOA'
 
       if (!isTenantAIEnabled(tenant)) {
         return NextResponse.json({ suggestedCategories: [] })
@@ -234,7 +234,7 @@ Respond with JSON: { ${extraSchema}"suggestedCategories": ["Category 1", "Catego
     if (step === 'pos') {
       const businessType = context?.businessType || 'retail'
       const countryName = context?.countryName || context?.country || 'any country'
-      const currency = context?.currency || 'LKR'
+      const currency = context?.currency || 'AOA'
 
       if (!isTenantAIEnabled(tenant)) {
         return NextResponse.json({

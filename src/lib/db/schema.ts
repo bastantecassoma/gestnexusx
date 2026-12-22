@@ -201,11 +201,11 @@ export const accounts = pgTable('accounts', {
   passwordHash: text('password_hash').notNull(),
   fullName: varchar('full_name', { length: 255 }).notNull(),
   phone: varchar('phone', { length: 50 }).notNull().unique(),
-  country: varchar('country', { length: 2 }).notNull().default('LK'), // ISO 3166-1 alpha-2
-  currency: varchar('currency', { length: 3 }).notNull().default('LKR'), // ISO 4217
+  country: varchar('country', { length: 2 }).notNull().default('AO'), // ISO 3166-1 alpha-2
+  currency: varchar('currency', { length: 3 }).notNull().default('AOA'), // ISO 4217
   // Preferences
-  language: varchar('language', { length: 10 }).notNull().default('en'),
-  timezone: varchar('timezone', { length: 50 }).notNull().default('Asia/Colombo'),
+  language: varchar('language', { length: 10 }).notNull().default('pt'),
+  timezone: varchar('timezone', { length: 50 }).notNull().default('Africa/Luanda'),
   dateFormat: varchar('date_format', { length: 20 }).notNull().default('DD/MM/YYYY'),
   theme: varchar('theme', { length: 20 }).notNull().default('system'), // 'light', 'dark', 'system'
   // Notification preferences
@@ -256,7 +256,7 @@ export const pricingTiers = pgTable('pricing_tiers', {
   displayName: varchar('display_name', { length: 100 }).notNull(),
   priceMonthly: decimal('price_monthly', { precision: 10, scale: 2 }),
   priceYearly: decimal('price_yearly', { precision: 10, scale: 2 }),
-  currency: varchar('currency', { length: 3 }).notNull().default('LKR'), // ISO 4217 currency code
+  currency: varchar('currency', { length: 3 }).notNull().default('AOA'), // ISO 4217 currency code
   maxUsers: integer('max_users'),
   maxSalesMonthly: integer('max_sales_monthly'),
   maxDatabaseBytes: bigint('max_database_bytes', { mode: 'number' }),
@@ -280,11 +280,11 @@ export const tenants = pgTable('tenants', {
   logoUrl: text('logo_url'),
   logoSize: integer('logo_size'), // Logo file size in bytes (for storage tracking)
   businessType: businessTypeEnum('business_type').notNull().default('retail'),
-  country: varchar('country', { length: 2 }).notNull().default('LK'), // ISO 3166-1 alpha-2
-  currency: varchar('currency', { length: 3 }).notNull().default('LKR'), // ISO 4217
+  country: varchar('country', { length: 2 }).notNull().default('AO'), // ISO 3166-1 alpha-2
+  currency: varchar('currency', { length: 3 }).notNull().default('AOA'), // ISO 4217
   dateFormat: varchar('date_format', { length: 20 }).notNull().default('DD/MM/YYYY'),
   timeFormat: varchar('time_format', { length: 10 }).notNull().default('12h'),
-  timezone: varchar('timezone', { length: 50 }).notNull().default('Asia/Colombo'),
+  timezone: varchar('timezone', { length: 50 }).notNull().default('Africa/Luanda'),
   plan: planEnum('plan').notNull().default('trial'),
   planExpiresAt: timestamp('plan_expires_at'),
   status: tenantStatusEnum('status').notNull().default('active'),
@@ -459,7 +459,7 @@ export const paymentDeposits = pgTable('payment_deposits', {
   accountId: uuid('account_id').notNull().references(() => accounts.id),
   subscriptionId: uuid('subscription_id').references(() => subscriptions.id),
   amount: decimal('amount', { precision: 12, scale: 2 }).notNull(),
-  currency: varchar('currency', { length: 3 }).notNull().default('LKR'),
+  currency: varchar('currency', { length: 3 }).notNull().default('AOA'),
   bankReference: varchar('bank_reference', { length: 100 }), // Bank transaction reference
   depositDate: date('deposit_date').notNull(), // When user made the deposit
   receiptUrl: text('receipt_url'), // Uploaded receipt image
@@ -514,7 +514,7 @@ export const creditTransactions = pgTable('credit_transactions', {
   accountId: uuid('account_id').notNull().references(() => accounts.id),
   type: varchar('type', { length: 10 }).notNull(), // 'credit' or 'debit'
   amount: decimal('amount', { precision: 12, scale: 2 }).notNull(),
-  currency: varchar('currency', { length: 3 }).notNull().default('LKR'),
+  currency: varchar('currency', { length: 3 }).notNull().default('AOA'),
   description: text('description').notNull(),
   balanceAfter: decimal('balance_after', { precision: 12, scale: 2 }).notNull(),
   // Reference to payment deposit if this was from a bank deposit
@@ -1375,7 +1375,7 @@ export const vehicleImports = pgTable('vehicle_imports', {
   freightCost: decimal('freight_cost', { precision: 14, scale: 2 }),
   insuranceCost: decimal('insurance_cost', { precision: 14, scale: 2 }),
   cifValue: decimal('cif_value', { precision: 14, scale: 2 }),
-  cifCurrency: varchar('cif_currency', { length: 3 }).default('USD'),
+  cifCurrency: varchar('cif_currency', { length: 3 }).default('AOA'),
   exchangeRate: decimal('exchange_rate', { precision: 12, scale: 6 }),
   cifValueLkr: decimal('cif_value_lkr', { precision: 14, scale: 2 }),
   // Sri Lanka Tax Breakdown
@@ -4577,7 +4577,7 @@ export const payhereTransactions = pgTable('payhere_transactions', {
   orderId: varchar('order_id', { length: 100 }).notNull().unique(),
   payherePaymentId: varchar('payhere_payment_id', { length: 100 }),
   amount: decimal('amount', { precision: 12, scale: 2 }).notNull(),
-  currency: varchar('currency', { length: 3 }).notNull().default('LKR'),
+  currency: varchar('currency', { length: 3 }).notNull().default('AOA'),
   status: payhereTransactionStatusEnum('status').notNull().default('pending'),
   paymentMethod: varchar('payment_method', { length: 50 }),
   description: text('description'),
@@ -4621,7 +4621,7 @@ export const lockoutEventsRelations = relations(lockoutEvents, ({ one }) => ({
 // Exchange rate cache - server-side rate storage
 export const exchangeRateCache = pgTable('exchange_rate_cache', {
   id: uuid('id').primaryKey().defaultRandom(),
-  baseCurrency: varchar('base_currency', { length: 3 }).notNull().default('USD'),
+  baseCurrency: varchar('base_currency', { length: 3 }).notNull().default('AOA'),
   rates: jsonb('rates').notNull().default('{}'),
   source: varchar('source', { length: 50 }),
   fetchedAt: timestamp('fetched_at').defaultNow().notNull(),
@@ -4657,7 +4657,7 @@ export const chartOfAccounts = pgTable('chart_of_accounts', {
   rootType: accountRootTypeEnum('root_type').notNull(),
   accountType: accountTypeEnum('account_type').notNull(),
   isGroup: boolean('is_group').notNull().default(false),
-  currency: varchar('currency', { length: 3 }).notNull().default('LKR'),
+  currency: varchar('currency', { length: 3 }).notNull().default('AOA'),
   balance: decimal('balance', { precision: 15, scale: 2 }).notNull().default('0'),
   isSystemAccount: boolean('is_system_account').notNull().default(false),
   isActive: boolean('is_active').notNull().default(true),
@@ -5240,7 +5240,7 @@ export const paymentRequests = pgTable('payment_requests', {
   partyType: paymentEntryPartyTypeEnum('party_type').notNull(),
   partyId: uuid('party_id').notNull(),
   amount: decimal('amount', { precision: 15, scale: 2 }).notNull(),
-  currency: varchar('currency', { length: 3 }).notNull().default('LKR'),
+  currency: varchar('currency', { length: 3 }).notNull().default('AOA'),
   emailTo: varchar('email_to', { length: 255 }),
   subject: varchar('subject', { length: 255 }),
   message: text('message'),

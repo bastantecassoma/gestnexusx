@@ -280,11 +280,17 @@ export async function POST(request: NextRequest) {
     const now = new Date()
 
     // Pre-fetch trial tier outside transaction (read-only, immutable)
-    const trialTier = await db.query.pricingTiers.findFirst({
+    let trialTier = await db.query.pricingTiers.findFirst({
       where: eq(pricingTiers.name, 'trial'),
     })
     if (!trialTier) {
-      return NextResponse.json({ error: 'System configuration error: trial tier not found. Please contact support.' }, { status: 500 })
+      // fallback: primeiro plano activo gratuito (compatibilidade com ambientes sem seed "trial")
+      trialTier = await db.query.pricingTiers.findFirst({
+        where: and(eq(pricingTiers.isActive, true), eq(pricingTiers.priceMonthly, '0.00')),
+      }) as typeof trialTier
+    }
+    if (!trialTier) {
+      return NextResponse.json({ error: 'Erro de configuração do sistema: plano de avaliação não encontrado. Contacte o suporte.' }, { status: 500 })
     }
 
     const result = await db.transaction(async (tx) => {

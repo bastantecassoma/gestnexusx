@@ -64,15 +64,15 @@ export function PurchaseInvoiceTemplate({
   businessEmail,
   currencyCode
 }: PurchaseInvoiceTemplateProps) {
-  const currency = currencyCode || 'LKR'
+  const currency = currencyCode || 'AOA'
   const formatCurrency = (value: string | null) => {
     if (!value) return '-'
-    return `${currency} ${parseFloat(value).toLocaleString('en-US', { minimumFractionDigits: 2 })}`
+    return `${currency} ${parseFloat(value).toLocaleString('pt-AO', { minimumFractionDigits: 2 })}`
   }
 
   const formatDate = (date: string | null) => {
     if (!date) return '-'
-    return new Date(date).toLocaleDateString('en-US', {
+    return new Date(date).toLocaleDateString('pt-AO', {
       year: 'numeric',
       month: 'long',
       day: 'numeric'
@@ -81,7 +81,7 @@ export function PurchaseInvoiceTemplate({
 
   const formatDateTime = (date: string | null) => {
     if (!date) return '-'
-    return new Date(date).toLocaleString('en-US', {
+    return new Date(date).toLocaleString('pt-AO', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',

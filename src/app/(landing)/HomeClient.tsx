@@ -31,9 +31,9 @@ const allFeatures = [
   { category: 'Inventory', color: 'bg-amber-500', items: ['Multi-Warehouse', 'Stock Transfers', 'Reorder Alerts', 'Batch Tracking', 'Stock Movements', 'Purchase Orders', 'Suppliers'] },
   { category: 'Accounting', color: 'bg-sky-500', items: ['Chart of Accounts', 'Journal Entries', 'Bank Accounts', 'Budgets', 'Cost Centers', 'Tax Templates', 'Period Closing'] },
   { category: 'HR & Payroll', color: 'bg-violet-500', items: ['Employee Records', 'Salary Structures', 'Payroll Runs', 'Salary Slips', 'Employee Advances', 'Attendance'] },
-  { category: 'Restaurant', color: 'bg-orange-500', items: ['Kitchen Display', 'Table Management', 'Floor Plan', 'Reservations', 'Recipe Costing', 'Waste Tracking', 'Deliveries'] },
-  { category: 'Auto Service', color: 'bg-rose-500', items: ['Work Orders', 'Vehicle Tracking', 'Inspections', 'Insurance Estimates', 'Parts Management', 'Labor Guides'] },
-  { category: 'Platform', color: 'bg-stone-500', items: ['Real-time sync', 'AI Intelligence', 'Multi-Currency', 'Role-Based Access', 'Custom Reports', 'Export Excel/PDF'] },
+  { category: 'Restaurante', color: 'bg-orange-500', items: ['Ecrã de Cozinha', 'Gestão de Mesas', 'Planta da Sala', 'Reservas', 'Custo de Receitas', 'Controlo de Desperdício', 'Deliveries'] },
+  { category: 'Oficina Auto', color: 'bg-rose-500', items: ['Ordens de Serviço', 'Rastreio de Viaturas', 'Inspeções', 'Orçamentos de Seguros', 'Gestão de Peças', 'Guias de Mão de Obra'] },
+  { category: 'Platform', color: 'bg-stone-500', items: ['Real-time sync', 'AI Intelligence', 'Multi-moeda', 'Role-Based Access', 'Custom Reports', 'Export Excel/PDF'] },
 ]
 
 /* ── Pricing helpers ── */
@@ -55,9 +55,9 @@ function formatBytesShort(bytes: number | null): string {
 }
 
 const fallbackPricingTiers = [
-  { name: 'Free', price: 'Free', period: 'forever', features: ['All Features', 'Unlimited Users', '80 MB Database', '100 MB Files'] },
-  { name: 'Starter', price: 'Rs 1,990', period: 'month', features: ['All Features', 'Unlimited Users', '500 MB Database', '500 MB Files'] },
-  { name: 'Professional', price: 'Rs 4,990', period: 'month', features: ['All Features', 'Unlimited Users', '3 GB Database', '2 GB Files'], popular: true },
+  { name: 'Free', price: 'Free', period: 'forever', features: ['All Features', 'Utilizadores ilimitados', '80 MB Database', '100 MB Files'] },
+  { name: 'Starter', price: 'Rs 1,990', period: 'month', features: ['All Features', 'Utilizadores ilimitados', '500 MB Database', '500 MB Files'] },
+  { name: 'Professional', price: 'Rs 4,990', period: 'month', features: ['All Features', 'Utilizadores ilimitados', '3 GB Database', '2 GB Files'], popular: true },
 ]
 
 export default function HomeClient() {
@@ -75,7 +75,7 @@ export default function HomeClient() {
         const data: ApiTier[] = await res.json()
         if (!Array.isArray(data) || data.length === 0 || cancelled) return
 
-        const isConverted = currency !== 'LKR'
+        const isConverted = currency !== 'AOA'
         const preview = data.slice(0, 3).map((tier) => {
           const isCustom = tier.priceMonthly == null
           if (isCustom) {
@@ -85,7 +85,7 @@ export default function HomeClient() {
               period: 'custom',
               features: [
                 'All Features',
-                'Unlimited Users',
+                'Utilizadores ilimitados',
                 tier.maxDatabaseBytes ? `${formatBytesShort(tier.maxDatabaseBytes)} Database` : 'Custom Storage',
               ],
               popular: tier.name === 'professional',
@@ -99,11 +99,11 @@ export default function HomeClient() {
             priceDisplay = 'Free'
           } else if (isConverted) {
             const converted = convertFromLKR(priceLKR)
-            priceDisplay = `~${symbol}${converted.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`
+            priceDisplay = `~${symbol}${converted.toLocaleString('pt-AO', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`
           } else {
-            priceDisplay = `Rs ${priceLKR.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`
+            priceDisplay = `Rs ${priceLKR.toLocaleString('pt-AO', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`
           }
-          const features: string[] = ['All Features', 'Unlimited Users']
+          const features: string[] = ['All Features', 'Utilizadores ilimitados']
           if (tier.maxDatabaseBytes) features.push(`${formatBytesShort(tier.maxDatabaseBytes)} Database`)
           if (tier.maxFileStorageBytes) features.push(`${formatBytesShort(tier.maxFileStorageBytes)} Files`)
           return {
@@ -130,9 +130,9 @@ export default function HomeClient() {
     { key: 'inventory', label: 'Inventory', icon: Package, gradient: 'from-amber-500 to-orange-500', mockup: <MockInventory />, description: 'Multi-warehouse tracking with reorder alerts, stock transfers, and complete movement history.', features: ['Multi-warehouse support', 'Smart reorder alerts', 'Stock transfers', 'Batch & serial tracking', 'Min/max stock levels', 'Movement history'] },
     { key: 'accounting', label: 'Accounting', icon: Calculator, gradient: 'from-sky-500 to-blue-500', mockup: <MockAccounting />, description: 'Complete double-entry accounting with chart of accounts, journal entries, bank reconciliation, and financial insights.', features: ['Chart of accounts', 'Journal entries', 'Bank reconciliation', 'Financial statements', 'Tax management', 'Budget tracking'] },
     { key: 'hr', label: 'HR & Payroll', icon: Users, gradient: 'from-violet-500 to-purple-500', mockup: <MockDashboard />, description: 'Employee management, salary structures, payroll runs, advances, attendance tracking, and leave management.', features: ['Employee profiles', 'Salary structures', 'Payroll processing', 'Employee advances', 'Attendance tracking', 'Leave management'] },
-    { key: 'kitchen', label: 'Restaurant Kitchen', icon: Utensils, gradient: 'from-orange-500 to-red-500', mockup: <MockKitchenDisplay />, description: 'Real-time kitchen display system with order queues, status tracking, and automatic notifications.', features: ['Order queue management', 'Status tracking', 'Priority ordering', 'Cook time tracking', 'Auto-notifications', 'Multi-station support'] },
+    { key: 'kitchen', label: 'Restaurante Kitchen', icon: Utensils, gradient: 'from-orange-500 to-red-500', mockup: <MockKitchenDisplay />, description: 'Real-time kitchen display system with order queues, status tracking, and automatic notifications.', features: ['Order queue management', 'Status tracking', 'Priority ordering', 'Cook time tracking', 'Auto-notifications', 'Multi-station support'] },
     { key: 'tables', label: 'Tables', icon: Monitor, gradient: 'from-rose-500 to-pink-500', mockup: <MockTables />, description: 'Visual table management with floor plan designer, real-time status updates, and reservation integration.', features: ['Floor plan designer', 'Real-time table status', 'Table merging & splitting', 'Reservation linking', 'Capacity management', 'Waiter assignment'] },
-    { key: 'workorders', label: 'Auto Service', icon: Wrench, gradient: 'from-indigo-500 to-violet-500', mockup: <MockWorkOrders />, description: 'Complete work order management with vehicle tracking, inspections, and insurance estimate integration.', features: ['Work order management', 'Vehicle tracking', 'Multi-point inspections', 'Insurance estimates', 'Parts management', 'Labor guides'] },
+    { key: 'workorders', label: 'Oficina Auto', icon: Wrench, gradient: 'from-indigo-500 to-violet-500', mockup: <MockWorkOrders />, description: 'Complete work order management with vehicle tracking, inspections, and insurance estimate integration.', features: ['Work order management', 'Vehicle tracking', 'Multi-point inspections', 'Insurance estimates', 'Parts management', 'Labor guides'] },
     { key: 'dashboard', label: 'AI Dashboard', icon: Brain, gradient: 'from-emerald-600 to-amber-500', mockup: <MockDashboard />, description: 'Real-time dashboards with AI chat assistant, sales analytics, and business intelligence.', features: ['Real-time metrics', 'AI chat assistant', 'Sales trend analysis', 'Smart warnings', 'Custom reports', 'Export to Excel/PDF'] },
   ]
 
@@ -163,55 +163,55 @@ export default function HomeClient() {
               <div>
                 <div className="flex flex-wrap items-center gap-3 mb-6">
                   <HeroBadge
-                    text="AI-Powered Business Platform"
+                    text="Plataforma de Gestão com IA"
                     icon={<Sparkles className="w-4 h-4 text-emerald-600" />}
                     className="!bg-white/10 !border-white/20 !text-white backdrop-blur-sm !mb-0"
                   />
                   <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 backdrop-blur-sm">
                     <Check className="w-3.5 h-3.5" />
-                    Free Forever
+                    Grátis para sempre
                   </span>
                 </div>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] text-white tracking-tight">
                   The Smart ERP for{' '}
-                  <span className="gradient-text-animate">Every Business</span>
+                  <span className="gradient-text-animate">Qualquer Negócio</span>
                 </h1>
                 <p className="mt-6 text-lg sm:text-xl text-white/80 leading-relaxed max-w-xl">
                   POS, inventory, accounting, HR, and AI analytics — all in one platform.
                   Built for retail, restaurants, supermarkets, and auto service.{' '}
-                  <strong className="text-white">Free Forever. Unlimited Users. No Credit Card.</strong>
+                  <strong className="text-white">Grátis para sempre. Utilizadores ilimitados. Sem cartão de crédito.</strong>
                 </p>
                 <div className="mt-8 flex flex-wrap gap-4">
                   <Link
                     href="/register"
                     className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-white bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 rounded-md transition-all shadow-lg shadow-emerald-600/25 hover:shadow-emerald-600/40 hover:-translate-y-0.5"
                   >
-                    Get Started Free
+                    Começar grátis
                     <ArrowRight className="w-5 h-5" />
                   </Link>
                   <Link
                     href="/features"
                     className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold border border-white/30 text-white hover:bg-white/10 rounded-md transition-all hover:-translate-y-0.5"
                   >
-                    See All Features
+                    Ver todas as funcionalidades
                   </Link>
                 </div>
                 <div className="mt-8 flex flex-wrap items-center gap-6 text-sm text-white/60">
                   <div className="flex items-center gap-1.5">
                     <Gift className="w-4 h-4 text-emerald-400" />
-                    Free Forever
+                    Grátis para sempre
                   </div>
                   <div className="flex items-center gap-1.5">
                     <Users className="w-4 h-4 text-emerald-400" />
-                    Unlimited Users
+                    Utilizadores ilimitados
                   </div>
                   <div className="flex items-center gap-1.5">
                     <Shield className="w-4 h-4 text-amber-400" />
-                    Advanced Security
+                    Segurança avançada
                   </div>
                   <div className="flex items-center gap-1.5">
                     <Sparkles className="w-4 h-4 text-rose-400" />
-                    AI-Powered
+                    Com IA
                   </div>
                 </div>
               </div>
@@ -236,13 +236,13 @@ export default function HomeClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn className="text-center mb-8">
             <p className="text-sm font-semibold uppercase tracking-widest text-zinc-500">
-              Built with Modern Technology
+              Construído com tecnologia moderna
             </p>
           </FadeIn>
           <LogoMarquee speed={30}>
             {[
               'Modern Stack', 'Real-Time Sync', 'Complete Data Isolation',
-              'AI Analytics', 'Advanced Security', 'Multi-Currency', 'Mobile Ready', 'Cloud Native',
+              'Análises com IA', 'Segurança avançada', 'Multi-moeda', 'Pronto para mobile', 'Cloud nativo',
             ].map((tech) => (
               <span
                 key={tech}
@@ -274,7 +274,7 @@ export default function HomeClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badge="Live Preview"
-            title="Explore by category"
+            title="Explore por categoria"
             highlight="category"
             subtitle="Click any tab to see exactly how RetailSmart works for your business."
           />
@@ -307,13 +307,13 @@ export default function HomeClient() {
                 <div className="absolute inset-0 p-6 flex flex-col justify-end">
                   <div className="flex items-center gap-2 mb-2">
                     <Store className="w-5 h-5 text-sky-300" />
-                    <h3 className="text-xl font-bold text-white">Retail Store</h3>
+                    <h3 className="text-xl font-bold text-white">Loja de Retalho</h3>
                   </div>
                   <p className="text-white/80 text-sm max-w-sm mb-3">
-                    Complete POS with barcode scanning, multi-warehouse inventory, loyalty programs, and layaway.
+                    POS completo com leitura de código de barras, inventário multi-armazém, programas de fidelidade e layaway.
                   </p>
                   <span className="inline-flex items-center gap-1 text-sm font-semibold text-sky-300 group-hover:text-white transition-colors">
-                    Explore <ArrowRight className="w-4 h-4" />
+                    Explorar <ArrowRight className="w-4 h-4" />
                   </span>
                 </div>
                 <div className="absolute top-4 right-4 w-24 opacity-60 group-hover:opacity-80 transition-opacity">
@@ -324,12 +324,12 @@ export default function HomeClient() {
               </Link>
             </StaggerItem>
 
-            {/* Restaurant */}
+            {/* Restaurante */}
             <StaggerItem>
               <Link href="/restaurant" className="group relative block overflow-hidden rounded-2xl h-80">
                 <Image
                   src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800"
-                  alt="Restaurant"
+                  alt="Restaurante"
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, 50vw"
@@ -338,13 +338,13 @@ export default function HomeClient() {
                 <div className="absolute inset-0 p-6 flex flex-col justify-end">
                   <div className="flex items-center gap-2 mb-2">
                     <Utensils className="w-5 h-5 text-orange-300" />
-                    <h3 className="text-xl font-bold text-white">Restaurant</h3>
+                    <h3 className="text-xl font-bold text-white">Restaurante</h3>
                   </div>
                   <p className="text-white/80 text-sm max-w-sm mb-3">
-                    Kitchen display, table management, reservations, recipe costing, and multi-channel orders.
+                    Ecrã de cozinha, gestão de mesas, reservas, custo de receitas e pedidos multicanal.
                   </p>
                   <span className="inline-flex items-center gap-1 text-sm font-semibold text-orange-300 group-hover:text-white transition-colors">
-                    Explore <ArrowRight className="w-4 h-4" />
+                    Explorar <ArrowRight className="w-4 h-4" />
                   </span>
                 </div>
                 <div className="absolute top-4 right-4 w-24 opacity-60 group-hover:opacity-80 transition-opacity">
@@ -355,12 +355,12 @@ export default function HomeClient() {
               </Link>
             </StaggerItem>
 
-            {/* Supermarket */}
+            {/* Supermercado */}
             <StaggerItem>
               <Link href="/supermarket" className="group relative block overflow-hidden rounded-2xl h-80">
                 <Image
                   src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=800"
-                  alt="Supermarket"
+                  alt="Supermercado"
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, 50vw"
@@ -369,13 +369,13 @@ export default function HomeClient() {
                 <div className="absolute inset-0 p-6 flex flex-col justify-end">
                   <div className="flex items-center gap-2 mb-2">
                     <ShoppingCart className="w-5 h-5 text-emerald-300" />
-                    <h3 className="text-xl font-bold text-white">Supermarket</h3>
+                    <h3 className="text-xl font-bold text-white">Supermercado</h3>
                   </div>
                   <p className="text-white/80 text-sm max-w-sm mb-3">
-                    High-volume checkout, department management, batch tracking, and category analytics.
+                    Checkout de alto volume, gestão de departamentos, rastreio por lote e análises por categoria.
                   </p>
                   <span className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-300 group-hover:text-white transition-colors">
-                    Explore <ArrowRight className="w-4 h-4" />
+                    Explorar <ArrowRight className="w-4 h-4" />
                   </span>
                 </div>
                 <div className="absolute top-4 right-4 w-24 opacity-60 group-hover:opacity-80 transition-opacity">
@@ -386,7 +386,7 @@ export default function HomeClient() {
               </Link>
             </StaggerItem>
 
-            {/* Auto Service */}
+            {/* Oficina Auto */}
             <StaggerItem>
               <Link href="/auto-service" className="group relative block overflow-hidden rounded-2xl h-80">
                 <Image
@@ -400,13 +400,13 @@ export default function HomeClient() {
                 <div className="absolute inset-0 p-6 flex flex-col justify-end">
                   <div className="flex items-center gap-2 mb-2">
                     <Wrench className="w-5 h-5 text-violet-300" />
-                    <h3 className="text-xl font-bold text-white">Auto Service</h3>
+                    <h3 className="text-xl font-bold text-white">Oficina Auto</h3>
                   </div>
                   <p className="text-white/80 text-sm max-w-sm mb-3">
-                    Work orders, vehicle tracking, inspections, insurance estimates, and parts management.
+                    Ordens de serviço, rastreio de viaturas, inspeções, orçamentos de seguros e gestão de peças.
                   </p>
                   <span className="inline-flex items-center gap-1 text-sm font-semibold text-violet-300 group-hover:text-white transition-colors">
-                    Explore <ArrowRight className="w-4 h-4" />
+                    Explorar <ArrowRight className="w-4 h-4" />
                   </span>
                 </div>
                 <div className="absolute top-4 right-4 w-24 opacity-60 group-hover:opacity-80 transition-opacity">
@@ -417,7 +417,7 @@ export default function HomeClient() {
               </Link>
             </StaggerItem>
 
-            {/* Vehicle Dealership */}
+            {/* Stand Automóvel */}
             <StaggerItem className="md:col-span-2">
               <Link href="/dealership" className="group relative block overflow-hidden rounded-2xl h-80">
                 <Image
@@ -431,13 +431,13 @@ export default function HomeClient() {
                 <div className="absolute inset-0 p-6 flex flex-col justify-end">
                   <div className="flex items-center gap-2 mb-2">
                     <Car className="w-5 h-5 text-cyan-300" />
-                    <h3 className="text-xl font-bold text-white">Vehicle Dealership</h3>
+                    <h3 className="text-xl font-bold text-white">Stand Automóvel</h3>
                   </div>
                   <p className="text-white/80 text-sm max-w-lg mb-3">
-                    New and used vehicle sales, trade-in management, test drive scheduling, financing, and full inventory tracking for cars, motorbikes, and more.
+                    Venda de viaturas novas e usadas, retomas, agendamento de test-drives, financiamento e controlo total de inventário para carros, motas e mais.
                   </p>
                   <span className="inline-flex items-center gap-1 text-sm font-semibold text-cyan-300 group-hover:text-white transition-colors">
-                    Explore <ArrowRight className="w-4 h-4" />
+                    Explorar <ArrowRight className="w-4 h-4" />
                   </span>
                 </div>
               </Link>
@@ -504,8 +504,8 @@ export default function HomeClient() {
       <section className="section-bg-subtle py-20 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            badge="All Features"
-            title="Everything your business needs"
+            badge="Todas as funcionalidades"
+            title="Tudo o que o seu negócio precisa"
             highlight="Everything"
             subtitle="All features are included on every plan. No feature gating, no hidden costs."
           />
@@ -632,12 +632,12 @@ export default function HomeClient() {
       </section>
 
       {/* ══════════════════════════════════════════════
-          Section 11 — Pricing Preview
+          Secção 11 — Pré-visualização de preços
          ══════════════════════════════════════════════ */}
       <section className="section-bg-white py-20 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            badge="Pricing"
+            badge="Preços"
             title="Simple, transparent pricing"
             highlight="transparent pricing"
             subtitle="All features on every plan. No per-user fees. Your first company is free forever."
@@ -647,7 +647,7 @@ export default function HomeClient() {
           <FadeIn className="text-center -mt-6 mb-10">
             <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-emerald-500/10 text-emerald-400 text-sm font-semibold border border-emerald-500/30">
               <Check className="w-4 h-4" />
-              All features included on every plan
+              Todas as funcionalidades incluídas em todos os planos
             </span>
           </FadeIn>
 
@@ -670,7 +670,7 @@ export default function HomeClient() {
               href="/pricing"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
             >
-              View full pricing <ArrowRight className="w-4 h-4" />
+              Ver preços completos <ArrowRight className="w-4 h-4" />
             </Link>
           </FadeIn>
         </div>
@@ -681,7 +681,7 @@ export default function HomeClient() {
          ══════════════════════════════════════════════ */}
       <CTASection
         title="Ready to transform your business?"
-        subtitle="Start managing your business with RetailSmart ERP. All features included, unlimited users, free forever."
+        subtitle="Comece a gerir o seu negócio com o RetailSmart ERP. Todas as funcionalidades incluídas, utilizadores ilimitados, grátis para sempre."
       />
     </PageWrapper>
   )

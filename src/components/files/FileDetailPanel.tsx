@@ -85,7 +85,7 @@ function formatSize(bytes: number | null): string {
 }
 
 function formatDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString('en-US', {
+  return new Date(dateStr).toLocaleDateString('pt-AO', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -93,7 +93,7 @@ function formatDate(dateStr: string): string {
 }
 
 function formatDateTime(dateStr: string): string {
-  return new Date(dateStr).toLocaleString('en-US', {
+  return new Date(dateStr).toLocaleString('pt-AO', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',

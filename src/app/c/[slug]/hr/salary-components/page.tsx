@@ -299,7 +299,7 @@ export default function SalaryComponentsPage() {
                             </span>
                           ) : comp.defaultAmount ? (
                             <span>
-                              {new Intl.NumberFormat('en-US', {
+                              {new Intl.NumberFormat('pt-AO', {
                                 minimumFractionDigits: 2,
                               }).format(Number(comp.defaultAmount))}
                             </span>
@@ -666,7 +666,7 @@ export default function SalaryComponentsPage() {
                 <div>
                   <span className="text-gray-500 block text-xs mb-0.5">Default Amount</span>
                   <span>
-                    {new Intl.NumberFormat('en-US', {
+                    {new Intl.NumberFormat('pt-AO', {
                       minimumFractionDigits: 2,
                     }).format(Number(viewComponent.defaultAmount))}
                   </span>

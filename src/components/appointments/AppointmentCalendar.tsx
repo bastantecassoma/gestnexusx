@@ -130,7 +130,7 @@ export function AppointmentCalendar<T extends BaseAppointment>({ appointments, o
             <ChevronRight size={20} />
           </button>
           <h2 className="text-lg font-semibold ml-2">
-            {currentMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+            {currentMonth.toLocaleDateString('pt-AO', { month: 'long', year: 'numeric' })}
           </h2>
         </div>
         <button
@@ -215,7 +215,7 @@ export function AppointmentCalendar<T extends BaseAppointment>({ appointments, o
       {selectedDate && appointmentsByDate[selectedDate]?.length > 0 && (
         <div className="border-t p-4">
           <h3 className="font-medium mb-3">
-            {new Date(selectedDate + 'T00:00:00').toLocaleDateString('en-US', {
+            {new Date(selectedDate + 'T00:00:00').toLocaleDateString('pt-AO', {
               weekday: 'long',
               month: 'long',
               day: 'numeric'

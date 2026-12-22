@@ -78,7 +78,7 @@ export function WorkOrderTemplate({
   businessAddress,
   businessPhone,
   businessEmail,
-  currencyCode = 'LKR'
+  currencyCode = 'AOA'
 }: WorkOrderTemplateProps) {
   const formatCurrency = (value: string | null) => {
     if (!value) return '-'
@@ -88,7 +88,7 @@ export function WorkOrderTemplate({
 
   const formatDate = (date: string | null) => {
     if (!date) return '-'
-    return new Date(date).toLocaleDateString('en-US', {
+    return new Date(date).toLocaleDateString('pt-AO', {
       year: 'numeric',
       month: 'long',
       day: 'numeric'
@@ -97,7 +97,7 @@ export function WorkOrderTemplate({
 
   const formatDateTime = (date: string | null) => {
     if (!date) return '-'
-    return new Date(date).toLocaleString('en-US', {
+    return new Date(date).toLocaleString('pt-AO', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',

@@ -29,7 +29,7 @@ interface Transaction {
 
 export default function WalletPage() {
   const [balance, setBalance] = useState(0)
-  const [currency, setCurrency] = useState('LKR')
+  const [currency, setCurrency] = useState('AOA')
   const [transactions, setTransactions] = useState<Transaction[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -39,7 +39,7 @@ export default function WalletPage() {
       if (res.ok) {
         const data = await res.json()
         setBalance(data.balance || 0)
-        setCurrency(data.currency || 'LKR')
+        setCurrency(data.currency || 'AOA')
         setTransactions(data.transactions || [])
       }
     } catch (error) {
@@ -53,7 +53,7 @@ export default function WalletPage() {
   useRealtimeData(fetchWallet, { entityType: 'account-wallet' })
 
   const formatDate = (date: string) => {
-    return new Date(date).toLocaleDateString('en-US', {
+    return new Date(date).toLocaleDateString('pt-AO', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -61,7 +61,7 @@ export default function WalletPage() {
   }
 
   const formatTime = (date: string) => {
-    return new Date(date).toLocaleTimeString('en-US', {
+    return new Date(date).toLocaleTimeString('pt-AO', {
       hour: '2-digit',
       minute: '2-digit',
     })

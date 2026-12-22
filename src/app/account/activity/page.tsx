@@ -68,7 +68,7 @@ function formatDate(date: string): string {
   if (diff < 86400000) return `${Math.floor(diff / 3600000)}h ago`
   if (diff < 604800000) return `${Math.floor(diff / 86400000)}d ago`
 
-  return d.toLocaleDateString('en-US', {
+  return d.toLocaleDateString('pt-AO', {
     month: 'short',
     day: 'numeric',
     year: d.getFullYear() !== now.getFullYear() ? 'numeric' : undefined,

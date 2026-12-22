@@ -50,7 +50,7 @@ export function sanitizeNumericInput(value: string): string {
  * Kept for backward compatibility — do not add new callers.
  */
 export function formatCurrencySimple(value: number): string {
-  return value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  return value.toLocaleString('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 }
 
 export function parseNumericInput(value: string): number {

@@ -23,8 +23,8 @@ interface ApiTier {
   id: string
   name: string
   displayName: string
-  priceMonthly: string | null
-  priceYearly: string | null
+  priceMensal: string | null
+  priceAnual: string | null
   currency: string
   maxDatabaseBytes: number | null
   maxFileStorageBytes: number | null
@@ -55,42 +55,42 @@ function formatBytes(bytes: number | null): string {
 
 function buildFeatureList(tier: ApiTier, isCustom: boolean): string[] {
   const features: string[] = []
-  features.push('All Features Included')
-  features.push('Unlimited Users')
-  features.push('Unlimited Locations')
+  features.push('Todas as funcionalidades incluídas')
+  features.push('Utilizadores ilimitados')
+  features.push('Localizações ilimitadas')
   if (isCustom) {
-    features.push(tier.maxDatabaseBytes ? `${formatBytes(tier.maxDatabaseBytes)} Database` : 'Custom Database Storage')
-    features.push(tier.maxFileStorageBytes ? `${formatBytes(tier.maxFileStorageBytes)} File Storage` : 'Custom File Storage')
+    features.push(tier.maxDatabaseBytes ? `${formatBytes(tier.maxDatabaseBytes)} Base de dados` : 'Armazenamento de base de dados personalizado')
+    features.push(tier.maxFileStorageBytes ? `${formatBytes(tier.maxFileStorageBytes)} Armazenamento de ficheiros` : 'Armazenamento de ficheiros personalizado')
   } else {
     if (tier.maxDatabaseBytes) features.push(`${formatBytes(tier.maxDatabaseBytes)} Database`)
     if (tier.maxFileStorageBytes) features.push(`${formatBytes(tier.maxFileStorageBytes)} File Storage`)
   }
-  features.push('Email Support')
+  features.push('Suporte por e-mail')
   return features
 }
 
 const fallbackTiers: DisplayTier[] = [
   {
-    name: 'Free',
+    name: 'Grátis',
     price: 'Free',
-    period: 'forever',
-    features: ['All Features Included', 'Unlimited Users', 'Unlimited Locations', '20 MB Database', '20 MB File Storage', 'Email Support'],
+    period: 'para sempre',
+    features: ['Todas as funcionalidades incluídas', 'Utilizadores ilimitados', 'Localizações ilimitadas', '20 MB Database', '20 MB File Storage', 'Suporte por e-mail'],
     storage: '20 MB',
     fileStorage: '20 MB',
   },
   {
     name: 'Starter',
     price: 'Rs 1,990',
-    period: 'month',
-    features: ['All Features Included', 'Unlimited Users', 'Unlimited Locations', '500 MB Database', '500 MB File Storage', 'Email Support'],
+    period: 'mês',
+    features: ['Todas as funcionalidades incluídas', 'Utilizadores ilimitados', 'Localizações ilimitadas', '500 MB Database', '500 MB File Storage', 'Suporte por e-mail'],
     storage: '500 MB',
     fileStorage: '500 MB',
   },
   {
     name: 'Professional',
     price: 'Rs 4,990',
-    period: 'month',
-    features: ['All Features Included', 'Unlimited Users', 'Unlimited Locations', '3 GB Database', '2 GB File Storage', 'Email Support'],
+    period: 'mês',
+    features: ['Todas as funcionalidades incluídas', 'Utilizadores ilimitados', 'Localizações ilimitadas', '3 GB Database', '2 GB File Storage', 'Suporte por e-mail'],
     popular: true,
     storage: '3 GB',
     fileStorage: '2 GB',
@@ -98,16 +98,16 @@ const fallbackTiers: DisplayTier[] = [
   {
     name: 'Business',
     price: 'Rs 9,990',
-    period: 'month',
-    features: ['All Features Included', 'Unlimited Users', 'Unlimited Locations', '10 GB Database', '5 GB File Storage', 'Email Support'],
+    period: 'mês',
+    features: ['Todas as funcionalidades incluídas', 'Utilizadores ilimitados', 'Localizações ilimitadas', '10 GB Database', '5 GB File Storage', 'Suporte por e-mail'],
     storage: '10 GB',
     fileStorage: '5 GB',
   },
   {
     name: 'Enterprise',
     price: 'Rs 24,990',
-    period: 'month',
-    features: ['All Features Included', 'Unlimited Users', 'Unlimited Locations', '50 GB Database', '25 GB File Storage', 'Email Support'],
+    period: 'mês',
+    features: ['Todas as funcionalidades incluídas', 'Utilizadores ilimitados', 'Localizações ilimitadas', '50 GB Database', '25 GB File Storage', 'Suporte por e-mail'],
     storage: '50 GB',
     fileStorage: '25 GB',
   },
@@ -128,7 +128,7 @@ const faqItems = [
   },
   {
     question: 'Is there a contract?',
-    answer: 'No contracts. All plans are month-to-month or annual. Cancel anytime with no penalties.',
+    answer: 'Sem contratos. Todos os planos são mensais ou anuais. Cancele a qualquer momento sem penalizações.',
   },
   {
     question: 'Do you offer discounts for annual billing?',
@@ -149,12 +149,12 @@ const faqItems = [
 ]
 
 const highlights = [
-  { icon: Gift, label: 'Free Forever', description: 'First company is 100% free. No trial, no expiry.', gradient: 'from-emerald-500 to-teal-500' },
+  { icon: Gift, label: 'Grátis para sempre', description: 'A primeira empresa é 100% grátis. Sem período de teste, sem expiração.', gradient: 'from-emerald-500 to-teal-500' },
   { icon: Sparkles, label: 'AI-Powered Analytics', description: 'AI chat assistant and smart warnings built in.', gradient: 'from-violet-500 to-purple-500' },
-  { icon: Users, label: 'Unlimited Users', description: 'No per-user fees on any plan.', gradient: 'from-blue-500 to-sky-500' },
+  { icon: Users, label: 'Utilizadores ilimitados', description: 'Sem cobrança por utilizador em nenhum plano.', gradient: 'from-blue-500 to-sky-500' },
   { icon: Shield, label: 'Advanced Security', description: 'Complete data isolation and encryption.', gradient: 'from-stone-600 to-stone-700' },
   { icon: Zap, label: 'Real-Time Sync', description: 'Real-time live updates.', gradient: 'from-amber-500 to-orange-500' },
-  { icon: Globe, label: 'Multi-Currency', description: 'Support for all currencies worldwide.', gradient: 'from-pink-500 to-rose-500' },
+  { icon: Globe, label: 'Multi-moeda', description: 'Suporte para todas as moedas do mundo.', gradient: 'from-pink-500 to-rose-500' },
   { icon: Check, label: 'No Feature Gating', description: 'Every feature on every plan.', gradient: 'from-blue-600 to-violet-600' },
 ]
 
@@ -185,7 +185,7 @@ export default function PricingClient() {
     if (apiTiers.length === 0 || currencyLoading) return
 
     const displayTiers: DisplayTier[] = apiTiers.map((tier) => {
-      const isCustom = tier.priceMonthly == null && tier.priceYearly == null
+      const isCustom = tier.priceMensal == null && tier.priceAnual == null
 
       if (isCustom) {
         return {
@@ -201,20 +201,20 @@ export default function PricingClient() {
       }
 
       const priceLKR = billingCycle === 'annual'
-        ? Number(tier.priceYearly) / 12
-        : Number(tier.priceMonthly)
+        ? Number(tier.priceAnual) / 12
+        : Number(tier.priceMensal)
 
       const isFree = priceLKR === 0
-      const isConverted = currency !== 'LKR'
+      const isConverted = currency !== 'AOA'
 
       let priceDisplay: string
       if (isFree) {
         priceDisplay = 'Free'
       } else if (isConverted) {
         const converted = convertFromLKR(priceLKR)
-        priceDisplay = `${symbol}${converted.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`
+        priceDisplay = `${symbol}${converted.toLocaleString('pt-AO', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`
       } else {
-        priceDisplay = `Rs ${priceLKR.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`
+        priceDisplay = `Rs ${priceLKR.toLocaleString('pt-AO', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`
       }
 
       return {
@@ -240,23 +240,23 @@ export default function PricingClient() {
   const comparisonRows = apiTiers.length > 0
     ? [
         { feature: 'All Features', values: apiTiers.map(() => true as boolean | string) },
-        { feature: 'Unlimited Users', values: apiTiers.map(() => true as boolean | string) },
-        { feature: 'Unlimited Locations', values: apiTiers.map(() => true as boolean | string) },
+        { feature: 'Utilizadores ilimitados', values: apiTiers.map(() => true as boolean | string) },
+        { feature: 'Localizações ilimitadas', values: apiTiers.map(() => true as boolean | string) },
         { feature: 'POS & Inventory', values: apiTiers.map(() => true as boolean | string) },
         { feature: 'Restaurant Module', values: apiTiers.map(() => true as boolean | string) },
         { feature: 'Auto Service Module', values: apiTiers.map(() => true as boolean | string) },
         { feature: 'Accounting & HR', values: apiTiers.map(() => true as boolean | string) },
         { feature: 'AI Insights', values: apiTiers.map(() => true as boolean | string) },
         { feature: 'API Access', values: apiTiers.map(() => true as boolean | string) },
-        { feature: 'Database Storage', values: apiTiers.map(t => (t.maxDatabaseBytes ? formatBytes(t.maxDatabaseBytes) : (t.priceMonthly == null ? 'Custom' : 'Unlimited')) as boolean | string) },
-        { feature: 'File Storage', values: apiTiers.map(t => (t.maxFileStorageBytes ? formatBytes(t.maxFileStorageBytes) : (t.priceMonthly == null ? 'Custom' : 'Unlimited')) as boolean | string) },
+        { feature: 'Armazenamento de base de dados', values: apiTiers.map(t => (t.maxDatabaseBytes ? formatBytes(t.maxDatabaseBytes) : (t.priceMensal == null ? 'Personalizado' : 'Unlimited')) as boolean | string) },
+        { feature: 'Armazenamento de ficheiros', values: apiTiers.map(t => (t.maxFileStorageBytes ? formatBytes(t.maxFileStorageBytes) : (t.priceMensal == null ? 'Personalizado' : 'Unlimited')) as boolean | string) },
         { feature: 'Support', values: apiTiers.map(() => true as boolean | string) },
       ]
     : [
         { feature: 'All Features', values: [true, true, true, true, true] as (boolean | string)[] },
-        { feature: 'Unlimited Users', values: [true, true, true, true, true] as (boolean | string)[] },
-        { feature: 'Database Storage', values: ['20 MB', '500 MB', '3 GB', '10 GB', '50 GB'] as (boolean | string)[] },
-        { feature: 'File Storage', values: ['20 MB', '500 MB', '2 GB', '5 GB', '25 GB'] as (boolean | string)[] },
+        { feature: 'Utilizadores ilimitados', values: [true, true, true, true, true] as (boolean | string)[] },
+        { feature: 'Armazenamento de base de dados', values: ['20 MB', '500 MB', '3 GB', '10 GB', '50 GB'] as (boolean | string)[] },
+        { feature: 'Armazenamento de ficheiros', values: ['20 MB', '500 MB', '2 GB', '5 GB', '25 GB'] as (boolean | string)[] },
       ]
 
   return (
@@ -267,7 +267,7 @@ export default function PricingClient() {
         <div className="noise-overlay" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <BlurFadeIn>
-            <HeroBadge text="All Features Included" icon={<Sparkles className="w-4 h-4 text-violet-600" />} className="mb-5" />
+            <HeroBadge text="Todas as funcionalidades incluídas" icon={<Sparkles className="w-4 h-4 text-violet-600" />} className="mb-5" />
           </BlurFadeIn>
           <BlurFadeIn delay={0.1}>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight">
@@ -296,7 +296,7 @@ export default function PricingClient() {
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
-                Monthly
+                Mensal
               </button>
               <button
                 onClick={() => setBillingCycle('annual')}
@@ -308,13 +308,13 @@ export default function PricingClient() {
               >
                 Annual
                 <span className="inline-flex items-center px-2 py-0.5 text-xs font-bold rounded-full bg-emerald-500/10 text-emerald-400">
-                  Save 20%
+                  Poupe 20%
                 </span>
               </button>
             </div>
             <p className="text-xs text-zinc-500 mt-2">
               Your first company is always free
-              {currency !== 'LKR' && !currencyLoading && (
+              {currency !== 'AOA' && !currencyLoading && (
                 <span> &middot; Prices shown in {currency} (approximate conversion)</span>
               )}
             </p>
@@ -365,7 +365,7 @@ export default function PricingClient() {
       <section className="section-bg-white py-20 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            badge="Compare Plans"
+            badge="Comparar planos"
             title="All features, every plan"
             highlight="every plan"
           />
@@ -381,7 +381,7 @@ export default function PricingClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badge="FAQ"
-            title="Frequently asked questions"
+            title="Perguntas frequentes"
             highlight="questions"
           />
           <FAQAccordion items={faqItems} />
@@ -391,7 +391,7 @@ export default function PricingClient() {
       {/* ── CTA ── */}
       <CTASection
         title="Get started for free today"
-        subtitle="Free Forever · No Credit Card. All features included from day one. Unlimited users."
+        subtitle="Free Forever · Sem cartão de crédito. Todas as funcionalidades incluídas desde o primeiro dia. Utilizadores ilimitados."
       />
     </PageWrapper>
   )

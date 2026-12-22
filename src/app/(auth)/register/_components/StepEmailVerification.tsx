@@ -17,6 +17,7 @@ export function StepEmailVerification({ email, onVerified, onBack }: StepEmailVe
   const [error, setError] = useState('')
   const [sent, setSent] = useState(false)
   const [cooldown, setCooldown] = useState(0)
+  const [devOtp, setDevOtp] = useState('')
 
   // Send OTP on mount
   useEffect(() => {
@@ -54,14 +55,15 @@ export function StepEmailVerification({ email, onVerified, onBack }: StepEmailVe
       const data = await res.json()
 
       if (!res.ok) {
-        setError(data.error || 'Failed to send code')
+        setError(data.error || 'Falha ao enviar o código')
         return
       }
 
       setSent(true)
       setCooldown(60)
+      if (data.devOtp) setDevOtp(data.devOtp)
     } catch {
-      setError('Failed to send verification code')
+      setError('Falha ao enviar o código de verificação')
     } finally {
       setSending(false)
     }
@@ -83,7 +85,7 @@ export function StepEmailVerification({ email, onVerified, onBack }: StepEmailVe
       const data = await res.json()
 
       if (!res.ok) {
-        setError(data.error || 'Verification failed')
+        setError(data.error || 'Falha na verificação')
         setOtp('')
         setVerifying(false)
         return
@@ -91,7 +93,7 @@ export function StepEmailVerification({ email, onVerified, onBack }: StepEmailVe
 
       onVerified(data.verificationToken)
     } catch {
-      setError('Verification failed. Please try again.')
+      setError('Falha na verificação. Please try again.')
       setOtp('')
     } finally {
       setVerifying(false)
@@ -104,15 +106,23 @@ export function StepEmailVerification({ email, onVerified, onBack }: StepEmailVe
         <div className="w-14 h-14 rounded-full bg-gradient-to-br from-emerald-500/20 to-violet-500/20 flex items-center justify-center mx-auto mb-4">
           <Mail size={28} className="text-emerald-400" />
         </div>
-        <h2 className="text-2xl font-extrabold text-white">Verify Your Email</h2>
+        <h2 className="text-2xl font-extrabold text-white">Verifique o seu e-mail</h2>
         <p className="text-zinc-500 mt-1">
-          We sent a 5-digit code to
+          Enviámos um código de 5 dígitos para
         </p>
         <p className="text-emerald-400 font-semibold">{email}</p>
-        {sent && (
+        {devOtp && (
+          <div className="mt-3 px-4 py-2.5 bg-emerald-500/10 border border-emerald-500/30 rounded-md">
+            <p className="text-emerald-300 text-xs">
+              Modo de desenvolvimento (sem e-mail configurado): o seu código é{' '}
+              <strong className="font-mono text-base tracking-widest text-white">{devOtp}</strong>
+            </p>
+          </div>
+        )}
+        {sent && !devOtp && (
           <div className="mt-3 px-4 py-2.5 bg-amber-500/10 border border-amber-500/30 rounded-md">
             <p className="text-amber-300 text-xs leading-relaxed">
-              Can&apos;t find it? Check your <span className="font-semibold">Spam</span> or <span className="font-semibold">Junk</span> folder — sometimes our emails are too cool for the inbox.
+              Não encontrou? Verifique a pasta <span className="font-semibold">Spam</span> ou <span className="font-semibold">Junk</span> — às vezes os nossos e-mails são muito legais para a caixa de entrada.
             </p>
           </div>
         )}
@@ -135,16 +145,16 @@ export function StepEmailVerification({ email, onVerified, onBack }: StepEmailVe
       {verifying && (
         <div className="flex items-center justify-center gap-2 text-emerald-400 mb-4">
           <Loader2 size={18} className="animate-spin" />
-          <span className="text-sm font-medium">Verifying...</span>
+          <span className="text-sm font-medium">A verificar...</span>
         </div>
       )}
 
       <div className="text-center mb-6">
         <p className="text-sm text-zinc-500">
-          Didn&apos;t receive the code?{' '}
+          Não recebeu o código?{' '}
           {cooldown > 0 ? (
             <span className="text-zinc-500">
-              Resend in {cooldown}s
+              Reenviar em {cooldown}s
             </span>
           ) : (
             <button
@@ -152,7 +162,7 @@ export function StepEmailVerification({ email, onVerified, onBack }: StepEmailVe
               disabled={sending}
               className="text-emerald-400 hover:underline font-semibold disabled:opacity-50"
             >
-              {sending ? 'Sending...' : 'Resend Code'}
+              {sending ? 'A enviar...' : 'Reenviar código'}
             </button>
           )}
         </p>
@@ -161,7 +171,7 @@ export function StepEmailVerification({ email, onVerified, onBack }: StepEmailVe
       {!sent && sending && (
         <div className="flex items-center justify-center gap-2 text-zinc-500 mb-4">
           <Loader2 size={18} className="animate-spin" />
-          <span className="text-sm">Sending code...</span>
+          <span className="text-sm">A enviar código...</span>
         </div>
       )}
 
@@ -170,7 +180,7 @@ export function StepEmailVerification({ email, onVerified, onBack }: StepEmailVe
         className="w-full py-3 px-4 border border-white/10 text-zinc-300 rounded-md hover:bg-white/5 transition-colors flex items-center justify-center gap-2"
       >
         <ArrowLeft size={18} />
-        Back
+        Voltar
       </button>
     </div>
   )

@@ -177,7 +177,7 @@ export const updateTableGroupSchema = z.object({
   notes: z.string().max(1000).optional().nullable(),
 })
 
-// ==================== RESERVATIONS ====================
+// ==================== RESERIVAIONS ====================
 
 const reservationSourceSchema = z.enum(['walk_in', 'phone', 'online', 'app'])
 

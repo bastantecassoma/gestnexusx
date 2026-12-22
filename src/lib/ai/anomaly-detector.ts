@@ -157,13 +157,13 @@ async function _checkWorkOrderAsync(
 ): Promise<void> {
   const anomalies: AnomalyResult[] = []
 
-  // Rule: Labor charge significantly high (over LKR 50,000 for a single service)
+  // Rule: Labor charge significantly high (over Kz 50,000 for a single service)
   for (const svc of workOrder.services) {
     if (svc.laborCharge > 50000) {
       anomalies.push({
         type: 'high_labor',
         severity: 'medium',
-        title: `High labor charge: LKR ${svc.laborCharge.toLocaleString()} for ${svc.serviceName}`,
+        title: `High labor charge: Kz ${svc.laborCharge.toLocaleString()} for ${svc.serviceName}`,
         details: {
           workOrderNo: workOrder.workOrderNo,
           serviceName: svc.serviceName,
@@ -301,7 +301,7 @@ async function _checkRefundAsync(
     anomalies.push({
       type: 'large_refund',
       severity: 'high',
-      title: `Large refund: LKR ${refund.refundAmount.toLocaleString()} on ${refund.invoiceNo}`,
+      title: `Large refund: Kz ${refund.refundAmount.toLocaleString()} on ${refund.invoiceNo}`,
       details: {
         invoiceNo: refund.invoiceNo,
         refundAmount: refund.refundAmount,
@@ -396,7 +396,7 @@ async function _checkPurchaseAsync(
     anomalies.push({
       type: 'large_purchase',
       severity: 'medium',
-      title: `Large purchase: LKR ${purchase.total.toLocaleString()} (${purchase.purchaseNo})`,
+      title: `Large purchase: Kz ${purchase.total.toLocaleString()} (${purchase.purchaseNo})`,
       details: {
         purchaseNo: purchase.purchaseNo,
         total: purchase.total,

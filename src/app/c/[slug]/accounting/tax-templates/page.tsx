@@ -356,7 +356,7 @@ export default function TaxTemplatesPage() {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     className={inputClass}
-                    placeholder="e.g. VAT 15%"
+                    placeholder="e.g. IVA 15%"
                     required
                   />
                 </div>
@@ -420,7 +420,7 @@ export default function TaxTemplatesPage() {
                               value={item.taxName}
                               onChange={(e) => updateItem(index, 'taxName', e.target.value)}
                               className={inputClass}
-                              placeholder="e.g. VAT"
+                              placeholder="e.g. IVA"
                             />
                           </td>
                           <td className="px-3 py-2">

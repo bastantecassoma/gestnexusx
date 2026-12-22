@@ -45,7 +45,7 @@ export default function BudgetsPage() {
 
   function formatDate(dateStr: string) {
     if (!dateStr) return '-'
-    return new Date(dateStr).toLocaleDateString('en-US', {
+    return new Date(dateStr).toLocaleDateString('pt-AO', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',

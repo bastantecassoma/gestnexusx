@@ -92,7 +92,7 @@ const COMMON_TIMEZONES = [
   { value: 'Europe/Istanbul', label: '(UTC+03:00) Istanbul' },
   { value: 'Asia/Dubai', label: '(UTC+04:00) Dubai, Abu Dhabi' },
   { value: 'Asia/Karachi', label: '(UTC+05:00) Karachi' },
-  { value: 'Asia/Colombo', label: '(UTC+05:30) Sri Lanka' },
+  { value: 'Africa/Luanda', label: '(UTC+05:30) Sri Lanka' },
   { value: 'Asia/Kolkata', label: '(UTC+05:30) India' },
   { value: 'Asia/Dhaka', label: '(UTC+06:00) Dhaka' },
   { value: 'Asia/Bangkok', label: '(UTC+07:00) Bangkok, Jakarta' },
@@ -262,7 +262,7 @@ export function StepBusinessProfile({
               <div className="px-3 py-2.5 bg-gray-50 dark:bg-slate-800/60 rounded-lg">
                 <div className="text-[10px] uppercase tracking-wider text-gray-400 dark:text-gray-500 font-medium">Ends</div>
                 <div className="text-sm font-semibold text-gray-900 dark:text-white mt-0.5">
-                  {new Date(fiscalYearEnd).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                  {new Date(fiscalYearEnd).toLocaleDateString('pt-AO', { month: 'short', day: 'numeric', year: 'numeric' })}
                 </div>
               </div>
             </div>
@@ -285,14 +285,14 @@ export function StepBusinessProfile({
           <FormField label="Currency" hint="Set during company creation">
             <FormInput
               type="text"
-              value={currency || 'LKR'}
+              value={currency || 'AOA'}
               disabled
               leftIcon={<DollarSign size={16} />}
             />
           </FormField>
           <FormField label="Timezone">
             <FormSelect
-              value={data.timezone || 'Asia/Colombo'}
+              value={data.timezone || 'Africa/Luanda'}
               onChange={(e) => onChange({ timezone: e.target.value })}
             >
               {COMMON_TIMEZONES.map((tz) => (

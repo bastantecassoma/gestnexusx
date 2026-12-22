@@ -51,7 +51,7 @@ interface SalarySlipDetail {
 const MONTHS = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
 function fmt(val: string | number) {
-  return new Intl.NumberFormat('en-US', { minimumFractionDigits: 2 }).format(Number(val))
+  return new Intl.NumberFormat('pt-AO', { minimumFractionDigits: 2 }).format(Number(val))
 }
 
 export default function SalarySlipDetailPage({ params }: { params: Promise<{ slug: string; id: string }> }) {

@@ -67,7 +67,7 @@ export default function TermsPage() {
             <ul className="list-disc pl-5 space-y-2 text-zinc-400">
               <li>Additional companies require a paid subscription (Starter, Professional, or custom plans)</li>
               <li>Plans differ <span className="text-white font-medium">only in storage capacity</span> — all features are identical across all plans</li>
-              <li>Prices are listed in LKR (Sri Lankan Rupees); approximate conversions to your local currency are shown for reference only</li>
+              <li>Prices are listed in AOA (Kwanzas angolanos); approximate conversions to your local currency are shown for reference only</li>
               <li>Billing cycles available: Monthly or Annual (with discount)</li>
               <li><span className="text-white font-medium">Grandfather Pricing:</span> Your subscription price is locked at the rate when you subscribed. If we increase prices, your existing subscriptions remain at the original rate for as long as they stay active</li>
               <li>Volume discounts apply automatically when managing multiple companies under one account</li>
@@ -181,7 +181,7 @@ export default function TermsPage() {
             <ul className="list-disc pl-5 space-y-2 text-zinc-400">
               <li>RetailSmart ERP is provided &quot;as is&quot; without warranties of any kind, express or implied</li>
               <li>Our total liability is limited to the amount you have paid for the service in the preceding 12 months</li>
-              <li>For Free plan users, our maximum liability is limited to LKR 5,000</li>
+              <li>For Free plan users, our maximum liability is limited to Kz 5.000</li>
               <li>We are not responsible for business decisions made based on AI-generated insights or reports</li>
             </ul>
           </section>

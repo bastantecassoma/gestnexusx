@@ -326,7 +326,7 @@ export default function POSPage() {
           phone: tenant.phone || null,
           address: tenant.address || null,
           email: tenant.email || null,
-          currency: tenant.currency || 'LKR',
+          currency: tenant.currency || 'AOA',
           taxRate: parseFloat(tenant.taxRate) || 0,
           taxInclusive: tenant.taxInclusive || false,
         })

@@ -104,7 +104,7 @@ async function createFirstCompany() {
         address: null,
         businessType: 'retail',
         country: 'LK',
-        currency: 'LKR',
+        currency: 'AOA',
         dateFormat: 'DD/MM/YYYY',
         timeFormat: '24h',
         primaryOwnerId: account?.id || 'unknown',

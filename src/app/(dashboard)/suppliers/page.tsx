@@ -179,7 +179,7 @@ export default function SuppliersPage() {
   }
 
   function formatDate(dateString: string) {
-    return new Date(dateString).toLocaleString('en-US', {
+    return new Date(dateString).toLocaleString('pt-AO', {
       month: 'short',
       day: 'numeric',
       year: 'numeric',
@@ -291,7 +291,7 @@ export default function SuppliersPage() {
                             <div>
                               <div className="font-medium text-gray-900 dark:text-white">{supplier.name}</div>
                               {supplier.taxId && (
-                                <div className="text-xs text-gray-500 dark:text-gray-400">Tax ID: {supplier.taxId}</div>
+                                <div className="text-xs text-gray-500 dark:text-gray-400">NIF: {supplier.taxId}</div>
                               )}
                             </div>
                           </div>
@@ -388,7 +388,7 @@ export default function SuppliersPage() {
                 <FieldGrid columns={2}>
                   <Field label="Email" value={selectedSupplier.email} copyable />
                   <Field label="Phone" value={selectedSupplier.phone} copyable />
-                  <Field label="Tax ID" value={selectedSupplier.taxId} />
+                  <Field label="NIF" value={selectedSupplier.taxId} />
                   <Field label="Tax Inclusive" value={selectedSupplier.taxInclusive ? 'Yes' : 'No'} />
                   <Field label="Address" value={selectedSupplier.address} />
                 </FieldGrid>

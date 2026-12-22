@@ -205,7 +205,7 @@ export function SetupWizard({ companySlug }: SetupWizardProps) {
         return (
           <StepBusinessProfile
             data={wizardData}
-            currency={companyInfo?.currency || 'LKR'}
+            currency={companyInfo?.currency || 'AOA'}
             country={companyInfo?.country || ''}
             countryName={companyInfo?.countryName || ''}
             businessType={companyInfo?.businessType || 'retail'}
@@ -222,7 +222,7 @@ export function SetupWizard({ companySlug }: SetupWizardProps) {
             companySlug={companySlug}
             country={companyInfo?.country || ''}
             countryName={companyInfo?.countryName || ''}
-            currency={companyInfo?.currency || 'LKR'}
+            currency={companyInfo?.currency || 'AOA'}
             aiEnabled={companyInfo?.aiEnabled}
             onChange={updateWizardData}
           />
@@ -235,7 +235,7 @@ export function SetupWizard({ companySlug }: SetupWizardProps) {
             businessType={companyInfo?.businessType || 'retail'}
             country={companyInfo?.country || ''}
             countryName={companyInfo?.countryName || ''}
-            currency={companyInfo?.currency || 'LKR'}
+            currency={companyInfo?.currency || 'AOA'}
             companyName={companyInfo?.name || 'Your Company'}
             aiEnabled={companyInfo?.aiEnabled}
             onChange={updateWizardData}
@@ -249,7 +249,7 @@ export function SetupWizard({ companySlug }: SetupWizardProps) {
             businessType={companyInfo?.businessType || 'retail'}
             country={companyInfo?.country || ''}
             countryName={companyInfo?.countryName || ''}
-            currency={companyInfo?.currency || 'LKR'}
+            currency={companyInfo?.currency || 'AOA'}
             companyName={companyInfo?.name || 'Your Company'}
             aiEnabled={companyInfo?.aiEnabled}
             onChange={updateWizardData}
@@ -263,7 +263,7 @@ export function SetupWizard({ companySlug }: SetupWizardProps) {
             businessType={companyInfo?.businessType || 'retail'}
             country={companyInfo?.country || ''}
             countryName={companyInfo?.countryName || ''}
-            currency={companyInfo?.currency || 'LKR'}
+            currency={companyInfo?.currency || 'AOA'}
             aiEnabled={companyInfo?.aiEnabled}
             onChange={updateWizardData}
           />

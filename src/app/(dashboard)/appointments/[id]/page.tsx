@@ -755,7 +755,7 @@ export default function AppointmentDetailPage() {
           <div>
             <h1 className="text-2xl font-bold dark:text-white">Appointment Details</h1>
             <p className="text-gray-500 dark:text-gray-400">
-              {new Date(appointment.scheduledDate).toLocaleDateString('en-US', {
+              {new Date(appointment.scheduledDate).toLocaleDateString('pt-AO', {
                 weekday: 'long',
                 year: 'numeric',
                 month: 'long',

@@ -645,7 +645,7 @@ export default function NewImportPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Exchange Rate (to LKR) *</label>
+                  <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Exchange Rate (to Kz) *</label>
                   <input
                     type="number"
                     step="0.000001"
@@ -667,9 +667,9 @@ export default function NewImportPage() {
                 </div>
                 {exchangeRate > 0 && (
                   <div className="flex justify-between items-center text-sm mt-1">
-                    <span className="text-gray-600 dark:text-gray-400">CIF Value (LKR)</span>
+                    <span className="text-gray-600 dark:text-gray-400">CIF Value (Kz)</span>
                     <span className="font-bold text-blue-600 dark:text-blue-400">
-                      LKR {cifValueLkr.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      Kz {cifValueLkr.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </span>
                   </div>
                 )}
@@ -702,13 +702,13 @@ export default function NewImportPage() {
                   <TaxRow label="Luxury Tax" rate={taxBreakdown.luxuryTaxRate} amount={taxBreakdown.luxuryTax} />
                   <TaxRow label="PAL (Port Authority Levy)" rate={taxBreakdown.palRate} amount={taxBreakdown.palCharge} />
                   <TaxRow label="CESS" rate={taxBreakdown.cessRate} amount={taxBreakdown.cessFee} rateNote="of CID+Sur" />
-                  <TaxRow label="VAT" rate={taxBreakdown.vatRate} amount={taxBreakdown.vatAmount} />
+                  <TaxRow label="IVA" rate={taxBreakdown.vatRate} amount={taxBreakdown.vatAmount} />
 
                   <hr className="border-gray-200 dark:border-gray-700" />
                   <div className="flex justify-between items-center text-sm font-semibold">
-                    <span className="text-gray-700 dark:text-gray-300">Total Taxes</span>
+                    <span className="text-gray-700 dark:text-gray-300">Total de IVA</span>
                     <span className="text-red-600 dark:text-red-400">
-                      LKR {taxBreakdown.totalTaxes.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      Kz {taxBreakdown.totalTaxes.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </span>
                   </div>
 
@@ -716,11 +716,11 @@ export default function NewImportPage() {
                     <div className="flex justify-between items-center">
                       <span className="text-sm font-bold text-gray-900 dark:text-white">Total Landed Cost</span>
                       <span className="text-lg font-bold text-green-600 dark:text-green-400">
-                        LKR {taxBreakdown.totalLandedCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                        Kz {taxBreakdown.totalLandedCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </span>
                     </div>
                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                      CIF (LKR {taxBreakdown.cifValueLkr?.toLocaleString()}) + Taxes (LKR {taxBreakdown.totalTaxes.toLocaleString()})
+                      CIF (Kz {taxBreakdown.cifValueLkr?.toLocaleString()}) + Taxes (Kz {taxBreakdown.totalTaxes.toLocaleString()})
                     </p>
                   </div>
                 </div>
@@ -743,7 +743,7 @@ function TaxRow({ label, rate, amount, rateNote }: { label: string; rate: number
         </span>
       </span>
       <span className="text-gray-900 dark:text-white font-medium">
-        LKR {amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+        Kz {amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
       </span>
     </div>
   )

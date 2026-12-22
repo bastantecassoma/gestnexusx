@@ -25,7 +25,7 @@ const reports: ReportCard[] = [
   },
   {
     title: 'Import Tax Summary',
-    description: 'Consolidated view of all import duties, excise taxes, VAT, and surcharges paid. Grouped by period, vehicle type, and HS code classification.',
+    description: 'Consolidated view of all import duties, excise taxes, IVA, and surcharges paid. Grouped by period, vehicle type, and HS code classification.',
     icon: <Receipt size={24} />,
     color: 'text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-900/20',
   },

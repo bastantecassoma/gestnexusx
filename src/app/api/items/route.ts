@@ -64,7 +64,7 @@ export async function GET(request: NextRequest) {
         // Filter items available at current time
         // Items with no availability window are always available
         // Items with availableFrom/availableTo are filtered by current time
-        const currentTime = new Date().toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit' })
+        const currentTime = new Date().toLocaleTimeString('pt-AO', { hour12: false, hour: '2-digit', minute: '2-digit' })
         conditions.push(
           or(
             // No availability window set - always available

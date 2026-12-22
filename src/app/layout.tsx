@@ -14,28 +14,28 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.retailsmarterp.com'),
   title: {
-    default: 'RetailSmart ERP - AI-Powered POS & Business Management',
+    default: 'RetailSmart ERP - Ponto de Venda e Gestão Empresarial com IA em Angola',
     template: '%s | RetailSmart ERP',
   },
-  description: 'AI-powered cloud POS and ERP for retail, restaurants, supermarkets, and auto service. Unlimited users, unlimited transactions. Free to start.',
-  keywords: ['POS system', 'point of sale', 'ERP software', 'retail management', 'restaurant POS', 'supermarket POS', 'auto service management', 'inventory management', 'AI business', 'cloud POS', 'free POS'],
+  description: 'Sistema de ponto de venda e ERP em nuvem com IA para comércio, restaurantes, supermercados e oficinas em Angola. Moeda em Kwanza (Kz), NIF e IVA angolano. Utilizadores e transacções ilimitados.',
+  keywords: ['ponto de venda', 'POS Angola', 'software ERP Angola', 'gestão de comércio', 'POS restaurante', 'POS supermercado', 'gestão de oficinas', 'controlo de estoque', 'NIF Angola', 'IVA Angola', 'Kwanza', 'facturação AGT'],
   authors: [{ name: 'RetailSmart ERP' }],
   creator: 'RetailSmart ERP',
-  publisher: 'RetailSmart ERP Pvt. Ltd.',
+  publisher: 'RetailSmart ERP',
   formatDetection: { email: false, address: false, telephone: false },
   openGraph: {
     type: 'website',
-    locale: 'en_US',
+    locale: 'pt_AO',
     url: 'https://www.retailsmarterp.com',
     siteName: 'RetailSmart ERP',
-    title: 'RetailSmart ERP - AI-Powered POS & Business Management',
-    description: 'AI-powered cloud POS and ERP. Unlimited users, unlimited transactions. All features on every plan. Free to start.',
-    images: [{ url: '/og/home', width: 1200, height: 630, alt: 'RetailSmart ERP - AI-Powered POS & Business Management' }],
+    title: 'RetailSmart ERP - Ponto de Venda e Gestão Empresarial com IA em Angola',
+    description: 'POS e ERP em nuvem para Angola: preços em Kwanza (Kz), NIF, IVA de 14% e facturas em português. Grátis para começar.',
+    images: [{ url: '/og/home', width: 1200, height: 630, alt: 'RetailSmart ERP - Ponto de Venda e Gestão Empresarial em Angola' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'RetailSmart ERP - AI-Powered POS & Business Management',
-    description: 'AI-powered cloud POS and ERP. Unlimited users, unlimited transactions.',
+    title: 'RetailSmart ERP - Ponto de Venda e Gestão Empresarial com IA em Angola',
+    description: 'POS e ERP em nuvem para Angola: Kwanza (Kz), NIF e IVA angolano.',
     images: ['/og/home'],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large' as const, 'max-snippet': -1 } },
@@ -45,10 +45,10 @@ export const metadata: Metadata = {
   },
   other: {
     'application-name': 'RetailSmart ERP',
-    'subject': 'Business Management Software, Point of Sale, ERP',
+    'subject': 'Software de Gestão Empresarial, Ponto de Venda, ERP, Facturação Angola',
     'classification': 'Business',
-    'coverage': 'Worldwide',
-    'distribution': 'Global',
+    'coverage': 'Angola',
+    'distribution': 'Angola',
   },
   icons: {
     icon: '/icons/icon-192.png',
@@ -82,7 +82,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="pt-AO" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (

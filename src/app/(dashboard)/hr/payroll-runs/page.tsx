@@ -174,7 +174,7 @@ export default function PayrollRunsPage() {
   // Generate month options (1-12)
   const monthOptions = Array.from({ length: 12 }, (_, i) => ({
     value: (i + 1).toString(),
-    label: new Date(2000, i).toLocaleDateString('en-US', { month: 'long' })
+    label: new Date(2000, i).toLocaleDateString('pt-AO', { month: 'long' })
   }))
 
   // Generate year options (current year -5 to +1)

@@ -59,7 +59,7 @@ interface BillingData {
 }
 
 function formatDate(date: string): string {
-  return new Date(date).toLocaleDateString('en-US', {
+  return new Date(date).toLocaleDateString('pt-AO', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',

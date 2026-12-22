@@ -112,7 +112,7 @@ export function POSPaymentModal({
       { label: 'Exact', value: remainingAfterCredit }
     ]
     if (paymentMethod === 'cash' && payableTotal > 0) {
-      const notes = getCurrencyNotes(currency || 'LKR')
+      const notes = getCurrencyNotes(currency || 'AOA')
       const seen = new Set<number>()
       // Find the smallest combination of notes >= payableTotal
       for (let i = notes.length - 1; i >= 0; i--) {

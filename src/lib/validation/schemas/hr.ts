@@ -11,6 +11,7 @@ import {
   payrollRunStatusSchema,
   salarySlipStatusSchema,
   employeeAdvanceStatusSchema,
+  nifSchema,
 } from './common'
 
 // ==================== EMPLOYEE PROFILES ====================
@@ -39,7 +40,7 @@ export const createEmployeeProfileSchema = z.object({
   bankAccountName: z.string().trim().max(255).nullish(),
   bankRoutingNumber: z.string().trim().max(100).nullish(),
   // Tax / ID
-  taxId: z.string().trim().max(100).nullish(),
+  taxId: nifSchema,
   taxIdType: z.string().trim().max(50).nullish(),
   socialSecurityId: z.string().trim().max(100).nullish(),
   socialSecurityIdType: z.string().trim().max(50).nullish(),
@@ -71,7 +72,7 @@ export const updateEmployeeProfileSchema = z.object({
   bankAccountNumber: z.string().trim().max(100).nullish(),
   bankAccountName: z.string().trim().max(255).nullish(),
   bankRoutingNumber: z.string().trim().max(100).nullish(),
-  taxId: z.string().trim().max(100).nullish(),
+  taxId: nifSchema,
   taxIdType: z.string().trim().max(50).nullish(),
   socialSecurityId: z.string().trim().max(100).nullish(),
   socialSecurityIdType: z.string().trim().max(50).nullish(),

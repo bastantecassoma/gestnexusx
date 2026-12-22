@@ -90,7 +90,7 @@ export default function StockMovementsPage() {
   })
 
   function formatDate(dateString: string) {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString('pt-AO', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',

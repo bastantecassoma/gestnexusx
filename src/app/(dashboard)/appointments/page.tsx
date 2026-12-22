@@ -230,7 +230,7 @@ export default function AppointmentsPage() {
       .then(data => {
         if (data?.timezone) {
           try {
-            const abbr = new Intl.DateTimeFormat('en-US', { timeZone: data.timezone, timeZoneName: 'short' })
+            const abbr = new Intl.DateTimeFormat('pt-AO', { timeZone: data.timezone, timeZoneName: 'short' })
               .formatToParts(new Date())
               .find(p => p.type === 'timeZoneName')?.value || 'IST'
             setTimezoneAbbr(abbr)
@@ -462,7 +462,7 @@ export default function AppointmentsPage() {
                   <div className="px-4 py-3 bg-gray-50 dark:bg-gray-700 border-b dark:border-gray-600 flex items-center gap-2">
                     <Calendar size={18} className="text-gray-400" />
                     <span className="font-medium dark:text-white">
-                      {new Date(date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                      {new Date(date).toLocaleDateString('pt-AO', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
                     </span>
                     <span className="text-sm text-gray-500 dark:text-gray-400">
                       ({groupedAppointments[date].length} appointment{groupedAppointments[date].length !== 1 ? 's' : ''})

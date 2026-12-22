@@ -649,7 +649,7 @@ export const PAGE_REGISTRY: PageEntry[] = [
   {
     path: '/accounting/tax-templates',
     name: 'Tax Templates',
-    description: 'Configure tax rate templates (VAT, GST, sales tax). Set up inclusive/exclusive tax calculation and multi-rate templates.',
+    description: 'Configure tax rate templates (IVA, GST, sales tax). Set up inclusive/exclusive tax calculation and multi-rate templates.',
     module: 'accounting',
     permissions: ['manageAccounting'],
     keywords: ['tax', 'tax template', 'vat', 'gst', 'sales tax', 'tax rate', 'tax setup'],

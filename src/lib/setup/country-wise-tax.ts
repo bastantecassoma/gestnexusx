@@ -205,15 +205,15 @@ export interface CountryTaxData {
 }
 
 /**
- * Country-wise tax database with default VAT/GST/Sales tax rates
+ * Country-wise tax database with default IVA/GST/Sales tax rates
  * Based on ERPNext's country_wise_tax.json but simplified for this system
  */
 export const countryWiseTax: CountryTaxData = {
   "Albania": {
-    "Albania VAT": {
-      taxName: "VAT",
+    "Albania IVA": {
+      taxName: "IVA",
       taxRate: 20.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
@@ -231,19 +231,25 @@ export const countryWiseTax: CountryTaxData = {
     }
   },
   "Andorra": {
-    "Andorra VAT": {
-      taxName: "VAT",
+    "Andorra IVA": {
+      taxName: "IVA",
       taxRate: 4.50,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Angola": {
-    "Angola VAT": {
-      taxName: "VAT",
-      taxRate: 10.00,
-      accountName: "VAT",
-      isDefault: true
+    "IVA Angola (Regime Geral)": {
+      "taxName": "IVA",
+      "taxRate": 14.00,
+      "accountName": "IVA a Pagar",
+      "isDefault": true
+    },
+    "IVA Angola (Regime Simplificado)": {
+      "taxName": "IVA Simplificado",
+      "taxRate": 7.00,
+      "accountName": "IVA a Pagar",
+      "isDefault": false
     }
   },
   "Antigua And Barbuda": {
@@ -256,25 +262,25 @@ export const countryWiseTax: CountryTaxData = {
   },
   "Argentina": {
     "Argentina Tax": {
-      taxName: "VAT",
+      taxName: "IVA",
       taxRate: 21.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Armenia": {
     "Armenia Tax": {
-      taxName: "VAT",
+      taxName: "IVA",
       taxRate: 20.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Aruba": {
     "Aruba Tax": {
-      taxName: "VAT",
+      taxName: "IVA",
       taxRate: 1.50,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
@@ -287,34 +293,34 @@ export const countryWiseTax: CountryTaxData = {
     }
   },
   "Austria": {
-    "Austria VAT": {
-      taxName: "VAT",
+    "Austria IVA": {
+      taxName: "IVA",
       taxRate: 20.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Bahrain": {
-    "Bahrain VAT": {
-      taxName: "VAT",
+    "Bahrain IVA": {
+      taxName: "IVA",
       taxRate: 10.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Bangladesh": {
-    "Bangladesh VAT": {
-      taxName: "VAT",
+    "Bangladesh IVA": {
+      taxName: "IVA",
       taxRate: 15.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Belgium": {
-    "Belgium VAT": {
-      taxName: "VAT",
+    "Belgium IVA": {
+      taxName: "IVA",
       taxRate: 21.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
@@ -327,10 +333,10 @@ export const countryWiseTax: CountryTaxData = {
     }
   },
   "Bulgaria": {
-    "Bulgaria VAT": {
-      taxName: "VAT",
+    "Bulgaria IVA": {
+      taxName: "IVA",
       taxRate: 20.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
@@ -343,114 +349,114 @@ export const countryWiseTax: CountryTaxData = {
     }
   },
   "Chile": {
-    "Chile VAT": {
-      taxName: "VAT",
+    "Chile IVA": {
+      taxName: "IVA",
       taxRate: 19.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "China": {
-    "China VAT": {
-      taxName: "VAT",
+    "China IVA": {
+      taxName: "IVA",
       taxRate: 13.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Colombia": {
-    "Colombia VAT": {
-      taxName: "VAT",
+    "Colombia IVA": {
+      taxName: "IVA",
       taxRate: 19.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Croatia": {
-    "Croatia VAT": {
-      taxName: "VAT",
+    "Croatia IVA": {
+      taxName: "IVA",
       taxRate: 25.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Cyprus": {
-    "Cyprus VAT": {
-      taxName: "VAT",
+    "Cyprus IVA": {
+      taxName: "IVA",
       taxRate: 19.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Czech Republic": {
-    "Czech Republic VAT": {
-      taxName: "VAT",
+    "Czech Republic IVA": {
+      taxName: "IVA",
       taxRate: 21.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Denmark": {
-    "Denmark VAT": {
-      taxName: "VAT",
+    "Denmark IVA": {
+      taxName: "IVA",
       taxRate: 25.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Egypt": {
-    "Egypt VAT": {
-      taxName: "VAT",
+    "Egypt IVA": {
+      taxName: "IVA",
       taxRate: 14.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Estonia": {
-    "Estonia VAT": {
-      taxName: "VAT",
+    "Estonia IVA": {
+      taxName: "IVA",
       taxRate: 20.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Finland": {
-    "Finland VAT": {
-      taxName: "VAT",
+    "Finland IVA": {
+      taxName: "IVA",
       taxRate: 24.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "France": {
-    "France VAT": {
-      taxName: "VAT",
+    "France IVA": {
+      taxName: "IVA",
       taxRate: 20.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Germany": {
-    "Germany VAT": {
-      taxName: "VAT",
+    "Germany IVA": {
+      taxName: "IVA",
       taxRate: 19.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Ghana": {
-    "Ghana VAT": {
-      taxName: "VAT",
+    "Ghana IVA": {
+      taxName: "IVA",
       taxRate: 15.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Greece": {
-    "Greece VAT": {
-      taxName: "VAT",
+    "Greece IVA": {
+      taxName: "IVA",
       taxRate: 24.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
@@ -463,18 +469,18 @@ export const countryWiseTax: CountryTaxData = {
     }
   },
   "Hungary": {
-    "Hungary VAT": {
-      taxName: "VAT",
+    "Hungary IVA": {
+      taxName: "IVA",
       taxRate: 27.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Iceland": {
-    "Iceland VAT": {
-      taxName: "VAT",
+    "Iceland IVA": {
+      taxName: "IVA",
       taxRate: 24.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
@@ -487,34 +493,34 @@ export const countryWiseTax: CountryTaxData = {
     }
   },
   "Indonesia": {
-    "Indonesia VAT": {
-      taxName: "VAT",
+    "Indonesia IVA": {
+      taxName: "IVA",
       taxRate: 11.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Ireland": {
-    "Ireland VAT": {
-      taxName: "VAT",
+    "Ireland IVA": {
+      taxName: "IVA",
       taxRate: 23.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Israel": {
-    "Israel VAT": {
-      taxName: "VAT",
+    "Israel IVA": {
+      taxName: "IVA",
       taxRate: 17.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Italy": {
-    "Italy VAT": {
-      taxName: "VAT",
+    "Italy IVA": {
+      taxName: "IVA",
       taxRate: 22.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
@@ -527,34 +533,34 @@ export const countryWiseTax: CountryTaxData = {
     }
   },
   "Kenya": {
-    "Kenya VAT": {
-      taxName: "VAT",
+    "Kenya IVA": {
+      taxName: "IVA",
       taxRate: 16.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Latvia": {
-    "Latvia VAT": {
-      taxName: "VAT",
+    "Latvia IVA": {
+      taxName: "IVA",
       taxRate: 21.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Lithuania": {
-    "Lithuania VAT": {
-      taxName: "VAT",
+    "Lithuania IVA": {
+      taxName: "IVA",
       taxRate: 21.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Luxembourg": {
-    "Luxembourg VAT": {
-      taxName: "VAT",
+    "Luxembourg IVA": {
+      taxName: "IVA",
       taxRate: 17.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
@@ -567,26 +573,26 @@ export const countryWiseTax: CountryTaxData = {
     }
   },
   "Malta": {
-    "Malta VAT": {
-      taxName: "VAT",
+    "Malta IVA": {
+      taxName: "IVA",
       taxRate: 18.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Mexico": {
-    "Mexico VAT": {
-      taxName: "VAT",
+    "Mexico IVA": {
+      taxName: "IVA",
       taxRate: 16.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Netherlands": {
-    "Netherlands VAT": {
-      taxName: "VAT",
+    "Netherlands IVA": {
+      taxName: "IVA",
       taxRate: 21.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
@@ -599,18 +605,18 @@ export const countryWiseTax: CountryTaxData = {
     }
   },
   "Nigeria": {
-    "Nigeria VAT": {
-      taxName: "VAT",
+    "Nigeria IVA": {
+      taxName: "IVA",
       taxRate: 7.50,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Norway": {
-    "Norway VAT": {
-      taxName: "VAT",
+    "Norway IVA": {
+      taxName: "IVA",
       taxRate: 25.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
@@ -623,58 +629,58 @@ export const countryWiseTax: CountryTaxData = {
     }
   },
   "Philippines": {
-    "Philippines VAT": {
-      taxName: "VAT",
+    "Philippines IVA": {
+      taxName: "IVA",
       taxRate: 12.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Poland": {
-    "Poland VAT": {
-      taxName: "VAT",
+    "Poland IVA": {
+      taxName: "IVA",
       taxRate: 23.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Portugal": {
-    "Portugal VAT": {
-      taxName: "VAT",
+    "Portugal IVA": {
+      taxName: "IVA",
       taxRate: 23.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Qatar": {
-    "Qatar VAT": {
-      taxName: "VAT",
+    "Qatar IVA": {
+      taxName: "IVA",
       taxRate: 5.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Romania": {
-    "Romania VAT": {
-      taxName: "VAT",
+    "Romania IVA": {
+      taxName: "IVA",
       taxRate: 19.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Russia": {
-    "Russia VAT": {
-      taxName: "VAT",
+    "Russia IVA": {
+      taxName: "IVA",
       taxRate: 20.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Saudi Arabia": {
-    "Saudi Arabia VAT": {
-      taxName: "VAT",
+    "Saudi Arabia IVA": {
+      taxName: "IVA",
       taxRate: 15.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
@@ -687,106 +693,106 @@ export const countryWiseTax: CountryTaxData = {
     }
   },
   "Slovakia": {
-    "Slovakia VAT": {
-      taxName: "VAT",
+    "Slovakia IVA": {
+      taxName: "IVA",
       taxRate: 20.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Slovenia": {
-    "Slovenia VAT": {
-      taxName: "VAT",
+    "Slovenia IVA": {
+      taxName: "IVA",
       taxRate: 22.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "South Africa": {
-    "South Africa VAT": {
-      taxName: "VAT",
+    "South Africa IVA": {
+      taxName: "IVA",
       taxRate: 15.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "South Korea": {
-    "South Korea VAT": {
-      taxName: "VAT",
+    "South Korea IVA": {
+      taxName: "IVA",
       taxRate: 10.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Spain": {
-    "Spain VAT": {
-      taxName: "VAT",
+    "Spain IVA": {
+      taxName: "IVA",
       taxRate: 21.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Sri Lanka": {
-    "Sri Lanka VAT": {
-      taxName: "VAT",
+    "Sri Lanka IVA": {
+      taxName: "IVA",
       taxRate: 15.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Sweden": {
-    "Sweden VAT": {
-      taxName: "VAT",
+    "Sweden IVA": {
+      taxName: "IVA",
       taxRate: 25.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Switzerland": {
-    "Switzerland VAT": {
-      taxName: "VAT",
+    "Switzerland IVA": {
+      taxName: "IVA",
       taxRate: 7.70,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Taiwan": {
-    "Taiwan VAT": {
-      taxName: "VAT",
+    "Taiwan IVA": {
+      taxName: "IVA",
       taxRate: 5.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Thailand": {
-    "Thailand VAT": {
-      taxName: "VAT",
+    "Thailand IVA": {
+      taxName: "IVA",
       taxRate: 7.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Turkey": {
-    "Turkey VAT": {
-      taxName: "VAT",
+    "Turkey IVA": {
+      taxName: "IVA",
       taxRate: 20.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "United Arab Emirates": {
-    "UAE VAT": {
-      taxName: "VAT",
+    "UAE IVA": {
+      taxName: "IVA",
       taxRate: 5.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "United Kingdom": {
-    "UK VAT": {
-      taxName: "VAT",
+    "UK IVA": {
+      taxName: "IVA",
       taxRate: 20.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
@@ -799,34 +805,34 @@ export const countryWiseTax: CountryTaxData = {
     }
   },
   "Uruguay": {
-    "Uruguay VAT": {
-      taxName: "VAT",
+    "Uruguay IVA": {
+      taxName: "IVA",
       taxRate: 22.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Vietnam": {
-    "Vietnam VAT": {
-      taxName: "VAT",
+    "Vietnam IVA": {
+      taxName: "IVA",
       taxRate: 10.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Zambia": {
-    "Zambia VAT": {
-      taxName: "VAT",
+    "Zambia IVA": {
+      taxName: "IVA",
       taxRate: 16.00,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   },
   "Zimbabwe": {
-    "Zimbabwe VAT": {
-      taxName: "VAT",
+    "Zimbabwe IVA": {
+      taxName: "IVA",
       taxRate: 14.50,
-      accountName: "VAT",
+      accountName: "IVA",
       isDefault: true
     }
   }

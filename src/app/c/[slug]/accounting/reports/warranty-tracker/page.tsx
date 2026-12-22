@@ -36,7 +36,7 @@ interface WarrantyData {
 }
 
 function formatCurrency(amount: number): string {
-  return (Number(amount) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  return (Number(amount) || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 }
 
 const STATUS_COLORS: Record<string, string> = {

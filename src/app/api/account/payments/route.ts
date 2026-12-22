@@ -55,6 +55,8 @@ export async function POST(request: NextRequest) {
       notes,
       periodMonths,
       isWalletDeposit,
+      receiptUrl,
+      paymentMethod,
     } = parsed.data
 
     // For subscription payments (not wallet, not pending company), validate subscriptionId
@@ -69,7 +71,7 @@ export async function POST(request: NextRequest) {
     const account = await db.query.accounts.findFirst({
       where: eq(accounts.id, session.user.accountId),
     })
-    const userCurrency = account?.currency || 'LKR'
+    const userCurrency = account?.currency || 'AOA'
 
     // For subscription payments, verify subscription belongs to user
     if (!isWalletDeposit && subscriptionId) {
@@ -116,6 +118,11 @@ export async function POST(request: NextRequest) {
     // Format depositDate as YYYY-MM-DD string for Drizzle date type
     const formattedDepositDate = new Date(depositDate).toISOString().split('T')[0]
 
+    const composedNotes = [
+      paymentMethod ? `Método: ${paymentMethod === 'referencia' ? 'Referência' : 'IBAN/Transferência'}` : null,
+      notes || null,
+    ].filter(Boolean).join(' | ') || null
+
     const [payment] = await db.insert(paymentDeposits)
       .values({
         accountId: session.user.accountId,
@@ -125,7 +132,8 @@ export async function POST(request: NextRequest) {
         currency: userCurrency,
         bankReference: bankReference || null,
         depositDate: formattedDepositDate,
-        notes: notes || null,
+        receiptUrl: receiptUrl || null,
+        notes: composedNotes,
         periodMonths: isWalletDeposit ? 0 : periodMonths,
         isWalletDeposit,
         status: 'pending',

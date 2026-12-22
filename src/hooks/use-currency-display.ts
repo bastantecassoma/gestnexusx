@@ -14,6 +14,7 @@ interface CurrencyDisplayResult {
   symbol: string
   country: string
   loading: boolean
+  /** Converte um valor na moeda base (AOA) para a moeda de exibição. (nome legado: convertFromLKR) */
   convertFromLKR: (amountLKR: number) => number
   formatPrice: (amountLKR: number) => string
   // Enhanced methods
@@ -23,7 +24,7 @@ interface CurrencyDisplayResult {
 }
 
 const CURRENCY_SYMBOLS: Record<string, string> = {
-  LKR: 'Rs', USD: '$', GBP: '£', EUR: '€', INR: '₹',
+  AOA: 'Kz', LKR: 'Rs', USD: '$', GBP: '£', EUR: '€', INR: '₹',
   AUD: 'A$', CAD: 'C$', JPY: '¥', CNY: '¥', SGD: 'S$',
   AED: 'د.إ', MYR: 'RM', THB: '฿', PHP: '₱', PKR: '₨',
   BDT: '৳', ZAR: 'R', NGN: '₦', BRL: 'R$', KRW: '₩',
@@ -40,9 +41,9 @@ export function useCurrencyDisplay(
   mode: 'geoip' | 'profile' | 'tenant' = 'geoip',
   tenantCurrency?: string
 ): CurrencyDisplayResult {
-  const [currency, setCurrency] = useState('LKR')
-  const [symbol, setSymbol] = useState('Rs')
-  const [country, setCountry] = useState('LK')
+  const [currency, setCurrency] = useState('AOA')
+  const [symbol, setSymbol] = useState('Kz')
+  const [country, setCountry] = useState('AO')
   const [rates, setRates] = useState<Record<string, number>>({})
   const [loading, setLoading] = useState(true)
 
@@ -65,16 +66,16 @@ export function useCurrencyDisplay(
           const accRes = await fetch('/api/account')
           if (!cancelled && accRes.ok) {
             const acc = await accRes.json()
-            const cur = acc.currency || 'LKR'
+            const cur = acc.currency || 'AOA'
             setCurrency(cur)
             setSymbol(CURRENCY_SYMBOLS[cur] || cur)
-            setCountry(acc.country || 'LK')
+            setCountry(acc.country || 'AO')
           }
         } else if (mode === 'tenant' && tenantCurrency) {
           // Use tenant currency
           setCurrency(tenantCurrency)
           setSymbol(getCurrencySymbol(tenantCurrency))
-          setCountry('LK') // Default for tenant context
+          setCountry('AO') // Default for tenant context
         }
 
         // Fetch exchange rates
@@ -84,7 +85,7 @@ export function useCurrencyDisplay(
           setRates(data.rates || {})
         }
       } catch (error) {
-        console.warn('Currency detection failed, using LKR:', error)
+        console.warn('Currency detection failed, using AOA:', error)
       } finally {
         if (!cancelled) setLoading(false)
       }
@@ -94,16 +95,17 @@ export function useCurrencyDisplay(
     return () => { cancelled = true }
   }, [mode, tenantCurrency])
 
-  const convertFromLKR = useCallback((amountLKR: number): number => {
-    if (currency === 'LKR') return amountLKR
+  const convertFromLKR = useCallback((amountBase: number): number => {
+    // Base de preços = AOA
+    if (currency === 'AOA') return amountBase
 
-    const lkrRate = rates['LKR']
+    const baseRate = rates['AOA']
     const targetRate = rates[currency]
 
-    if (!lkrRate || !targetRate) return amountLKR
+    if (!baseRate || !targetRate) return amountBase
 
-    // Convert: LKR → USD → target currency
-    const amountUsd = amountLKR / lkrRate
+    // Converter: AOA → USD → moeda alvo
+    const amountUsd = amountBase / baseRate
     const converted = amountUsd * targetRate
 
     return Math.round(converted * 100) / 100
@@ -119,7 +121,7 @@ export function useCurrencyDisplay(
     const numAmount = typeof amount === 'string' ? parseFloat(amount) : amount
     if (isNaN(numAmount)) return '0'
     
-    // For LKR amounts, convert if needed
+    // Para valores na moeda base (AOA), converter se necessário
     const convertedAmount = mode === 'geoip' || mode === 'profile' ? convertFromLKR(numAmount) : numAmount
     return formatCurrencyAuto(convertedAmount, currency, options)
   }, [currency, convertFromLKR, mode])
@@ -136,7 +138,7 @@ export function useCurrencyDisplay(
     const finalContext: CurrencyContext = {
       source: mode === 'tenant' ? 'tenant' : mode === 'profile' ? 'account' : 'geoip',
       currencyCode: currency,
-      locale: 'en-US', // Default, can be extended
+      locale: 'pt-AO', // Default, can be extended
       ...context
     }
     return createCurrencyFormatter(finalContext)
@@ -158,9 +160,9 @@ export function useCurrencyDisplay(
 /**
  * Hook for tenant-specific currency formatting
  * @param tenantId - Tenant ID to fetch currency from
- * @param fallbackCurrency - Fallback currency if tenant not found (defaults to 'LKR')
+ * @param fallbackCurrency - Fallback currency if tenant not found (defaults to 'AOA')
  */
-export function useTenantCurrency(tenantId?: string, fallbackCurrency: string = 'LKR') {
+export function useTenantCurrency(tenantId?: string, fallbackCurrency: string = 'AOA') {
   const [tenantCurrency, setTenantCurrency] = useState(fallbackCurrency)
   const [loading, setLoading] = useState(true)
 
@@ -215,7 +217,7 @@ export function useTenantCurrency(tenantId?: string, fallbackCurrency: string = 
     getFormatter: () => createCurrencyFormatter({
       source: 'tenant',
       currencyCode: tenantCurrency,
-      locale: 'en-US'
+      locale: 'pt-AO'
     })
   }
 }
@@ -223,9 +225,9 @@ export function useTenantCurrency(tenantId?: string, fallbackCurrency: string = 
 /**
  * Hook for account-specific currency formatting
  * @param accountId - Account ID to fetch currency from
- * @param fallbackCurrency - Fallback currency if account not found (defaults to 'LKR')
+ * @param fallbackCurrency - Fallback currency if account not found (defaults to 'AOA')
  */
-export function useAccountCurrency(accountId?: string, fallbackCurrency: string = 'LKR') {
+export function useAccountCurrency(accountId?: string, fallbackCurrency: string = 'AOA') {
   const [accountCurrency, setAccountCurrency] = useState(fallbackCurrency)
   const [loading, setLoading] = useState(true)
 
@@ -280,7 +282,7 @@ export function useAccountCurrency(accountId?: string, fallbackCurrency: string 
     getFormatter: () => createCurrencyFormatter({
       source: 'account',
       currencyCode: accountCurrency,
-      locale: 'en-US'
+      locale: 'pt-AO'
     })
   }
 }

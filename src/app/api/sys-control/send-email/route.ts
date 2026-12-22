@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      dev: result.dev || false,
+      dev: false,
       messageId: 'messageId' in result ? result.messageId : undefined,
     })
   } catch (error) {

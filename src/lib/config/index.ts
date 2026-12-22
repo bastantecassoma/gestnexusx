@@ -11,10 +11,11 @@ export const POLLING_INTERVALS = {
 } as const
 
 // Default currency (can be extended for tenant-specific currencies later)
+// Angola (pt-AO): Kwanza (AOA), símbolo Kz
 export const DEFAULT_CURRENCY = {
-  code: 'USD',
-  symbol: '$',
-  locale: 'en-US',
+  code: 'AOA',
+  symbol: 'Kz',
+  locale: 'pt-AO',
 } as const
 
 /**

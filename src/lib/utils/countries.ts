@@ -61,6 +61,7 @@ export const countries: Country[] = [
   { code: 'IL', name: 'Israel', currency: 'ILS', currencySymbol: '₪', dateFormat: 'DD/MM/YYYY', timeFormat: '24h' },
   { code: 'EG', name: 'Egypt', currency: 'EGP', currencySymbol: 'E£', dateFormat: 'DD/MM/YYYY', timeFormat: '12h' },
   { code: 'ZA', name: 'South Africa', currency: 'ZAR', currencySymbol: 'R', dateFormat: 'YYYY/MM/DD', timeFormat: '24h' },
+  { code: 'AO', name: 'Angola', currency: 'AOA', currencySymbol: 'Kz', dateFormat: 'DD/MM/YYYY', timeFormat: '24h' },
   { code: 'NG', name: 'Nigeria', currency: 'NGN', currencySymbol: '₦', dateFormat: 'DD/MM/YYYY', timeFormat: '24h' },
   { code: 'KE', name: 'Kenya', currency: 'KES', currencySymbol: 'KSh', dateFormat: 'DD/MM/YYYY', timeFormat: '24h' },
   { code: 'GH', name: 'Ghana', currency: 'GHS', currencySymbol: 'GH₵', dateFormat: 'DD/MM/YYYY', timeFormat: '12h' },
@@ -91,16 +92,16 @@ export function getCountryName(code: string): string {
 
 export function getCurrencyByCountry(countryCode: string): string {
   const country = getCountryByCode(countryCode)
-  return country?.currency || 'LKR'
+  return country?.currency || 'AOA'
 }
 
 export function getCountryDefaults(countryCode: string) {
   const country = getCountryByCode(countryCode)
   return {
-    currency: country?.currency || 'LKR',
-    currencySymbol: country?.currencySymbol || 'Rs',
+    currency: country?.currency || 'AOA',
+    currencySymbol: country?.currencySymbol || 'Kz',
     dateFormat: country?.dateFormat || 'DD/MM/YYYY',
-    timeFormat: country?.timeFormat || '12h',
+    timeFormat: country?.timeFormat || '24h',
   }
 }
 
@@ -148,6 +149,7 @@ const currencyNotes: Record<string, number[]> = {
   ILS: [20, 50, 100, 200],
   EGP: [1, 5, 10, 20, 50, 100, 200],
   ZAR: [10, 20, 50, 100, 200],
+  AOA: [200, 500, 1000, 2000, 5000, 10000],
   NGN: [5, 10, 20, 50, 100, 200, 500, 1000],
   KES: [50, 100, 200, 500, 1000],
   GHS: [1, 2, 5, 10, 20, 50, 100, 200],
@@ -170,7 +172,7 @@ const currencyNotes: Record<string, number[]> = {
  * Returns note values sorted ascending.
  */
 export function getCurrencyNotes(currencyCode: string): number[] {
-  return currencyNotes[currencyCode] || currencyNotes['USD'] || [1, 5, 10, 20, 50, 100]
+  return currencyNotes[currencyCode] || currencyNotes['AOA'] || [200, 500, 1000, 2000, 5000, 10000]
 }
 
 // Timezone to country mapping for auto-detection
@@ -179,7 +181,7 @@ const timezoneToCountry: Record<string, string> = {
   'America/Anchorage': 'US', 'Pacific/Honolulu': 'US', 'America/Phoenix': 'US',
   'Europe/London': 'GB', 'America/Toronto': 'CA', 'America/Vancouver': 'CA',
   'Australia/Sydney': 'AU', 'Australia/Melbourne': 'AU', 'Australia/Brisbane': 'AU', 'Australia/Perth': 'AU',
-  'Pacific/Auckland': 'NZ', 'Asia/Kolkata': 'IN', 'Asia/Colombo': 'LK',
+  'Pacific/Auckland': 'NZ', 'Asia/Kolkata': 'IN',
   'Asia/Karachi': 'PK', 'Asia/Dhaka': 'BD', 'Asia/Dubai': 'AE', 'Asia/Riyadh': 'SA',
   'Asia/Qatar': 'QA', 'Asia/Kuwait': 'KW', 'Asia/Bahrain': 'BH', 'Asia/Muscat': 'OM',
   'Asia/Singapore': 'SG', 'Asia/Kuala_Lumpur': 'MY', 'Asia/Bangkok': 'TH',

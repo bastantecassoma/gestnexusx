@@ -62,7 +62,7 @@ export const DEFAULT_EXCISE_DUTY_RATES = {
   ],
 } as const
 
-// Luxury Tax rates (based on CIF value in LKR)
+// Luxury Tax rates (based on CIF value in Kz)
 export const DEFAULT_LUXURY_TAX_RATES = [
   { maxCifLkr: 3_000_000, rate: 0 },
   { maxCifLkr: 6_000_000, rate: 10 },
@@ -71,12 +71,12 @@ export const DEFAULT_LUXURY_TAX_RATES = [
   { maxCifLkr: Infinity, rate: 25 },
 ] as const
 
-// VAT rate
-export const DEFAULT_VAT_RATE = 18 // %
+// IVA rate
+export const DEFAULT_IVA_RATE = 18 // %
 
-// VAT calculation: VAT is applied on (CIF x 110% + CID + Surcharge + Excise + Luxury)
+// IVA calculation: IVA is applied on (CIF x 110% + CID + Surcharge + Excise + Luxury)
 // The 110% markup on CIF is a standard Sri Lanka customs practice
-export const DEFAULT_VAT_CIF_MARKUP = 10 // additional % markup on CIF for VAT base
+export const DEFAULT_IVA_CIF_MARKUP = 10 // additional % markup on CIF for IVA base
 
 // Ports Authority Levy (PAL)
 export const DEFAULT_PAL_RATE = 7.5 // % of CIF

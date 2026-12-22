@@ -3,6 +3,7 @@ import {
   paginatedSearchSchema,
   optionalUuid,
   dateStringSchema,
+  nifSchema,
 } from './common'
 
 // ==================== SUPPLIERS ====================
@@ -16,7 +17,7 @@ export const createSupplierSchema = z.object({
   email: z.string().email('Invalid email format').max(255).nullish(),
   phone: z.string().max(50).nullish(),
   address: z.string().max(2000).nullish(),
-  taxId: z.string().max(50).nullish(),
+  taxId: nifSchema,
   taxInclusive: z.boolean().default(false),
   paymentTermsTemplateId: optionalUuid,
 })
@@ -34,7 +35,7 @@ export const updateSupplierSchema = z.object({
   email: z.string().email('Invalid email format').max(255).nullish(),
   phone: z.string().max(50).nullish(),
   address: z.string().max(2000).nullish(),
-  taxId: z.string().max(50).nullish(),
+  taxId: nifSchema,
   taxInclusive: z.boolean().optional(),
   isActive: z.boolean().optional(),
   paymentTermsTemplateId: optionalUuid,

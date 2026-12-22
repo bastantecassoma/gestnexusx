@@ -80,19 +80,19 @@ export function formatMetricsForPrompt(metrics: {
   }
 
   if (metrics.todaySales !== undefined) {
-    lines.push(`Today's Sales: LKR ${metrics.todaySales.toLocaleString()} (${metrics.todayCount || 0} transactions)`)
+    lines.push(`Today's Sales: Kz ${metrics.todaySales.toLocaleString()} (${metrics.todayCount || 0} transactions)`)
   }
 
   if (metrics.weekSales !== undefined) {
-    lines.push(`This Week's Sales: LKR ${metrics.weekSales.toLocaleString()}`)
+    lines.push(`This Week's Sales: Kz ${metrics.weekSales.toLocaleString()}`)
   }
 
   if (metrics.monthSales !== undefined) {
-    lines.push(`This Month's Sales: LKR ${metrics.monthSales.toLocaleString()}`)
+    lines.push(`This Month's Sales: Kz ${metrics.monthSales.toLocaleString()}`)
   }
 
   if (metrics.lastMonthSales !== undefined) {
-    lines.push(`Last Month's Sales: LKR ${metrics.lastMonthSales.toLocaleString()}`)
+    lines.push(`Last Month's Sales: Kz ${metrics.lastMonthSales.toLocaleString()}`)
     if (metrics.monthSales !== undefined && metrics.lastMonthSales > 0) {
       const change = ((metrics.monthSales - metrics.lastMonthSales) / metrics.lastMonthSales * 100).toFixed(1)
       lines.push(`Month-over-Month Change: ${Number(change) > 0 ? '+' : ''}${change}%`)
@@ -102,7 +102,7 @@ export function formatMetricsForPrompt(metrics: {
   if (metrics.topItems?.length) {
     lines.push('\nTop Selling Items:')
     metrics.topItems.forEach((item, i) => {
-      lines.push(`  ${i + 1}. ${item.name} - ${item.quantity} units, LKR ${item.revenue.toLocaleString()}`)
+      lines.push(`  ${i + 1}. ${item.name} - ${item.quantity} units, Kz ${item.revenue.toLocaleString()}`)
     })
   }
 

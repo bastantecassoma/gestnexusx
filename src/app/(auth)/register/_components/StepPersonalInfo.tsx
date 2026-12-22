@@ -34,14 +34,14 @@ export function StepPersonalInfo({ fullName, email, phone, onChange, onNext, onB
       const data = await res.json()
 
       if (!data.available) {
-        setEmailError('This email is already registered')
+        setEmailError('Este e-mail já está registado')
         setChecking(false)
         return
       }
 
       onNext()
     } catch {
-      setEmailError('Failed to verify email. Please try again.')
+      setEmailError('Falha ao verificar o e-mail. Tente novamente.')
     } finally {
       setChecking(false)
     }
@@ -52,14 +52,14 @@ export function StepPersonalInfo({ fullName, email, phone, onChange, onNext, onB
   return (
     <div>
       <div className="text-center mb-6">
-        <h2 className="text-2xl font-extrabold text-white">Create Your Account</h2>
-        <p className="text-zinc-500 mt-1">Enter your personal details</p>
+        <h2 className="text-2xl font-extrabold text-white">Crie a sua conta</h2>
+        <p className="text-zinc-500 mt-1">Introduza os seus dados pessoais</p>
       </div>
 
       <div className="space-y-4">
         <div>
           <label htmlFor="fullName" className="block text-sm font-medium text-zinc-300 mb-1.5">
-            Full Name
+            Nome completo
           </label>
           <div className="relative">
             <User className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" size={18} />
@@ -76,7 +76,7 @@ export function StepPersonalInfo({ fullName, email, phone, onChange, onNext, onB
 
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-zinc-300 mb-1.5">
-            Email Address
+            Endereço de e-mail
           </label>
           <div className="relative">
             <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" size={18} />
@@ -97,7 +97,7 @@ export function StepPersonalInfo({ fullName, email, phone, onChange, onNext, onB
 
         <div>
           <label htmlFor="phone" className="block text-sm font-medium text-zinc-300 mb-1.5">
-            Mobile Number
+            Número de telemóvel
           </label>
           <div className="relative">
             <Phone className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" size={18} />
@@ -129,10 +129,10 @@ export function StepPersonalInfo({ fullName, email, phone, onChange, onNext, onB
           {checking ? (
             <>
               <Loader2 size={20} className="animate-spin" />
-              Checking...
+              A verificar...
             </>
           ) : (
-            'Continue'
+            'Continuar'
           )}
         </button>
       </div>

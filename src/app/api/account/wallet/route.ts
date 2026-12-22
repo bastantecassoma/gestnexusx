@@ -53,7 +53,7 @@ export async function GET() {
 
     return NextResponse.json({
       balance: Number(account.walletBalance) || 0,
-      currency: account.currency || 'LKR',
+      currency: account.currency || 'AOA',
       transactions,
     })
   } catch (error) {

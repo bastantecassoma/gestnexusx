@@ -2,6 +2,8 @@
 // Handles decimal precision to avoid floating point errors
 // Includes exchange rate conversion with multiple API fallbacks
 
+import { formatKZ } from '@/lib/angola'
+
 // ==================== EXCHANGE RATE CONVERSION ====================
 
 interface ExchangeRates {
@@ -24,7 +26,8 @@ let ratesCache: CachedRates | null = null
 // These are used only when ALL APIs fail
 const FALLBACK_RATES: Record<string, number> = {
   USD: 1,
-  LKR: 320,
+  Kz: 320,
+  AOA: 285,
   EUR: 0.92,
   GBP: 0.79,
   INR: 83.5,
@@ -56,6 +59,7 @@ const FALLBACK_RATES: Record<string, number> = {
 
 // Supported currencies for the selector
 export const commonCurrencies = [
+  { code: 'AOA', name: 'Kwanza (Angola)', symbol: 'Kz' },
   { code: 'USD', name: 'US Dollar', symbol: '$' },
   { code: 'LKR', name: 'Sri Lankan Rupee', symbol: 'Rs' },
   { code: 'EUR', name: 'Euro', symbol: '€' },
@@ -82,7 +86,7 @@ export function getCurrencySymbol(code: string): string {
 }
 
 /**
- * Try fetching from ExchangeRate-API (supports 161+ currencies including LKR)
+ * Try fetching from ExchangeRate-API (supports 161+ currencies including Kz)
  * Free tier: 1500 requests/month, no API key needed for open access
  */
 async function fetchFromExchangeRateAPI(): Promise<ExchangeRates | null> {
@@ -179,7 +183,7 @@ export async function fetchExchangeRates(): Promise<ExchangeRates | null> {
   // Try APIs in order of preference (ExchangeRate-API has best currency coverage)
   let rates: ExchangeRates | null = null
 
-  // Try ExchangeRate-API first (best coverage, includes LKR)
+  // Try ExchangeRate-API first (best coverage, includes Kz)
   rates = await fetchFromExchangeRateAPI()
 
   // Fallback to Currency-API (CDN-based, very reliable)
@@ -328,13 +332,15 @@ export async function getExchangeRateWithSource(
  * Format currency amount with symbol
  */
 export function formatCurrencyWithSymbol(amount: number, currencyCode: string): string {
+  // Angola (AOA): formato pt-AO com símbolo Kz — "Kz 1.234.567,00"
+  if (currencyCode === 'AOA') return formatKZ(amount)
   const symbol = getCurrencySymbol(currencyCode)
   const formatted = amount.toLocaleString(undefined, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })
 
-  // For LKR, put "Rs" before the number (e.g., "Rs 1,234.56")
+  // For Kz, put "Rs" before the number (e.g., "Rs 1,234.56")
   // For USD, put "$" before the number (e.g., "$1,234.56")
   return `${symbol} ${formatted}`
 }
@@ -344,6 +350,8 @@ export function formatCurrencyWithSymbol(amount: number, currencyCode: string): 
  * Uses proper locale formatting rules (symbol before/after amount, spacing)
  */
 export function formatCurrencyLocale(amount: number, currencyCode: string, locale?: string): string {
+  // Angola (AOA) usa formato pt-AO ("Kz 1.234.567,00"), não Intl
+  if (currencyCode === 'AOA') return formatKZ(amount)
   const options: Intl.NumberFormatOptions = {
     style: 'currency',
     currency: currencyCode,
@@ -352,7 +360,7 @@ export function formatCurrencyLocale(amount: number, currencyCode: string, local
   }
   
   try {
-    return new Intl.NumberFormat(locale || 'en-US', options).format(amount)
+    return new Intl.NumberFormat(locale || 'pt-AO', options).format(amount)
   } catch {
     // Fallback to simple formatting if locale fails
     return formatCurrencyWithSymbol(amount, currencyCode)
@@ -393,6 +401,9 @@ export function getCurrencyConfig(currencyCode: string): {
       return { ...defaultConfig, symbolPlacement: 'after', spacing: true }
     case 'LKR':
       return { ...defaultConfig, symbol: 'Rs' }
+    case 'AOA':
+      // Kwanza (Angola): símbolo Kz, separador de milhar "." e decimal ","
+      return { ...defaultConfig, symbol: 'Kz', symbolPlacement: 'before', spacing: true, decimalDigits: 2, thousandsSeparator: '.', decimalSeparator: ',' }
     default:
       return defaultConfig
   }
@@ -423,7 +434,7 @@ export function formatCurrencyAuto(
   if (showSymbol) {
     return formatCurrencyLocale(numAmount, currencyCode, locale)
   } else {
-    return numAmount.toLocaleString(locale || 'en-US', {
+    return numAmount.toLocaleString(locale || 'pt-AO', {
       minimumFractionDigits: precision,
       maximumFractionDigits: precision,
     })
@@ -490,6 +501,8 @@ export function parseCurrency(value: string | number | null | undefined): number
  */
 export function formatCurrency(value: number | string | null | undefined, currencyCode?: string): string {
   const num = parseCurrency(value)
+  // Angola (AOA): formato pt-AO com símbolo Kz
+  if (currencyCode === 'AOA') return formatKZ(num)
   const formatted = num.toLocaleString(undefined, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,

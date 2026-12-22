@@ -319,14 +319,14 @@ function OverviewTab({
                 Exchange Rate
               </span>
               <span className="text-sm text-gray-700 dark:text-gray-300">
-                1 {data.cifCurrency || 'USD'} = LKR {parseFloat(data.exchangeRate || '0').toLocaleString(undefined, { maximumFractionDigits: 6 })}
+                1 {data.cifCurrency || 'USD'} = Kz {parseFloat(data.exchangeRate || '0').toLocaleString(undefined, { maximumFractionDigits: 6 })}
               </span>
             </div>
             <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded border border-blue-200 dark:border-blue-800">
               <div className="flex justify-between items-center">
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">CIF Value (LKR)</span>
+                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">CIF Value (Kz)</span>
                 <span className="text-lg font-bold text-blue-600 dark:text-blue-400">
-                  LKR {cifLkr.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                  Kz {cifLkr.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                 </span>
               </div>
             </div>
@@ -413,16 +413,16 @@ function OverviewTab({
                   amount={data.cessFee}
                 />
                 <TaxRow
-                  label="VAT"
+                  label="IVA"
                   rate={data.vatRate}
                   amount={data.vatAmount}
                 />
 
                 <hr className="border-gray-200 dark:border-gray-700" />
                 <div className="flex justify-between items-center font-semibold text-sm">
-                  <span className="text-gray-700 dark:text-gray-300">Total Taxes</span>
+                  <span className="text-gray-700 dark:text-gray-300">Total de IVA</span>
                   <span className="text-red-600 dark:text-red-400">
-                    LKR {totalTaxes.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                    Kz {totalTaxes.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                   </span>
                 </div>
               </div>
@@ -442,11 +442,11 @@ function OverviewTab({
           <div className="text-center">
             <p className="text-sm font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wider">Total Landed Cost</p>
             <p className="text-3xl font-bold text-green-600 dark:text-green-400 mt-2">
-              LKR {totalLandedCost.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+              Kz {totalLandedCost.toLocaleString(undefined, { minimumFractionDigits: 2 })}
             </p>
             {cifLkr > 0 && totalTaxes > 0 && (
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-                CIF LKR {cifLkr.toLocaleString()} + Taxes LKR {totalTaxes.toLocaleString()}
+                CIF Kz {cifLkr.toLocaleString()} + Taxes Kz {totalTaxes.toLocaleString()}
               </p>
             )}
           </div>
@@ -726,7 +726,7 @@ function TaxRow({ label, rate, amount, rateNote }: { label: string; rate: string
         )}
       </span>
       <span className="text-gray-900 dark:text-white font-medium">
-        LKR {amountNum.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+        Kz {amountNum.toLocaleString(undefined, { minimumFractionDigits: 2 })}
       </span>
     </div>
   )

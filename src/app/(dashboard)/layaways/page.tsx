@@ -77,7 +77,7 @@ export default function LayawaysPage() {
 
   function formatDate(dateString: string | null) {
     if (!dateString) return '-'
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString('pt-AO', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -85,7 +85,7 @@ export default function LayawaysPage() {
   }
 
   function formatDateTime(dateString: string) {
-    return new Date(dateString).toLocaleString('en-US', {
+    return new Date(dateString).toLocaleString('pt-AO', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',

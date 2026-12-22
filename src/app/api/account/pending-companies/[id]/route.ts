@@ -64,7 +64,7 @@ export async function GET(
         displayName: p.tier.displayName,
         priceMonthly: Number(p.tier.priceMonthly),
         priceYearly: Number(p.tier.priceYearly),
-        currency: p.tier.currency || 'LKR',
+        currency: p.tier.currency || 'AOA',
       },
       billingCycle: p.pendingCompany.billingCycle,
     })

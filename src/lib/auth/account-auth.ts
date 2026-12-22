@@ -192,7 +192,7 @@ export const {
               emailVerified: true,
               isActive: true,
               country: 'LK',
-              currency: 'LKR',
+              currency: 'AOA',
             }).returning()
             existingAccount = newAccount
           }

@@ -75,19 +75,19 @@ function ForgotPasswordForm({ slug }: { slug: string }) {
               <div className="mx-auto w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 border border-green-200 dark:border-green-800 flex items-center justify-center mb-6">
                 <CheckCircle className="text-green-600 dark:text-green-400" size={32} />
               </div>
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Check your email</h2>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Verifique o seu e-mail</h2>
               <p className="text-gray-600 dark:text-gray-400 mb-6">
-                If a staff account exists with <span className="font-medium text-gray-900 dark:text-white">{email}</span> at {displayName}, we&apos;ve sent password reset instructions.
+                Se existe uma conta de funcionário com <span className="font-medium text-gray-900 dark:text-white">{email}</span> em {displayName}, enviámos instruções de redefinição de senha.
               </p>
               <p className="text-gray-500 dark:text-gray-500 text-sm mb-8">
-                Didn&apos;t receive an email? Check your spam folder, or try again.
+                Não recebeu o e-mail? Verifique a pasta spam ou tente novamente.
               </p>
               <div className="space-y-3">
                 <button
                   onClick={() => { setSubmitted(false); setEmail('') }}
                   className="w-full py-3 px-4 border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium rounded-md transition-colors"
                 >
-                  Try another email
+                  Tentar outro e-mail
                 </button>
                 <Link
                   href={`/c/${slug}/login`}

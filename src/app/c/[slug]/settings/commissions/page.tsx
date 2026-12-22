@@ -422,7 +422,7 @@ function CommissionRatesTab() {
                     </td>
                     <td className="px-4 py-3">
                       <span className="font-medium dark:text-white">
-                        {rate.rateType === 'percentage' ? `${rate.rate}%` : `LKR ${rate.rate}`}
+                        {rate.rateType === 'percentage' ? `${rate.rate}%` : `Kz ${rate.rate}`}
                       </span>
                     </td>
                     <td className="px-4 py-3">
@@ -550,7 +550,7 @@ function CommissionRatesTab() {
                 onChange={(e) => setFormData({ ...formData, rateType: e.target.value as 'percentage' | 'fixed' })}
               >
                 <option value="percentage">Percentage (%)</option>
-                <option value="fixed">Fixed Amount (LKR)</option>
+                <option value="fixed">Fixed Amount (Kz)</option>
               </FormSelect>
             </FormField>
 
@@ -703,7 +703,7 @@ function CommissionsTab() {
   }
 
   function formatDate(dateString: string) {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString('pt-AO', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -713,7 +713,7 @@ function CommissionsTab() {
   function formatCurrency(amount: string | number) {
     return new Intl.NumberFormat('en-LK', {
       style: 'currency',
-      currency: 'LKR',
+      currency: 'AOA',
       minimumFractionDigits: 2,
     }).format(Number(amount))
   }
@@ -1171,7 +1171,7 @@ function PayoutsTab() {
 
   function formatDate(dateString: string | null) {
     if (!dateString) return '-'
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString('pt-AO', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -1181,7 +1181,7 @@ function PayoutsTab() {
   function formatCurrency(amount: string | number) {
     return new Intl.NumberFormat('en-LK', {
       style: 'currency',
-      currency: 'LKR',
+      currency: 'AOA',
       minimumFractionDigits: 2,
     }).format(Number(amount))
   }

@@ -260,7 +260,7 @@ test.describe('Workflow — Advanced: POS Shift Close, Credits, Loyalty', () => 
               depositAmount,
               taxAmount,
               dueDate: daysFromNow(30),
-              notes: `E2E layaway for ${type} — customer reserving ${item.name} with 30% deposit of LKR ${depositAmount}. Remaining balance of LKR ${grandTotal - depositAmount} due within 30 days. Customer will pick up from main warehouse.`,
+              notes: `E2E layaway for ${type} — customer reserving ${item.name} with 30% deposit of Kz ${depositAmount}. Remaining balance of Kz ${grandTotal - depositAmount} due within 30 days. Customer will pick up from main warehouse.`,
             },
           })
 

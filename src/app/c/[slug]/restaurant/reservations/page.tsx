@@ -136,7 +136,7 @@ function formatTime(timeStr: string): string {
 
 function formatDate(dateStr: string): string {
   const date = new Date(dateStr + 'T00:00:00')
-  return date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+  return date.toLocaleDateString('pt-AO', { weekday: 'short', month: 'short', day: 'numeric' })
 }
 
 function getWeekDays(startDate: Date): Date[] {
@@ -746,9 +746,9 @@ export default function ReservationsPage() {
                 </button>
               </div>
               <h3 className="font-semibold text-gray-900 dark:text-white">
-                {weekDays[0].toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                {weekDays[0].toLocaleDateString('pt-AO', { month: 'long', year: 'numeric' })}
                 {weekDays[0].getMonth() !== weekDays[6].getMonth() && (
-                  <> - {weekDays[6].toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</>
+                  <> - {weekDays[6].toLocaleDateString('pt-AO', { month: 'long', year: 'numeric' })}</>
                 )}
               </h3>
               <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
@@ -775,7 +775,7 @@ export default function ReservationsPage() {
                         }`}
                       >
                         <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                          {day.toLocaleDateString('en-US', { weekday: 'short' })}
+                          {day.toLocaleDateString('pt-AO', { weekday: 'short' })}
                         </p>
                         <p className={`text-sm font-semibold ${
                           isToday ? 'text-blue-600 dark:text-blue-400' : 'text-gray-900 dark:text-white'

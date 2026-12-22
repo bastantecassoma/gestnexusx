@@ -135,7 +135,7 @@ export default async function CompanyLayout({
     businessType: tenant.businessType,
     role: userRecord.role,
     isOwner: userRecord.role === 'owner',
-    currency: tenant.currency || 'LKR',
+    currency: tenant.currency || 'AOA',
     dateFormat: tenant.dateFormat || 'DD/MM/YYYY',
     timeFormat: tenant.timeFormat || '12h',
   }

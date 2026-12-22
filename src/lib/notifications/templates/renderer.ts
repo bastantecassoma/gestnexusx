@@ -62,7 +62,7 @@ async function buildVariables(context: RenderContext): Promise<Record<string, st
 
   // Load tenant (business) info
   const tenant = await loadTenant(context.tenantId)
-  const currency = tenant?.currency || 'LKR'
+  const currency = tenant?.currency || 'AOA'
   if (tenant) {
     variables.business_name = tenant.name
     variables.business_phone = tenant.phone || ''
@@ -290,7 +290,7 @@ function formatDate(date: Date): string {
 }
 
 function formatTime(date: Date): string {
-  return date.toLocaleTimeString('en-US', {
+  return date.toLocaleTimeString('pt-AO', {
     hour: 'numeric',
     minute: '2-digit',
     hour12: true,

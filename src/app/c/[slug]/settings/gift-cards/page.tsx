@@ -73,7 +73,7 @@ function generateCardNumber(): string {
 
 function formatDate(dateString: string | null): string {
   if (!dateString) return '-'
-  return new Date(dateString).toLocaleDateString('en-US', {
+  return new Date(dateString).toLocaleDateString('pt-AO', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -81,7 +81,7 @@ function formatDate(dateString: string | null): string {
 }
 
 function formatDateTime(dateString: string): string {
-  return new Date(dateString).toLocaleString('en-US', {
+  return new Date(dateString).toLocaleString('pt-AO', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',

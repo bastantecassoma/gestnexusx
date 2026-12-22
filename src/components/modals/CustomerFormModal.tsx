@@ -329,7 +329,7 @@ export function CustomerFormModal({ isOpen, onClose, onSaved, editCustomer, init
                   </FormSelect>
                 </div>
                 <div>
-                  <FormLabel>Tax ID / VAT</FormLabel>
+                  <FormLabel>NIF / IVA</FormLabel>
                   <FormInput
                     type="text"
                     value={formData.taxId}
@@ -598,7 +598,7 @@ export function CustomerFormModal({ isOpen, onClose, onSaved, editCustomer, init
                     onChange={(e) => setFormData({ ...formData, taxExempt: e.target.checked })}
                     className="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
                   />
-                  <span className="text-sm font-medium dark:text-gray-200">Tax Exempt</span>
+                  <span className="text-sm font-medium dark:text-gray-200">Isento de IVA</span>
                 </label>
               </div>
             </div>
