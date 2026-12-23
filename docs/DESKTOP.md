@@ -22,11 +22,17 @@ A versão para computador é um executável Windows (`.exe`) que inclui:
    `GestNexus-Portable-1.0.7.exe` (portátil, sem instalação).
 2. No primeiro arranque, a aplicação cria a base de dados local e aplica as
    migrações (pode demorar alguns segundos).
-3. Inicie sessão com:
-   - **Empresa (tenant):** `local`
+3. A aplicação abre diretamente no ecrã de início de sessão da empresa local
+   (`http://127.0.0.1:3210/c/local/login`), sem depender de domínios públicos.
+4. Inicie sessão com:
+   - **Empresa:** `local` (já pré-selecionada)
    - **E-mail:** `evaristopaulocassoma00@gmail.com`
    - **Palavra-passe:** `Nexus@2026!`
    Altere a palavra-passe após o primeiro acesso.
+
+> Os dados ficam guardados no PC (`%APPDATA%\GestNexus\offline-db`) e
+> persistem entre reinícios e atualizações. Para aceder ao painel de super
+> administração em modo local, use `http://127.0.0.1:3210/sys-control/login`.
 
 ## Configuração opcional (e-mail, R2, etc.)
 Edite o ficheiro `%APPDATA%\GestNexus\.env` (criado automaticamente a partir do

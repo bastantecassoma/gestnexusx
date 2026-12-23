@@ -13,6 +13,9 @@ const http = require('http')
 const isDev = !app.isPackaged
 const APP_PORT = Number(process.env.PORT || 3210)
 const APP_URL = `http://127.0.0.1:${APP_PORT}`
+// Start directly on the local company login (offline-first, no public domain redirects)
+const START_PATH = process.env.DESKTOP_START_PATH || `/c/${process.env.DESKTOP_TENANT_SLUG || 'local'}/login`
+const START_URL = APP_URL + START_PATH
 
 let mainWindow = null
 let tray = null
@@ -175,7 +178,7 @@ function createWindow(showLoading = false) {
 
   const loading = path.join(root, 'public', 'loading.html')
   if (showLoading && fs.existsSync(loading)) mainWindow.loadFile(loading).catch(() => {})
-  else mainWindow.loadURL(APP_URL)
+  else mainWindow.loadURL(START_URL)
 }
 
 function createTray() {
@@ -186,7 +189,7 @@ function createTray() {
     tray = new Tray(img)
     const menu = Menu.buildFromTemplate([
       { label: 'Abrir GestNexus', click: () => { if (mainWindow) { mainWindow.show(); mainWindow.focus() } else { createWindow() } } },
-      { label: 'Recarregar', click: () => { if (mainWindow) mainWindow.loadURL(APP_URL) } },
+      { label: 'Recarregar', click: () => { if (mainWindow) mainWindow.loadURL(START_URL) } },
       { type: 'separator' },
       { label: 'Sair', click: () => { app.isQuiting = true; app.quit() } },
     ])
@@ -208,7 +211,7 @@ if (!gotLock) {
     createWindow(true)
     try {
       await startServer()
-      if (mainWindow) mainWindow.loadURL(APP_URL)
+      if (mainWindow) mainWindow.loadURL(START_URL)
       createTray()
     } catch (e) {
       log('erro ao iniciar:', String(e && e.stack ? e.stack : e))
