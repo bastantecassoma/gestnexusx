@@ -73,14 +73,14 @@
     "ws": "^8.19.0",
     "xlsx": "^0.18.5",
     "zod": "^4.3.6",
-    "zustand": "^5.0.10"
+    "zustand": "^5.0.10",
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-socket": "^0.3.5"
   },
   "overrides": {
     "esbuild": ">=0.25.0"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.6.4",
-    "@electric-sql/pglite-socket": "^0.3.5",
     "@playwright/test": "^1.58.2",
     "@tailwindcss/postcss": "^4",
     "@testing-library/dom": "^10.4.1",
@@ -133,9 +133,17 @@
       "drizzle/**/*",
       "scripts/**/*",
       ".env.example",
-      "node_modules/@electric-sql/**/*",
-      "node_modules/bcryptjs/**/*",
-      "node_modules/dotenv/**/*"
+      "node_modules/**/*",
+      "!node_modules/electron/**",
+      "!node_modules/electron-builder/**",
+      "!node_modules/app-builder-lib/**",
+      "!node_modules/app-builder-bin/**",
+      "!node_modules/7zip-bin/**",
+      "!node_modules/@electron/rebuild/**",
+      "!node_modules/@playwright/**",
+      "!node_modules/playwright/**",
+      "!node_modules/playwright-core/**",
+      "!node_modules/typescript/**"
     ],
     "extraResources": [
       {
@@ -159,7 +167,8 @@
         }
       ],
       "icon": "public/icons/icon.ico",
-      "artifactName": "GestNexus-Setup-${version}.${ext}"
+      "artifactName": "GestNexus-Setup-${version}.${ext}",
+      "signAndEditExecutable": false
     },
     "nsis": {
       "oneClick": false,
@@ -170,6 +179,11 @@
     },
     "portable": {
       "artifactName": "GestNexus-Portable-${version}.${ext}"
+    },
+    "forceCodeSigning": false,
+    "npmRebuild": false,
+    "electronDownload": {
+      "mirror": "https://cdn.npmmirror.com/binaries/electron/"
     }
   },
   "description": "GestNexus - ERP e Ponto de Venda para Angola (Desktop e Web)",
