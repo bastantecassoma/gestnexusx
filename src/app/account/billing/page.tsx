@@ -100,7 +100,7 @@ export default function BillingPage() {
     return (
       <div className="flex flex-col items-center justify-center py-24">
         <AlertCircle className="w-12 h-12 text-gray-300 dark:text-gray-600 mb-4" />
-        <p className="text-gray-500 dark:text-gray-400">Unable to load billing information</p>
+        <p className="text-gray-500 dark:text-gray-400">Não foi possível carregar as informações de faturação</p>
       </div>
     )
   }
@@ -110,9 +110,9 @@ export default function BillingPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Billing & Subscriptions</h1>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Faturação e Subscrições</h1>
           <p className="text-gray-500 dark:text-gray-400 mt-1">
-            Manage your subscriptions and view billing history
+            Gerencie as suas subscrições e veja o histórico de faturação
           </p>
         </div>
         <Link
@@ -120,7 +120,7 @@ export default function BillingPage() {
           className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-gray-700 text-white text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-600 transition-colors"
         >
           <Sparkles className="w-4 h-4" />
-          Upgrade Plan
+          Mudar de plano
         </Link>
       </div>
 
@@ -132,13 +132,13 @@ export default function BillingPage() {
             <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-md flex items-center justify-center">
               <CreditCard className="w-5 h-5 text-blue-600 dark:text-blue-400" />
             </div>
-            <span className="text-sm font-medium text-gray-500 dark:text-gray-400">Monthly Subtotal</span>
+            <span className="text-sm font-medium text-gray-500 dark:text-gray-400">Subtotal mensal</span>
           </div>
           <p className="text-3xl font-bold text-gray-900 dark:text-white">
             {formatCurrencyWithSymbol(billing.summary.subtotal, billing.summary.currency)}
           </p>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
-            {billing.summary.companyCount} active {billing.summary.companyCount === 1 ? 'company' : 'companies'}
+            {billing.summary.companyCount} {billing.summary.companyCount === 1 ? 'empresa ativa' : 'empresas ativas'}
           </p>
         </div>
 
@@ -156,15 +156,15 @@ export default function BillingPage() {
                 billing.summary.discountPercent > 0 ? 'text-green-600 dark:text-green-400' : 'text-gray-400'
               }`} />
             </div>
-            <span className="text-sm font-medium text-gray-500 dark:text-gray-400">Volume Discount</span>
+            <span className="text-sm font-medium text-gray-500 dark:text-gray-400">Desconto por volume</span>
           </div>
           <p className="text-3xl font-bold text-gray-900 dark:text-white">
             {billing.summary.discountPercent > 0 ? `${billing.summary.discountPercent}%` : '0%'}
           </p>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
             {billing.summary.discountPercent > 0
-              ? `Saving ${formatCurrencyWithSymbol(billing.summary.discount, billing.summary.currency)}/month`
-              : 'Add more companies to unlock discounts'}
+              ? `Poupa ${formatCurrencyWithSymbol(billing.summary.discount, billing.summary.currency)}/mês`
+              : 'Adicione mais empresas para desbloquear descontos'}
           </p>
         </div>
 
@@ -174,13 +174,13 @@ export default function BillingPage() {
             <div className="w-10 h-10 bg-white/10 rounded-md flex items-center justify-center">
               <Receipt className="w-5 h-5 text-white" />
             </div>
-            <span className="text-sm font-medium text-gray-300">Monthly Total</span>
+            <span className="text-sm font-medium text-gray-300">Total mensal</span>
           </div>
           <p className="text-3xl font-bold">
             {formatCurrencyWithSymbol(billing.summary.total, billing.summary.currency)}
           </p>
           <p className="text-sm text-gray-400 mt-2">
-            After discounts
+            Após descontos
           </p>
         </div>
       </div>
@@ -192,8 +192,8 @@ export default function BillingPage() {
             <TrendingDown className="w-5 h-5 text-purple-600 dark:text-purple-400" />
           </div>
           <div>
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Volume Discounts</h2>
-            <p className="text-sm text-gray-500 dark:text-gray-400">Save more by managing multiple companies</p>
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Descontos por volume</h2>
+            <p className="text-sm text-gray-500 dark:text-gray-400">Poupe mais ao gerir várias empresas</p>
           </div>
         </div>
         <div className="p-6">
@@ -207,14 +207,14 @@ export default function BillingPage() {
                     : 'bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500'
                 }`}
               >
-                <div className="text-2xl font-bold text-gray-900 dark:text-white">{tier.discount}% off</div>
+                <div className="text-2xl font-bold text-gray-900 dark:text-white">{tier.discount}% desconto</div>
                 <div className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                  {tier.minCompanies}+ companies
+                  {tier.minCompanies}+ empresas
                 </div>
                 {billing.summary.companyCount >= tier.minCompanies && (
                   <div className="inline-flex items-center gap-1 text-xs text-green-700 dark:text-green-400 font-medium mt-2 bg-green-100 dark:bg-green-900/30 px-2 py-0.5 rounded-full">
                     <span className="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
-                    Active
+                    Ativo
                   </div>
                 )}
               </div>
@@ -230,8 +230,8 @@ export default function BillingPage() {
             <Building2 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
           </div>
           <div>
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Active Subscriptions</h2>
-            <p className="text-sm text-gray-500 dark:text-gray-400">{billing.lineItems.length} total subscriptions</p>
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Subscrições ativas</h2>
+            <p className="text-sm text-gray-500 dark:text-gray-400">{billing.lineItems.length} subscrições no total</p>
           </div>
         </div>
         <div className="divide-y divide-gray-100 dark:divide-gray-700">
@@ -255,7 +255,7 @@ export default function BillingPage() {
                         {item.tierName}
                         {item.status === 'trial' && (
                           <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-full">
-                            Free Plan
+                            Plano gratuito
                           </span>
                         )}
                       </div>
@@ -263,9 +263,9 @@ export default function BillingPage() {
                   </div>
                   <div className="text-right">
                     <div className="font-semibold text-gray-900 dark:text-white">
-                      {item.status === 'trial' ? 'Free' : formatCurrencyWithSymbol(item.priceMonthly, item.tierCurrency)}
+                      {item.status === 'trial' ? 'Grátis' : formatCurrencyWithSymbol(item.priceMonthly, item.tierCurrency)}
                     </div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400">/month</div>
+                    <div className="text-sm text-gray-500 dark:text-gray-400">/mês</div>
                   </div>
                 </div>
                 {/* Mini storage bars */}
@@ -310,11 +310,11 @@ export default function BillingPage() {
             <Clock className="w-6 h-6 text-blue-600 dark:text-blue-400" />
           </div>
           <div>
-            <h3 className="font-semibold text-gray-900 dark:text-white">Next Payment Due</h3>
+            <h3 className="font-semibold text-gray-900 dark:text-white">Próximo pagamento</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
               {billing.summary.total > 0
-                ? `${formatCurrencyWithSymbol(billing.summary.total, billing.summary.currency)} due at the start of your next billing period`
-                : 'No active paid subscriptions'}
+                ? `${formatCurrencyWithSymbol(billing.summary.total, billing.summary.currency)} a pagar no início do próximo período de faturação`
+                : 'Sem subscrições pagas ativas'}
             </p>
           </div>
         </div>
@@ -327,8 +327,8 @@ export default function BillingPage() {
             <Receipt className="w-5 h-5 text-amber-600 dark:text-amber-400" />
           </div>
           <div>
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Recent Invoices</h2>
-            <p className="text-sm text-gray-500 dark:text-gray-400">Your billing history</p>
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Faturas recentes</h2>
+            <p className="text-sm text-gray-500 dark:text-gray-400">O seu histórico de faturação</p>
           </div>
         </div>
         {billing.recentInvoices.length === 0 ? (
@@ -336,19 +336,19 @@ export default function BillingPage() {
             <div className="w-16 h-16 bg-gray-100 dark:bg-gray-700 rounded-2xl flex items-center justify-center mx-auto mb-4">
               <Receipt className="w-8 h-8 text-gray-300 dark:text-gray-600" />
             </div>
-            <p className="text-gray-500 dark:text-gray-400 font-medium">No invoices yet</p>
-            <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">Your invoices will appear here</p>
+            <p className="text-gray-500 dark:text-gray-400 font-medium">Ainda não há faturas</p>
+            <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">As suas faturas vão aparecer aqui</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
                 <tr className="bg-gray-50 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-700">
-                  <th className="text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider px-6 py-3">Invoice</th>
-                  <th className="text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider px-6 py-3">Period</th>
-                  <th className="text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider px-6 py-3">Amount</th>
-                  <th className="text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider px-6 py-3">Status</th>
-                  <th className="text-right text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider px-6 py-3">Actions</th>
+                  <th className="text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider px-6 py-3">Fatura</th>
+                  <th className="text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider px-6 py-3">Período</th>
+                  <th className="text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider px-6 py-3">Valor</th>
+                  <th className="text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider px-6 py-3">Estado</th>
+                  <th className="text-right text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider px-6 py-3">Ações</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
@@ -384,7 +384,7 @@ export default function BillingPage() {
                     <td className="px-6 py-4 text-right">
                       <button className="inline-flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
                         <Download className="w-4 h-4" />
-                        Download
+                        Descarregar
                       </button>
                     </td>
                   </tr>
