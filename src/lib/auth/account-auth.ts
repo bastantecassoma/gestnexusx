@@ -11,11 +11,13 @@ import { checkRateLimit, recordRateLimitAttempt, clearRateLimit, LOGIN_RATE_LIMI
 
 // Determine cookie domain based on environment
 const getCookieDomain = () => {
+  if (process.env.DESKTOP_MODE === 'true') return undefined
   if (process.env.NODE_ENV === 'production') {
     return '.retailsmarterp.com'
   }
   return undefined
 }
+const isSecureCookie = process.env.NODE_ENV === 'production' && process.env.DESKTOP_MODE !== 'true'
 
 export const {
   handlers: accountHandlers,
@@ -122,7 +124,7 @@ export const {
         httpOnly: true,
         sameSite: 'lax',
         path: '/',
-        secure: process.env.NODE_ENV === 'production',
+        secure: isSecureCookie,
         domain: getCookieDomain(),
       }
     },
@@ -132,7 +134,7 @@ export const {
         httpOnly: true,
         sameSite: 'lax',
         path: '/',
-        secure: process.env.NODE_ENV === 'production',
+        secure: isSecureCookie,
         domain: getCookieDomain(),
       }
     },
@@ -142,7 +144,7 @@ export const {
         httpOnly: true,
         sameSite: 'lax',
         path: '/',
-        secure: process.env.NODE_ENV === 'production',
+        secure: isSecureCookie,
         domain: getCookieDomain(),
       }
     },
@@ -152,7 +154,7 @@ export const {
         httpOnly: true,
         sameSite: 'lax',
         path: '/',
-        secure: process.env.NODE_ENV === 'production',
+        secure: isSecureCookie,
         domain: getCookieDomain(),
         maxAge: 60 * 15,
       }

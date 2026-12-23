@@ -49,7 +49,7 @@ export async function createAdminSession(superAdminId: string): Promise<string> 
   const cookieStore = await cookies()
   cookieStore.set(SESSION_COOKIE_NAME, sessionToken, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: process.env.NODE_ENV === 'production' && process.env.DESKTOP_MODE !== 'true',
     sameSite: 'lax',
     maxAge: SESSION_TIMEOUT_MS / 1000,
     path: '/',
@@ -143,7 +143,7 @@ export async function validateAdminSessionWithRefresh(): Promise<AdminSession | 
   // Refresh cookie
   cookieStore.set(SESSION_COOKIE_NAME, sessionToken, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: process.env.NODE_ENV === 'production' && process.env.DESKTOP_MODE !== 'true',
     sameSite: 'lax',
     maxAge: SESSION_TIMEOUT_MS / 1000,
     path: '/',

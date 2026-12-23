@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Retail Smart ERP',
-    short_name: 'RetailSmart',
-    description: 'Cloud-based Point of Sale System',
+    name: 'GestNexus - RetailSmart ERP',
+    short_name: 'GestNexus',
+    description: 'Sistema de Ponto de Venda e Gestão Empresarial para Angola (Kz, NIF, IVA)',
     start_url: '/account',
     display: 'standalone',
     background_color: '#ffffff',

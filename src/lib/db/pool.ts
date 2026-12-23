@@ -12,7 +12,7 @@ export function getSharedPool(): Pool {
     }
     pool = new Pool({
       connectionString: process.env.DATABASE_URL,
-      max: 20,
+      max: process.env.DESKTOP_MODE === 'true' ? 10 : 20,
       idleTimeoutMillis: 30000,
       connectionTimeoutMillis: 10000,
     })

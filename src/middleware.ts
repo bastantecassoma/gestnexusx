@@ -132,6 +132,17 @@ export async function middleware(request: NextRequest) {
     }
   }
 
+  // ==================== DESKTOP OFFLINE MODE ====================
+  // The Windows desktop app runs on 127.0.0.1 with a local database.
+  // Skip all domain/subdomain routing so no redirect to public SaaS domains occurs.
+  if (process.env.DESKTOP_MODE === 'true') {
+    const response = NextResponse.next()
+    const cMatch = /^\/c\/([^/]+)/.exec(pathname)
+    response.headers.set('x-pathname', pathname)
+    response.headers.set('x-tenant-slug', cMatch ? cMatch[1] : (process.env.DESKTOP_TENANT_SLUG || 'local'))
+    return response
+  }
+
   // ==================== SUBDOMAIN ROUTING ====================
   // Use BASE_DOMAIN env var directly (don't rely solely on NODE_ENV)
   const isRealDomain = BASE_DOMAIN && BASE_DOMAIN !== 'localhost'
@@ -295,6 +306,7 @@ export async function middleware(request: NextRequest) {
   // 4. RAILWAY URL / LOCALHOST (Development)
   const isRailwayUrl = normalizedHostname.includes('.railway.app')
   const isLocalhost = normalizedHostname === 'localhost' || normalizedHostname.startsWith('localhost:')
+    || normalizedHostname === '127.0.0.1' || normalizedHostname === '::1'
 
   if (isRailwayUrl) {
     // In production, redirect Railway URL to the main app domain

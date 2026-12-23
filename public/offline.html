@@ -1,0 +1,26 @@
+﻿<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GestNexus - Sem ligação</title>
+  <style>
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0b1220;color:#e5e7eb;display:flex;min-height:100vh;align-items:center;justify-content:center}
+    .card{max-width:560px;padding:32px;border:1px solid #22304d;border-radius:16px;background:#111a2e;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+    h1{margin:0 0 8px;font-size:24px;color:#fff}
+    p{line-height:1.6;color:#cbd5e1}
+    .muted{color:#94a3b8;font-size:14px}
+    button{margin-top:16px;background:#10b981;color:#062016;border:0;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer}
+    button:hover{filter:brightness(1.05)}
+    code{background:#0b1220;padding:2px 6px;border-radius:6px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Não foi possível ligar ao servidor local</h1>
+    <p>O GestNexus (versão desktop) precisa do servidor local para abrir. Isto normalmente acontece quando a base de dados não está acessível ou falta configuração.</p>
+    <p class="muted">Verifique o ficheiro <code>.env</code> (DATABASE_URL e NEXTAUTH_SECRET). Para uso offline total, use uma base de dados local.</p>
+    <button onclick="location.href='http://localhost:3210'">Tentar novamente</button>
+  </div>
+</body>
+</html>

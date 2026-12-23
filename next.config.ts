@@ -1,9 +1,22 @@
 import type { NextConfig } from "next";
 import packageJson from './package.json';
 
+const isDesktop = process.env.DESKTOP_MODE === 'true'
+
 const nextConfig: NextConfig = {
+  turbopack: {
+    root: process.cwd(),
+  },
   env: {
     APP_VERSION: packageJson.version,
+    ...(isDesktop
+      ? {
+          DESKTOP_MODE: 'true',
+          NEXT_PUBLIC_BASE_DOMAIN: '127.0.0.1:3210',
+          NEXT_PUBLIC_LANDING_DOMAIN: '127.0.0.1:3210',
+          NEXT_PUBLIC_APP_DOMAIN: '127.0.0.1:3210',
+        }
+      : {}),
   },
   // Restrict image optimization to known domains
   images: {

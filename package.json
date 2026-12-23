@@ -36,7 +36,10 @@
     "test:e2e:workflows": "npx playwright test --project=workflows",
     "test:e2e:ui-workflows": "npx playwright test --project=ui-workflows",
     "ci": "npm run lint && npm run validate:migrations && npm run build",
-    "postinstall": "patch-package && node scripts/patch-next-app-route-context.js"
+    "postinstall": "patch-package && node scripts/patch-next-app-route-context.js",
+    "desktop:dev": "node scripts/build-server.mjs && set DESKTOP_MODE=true&& electron .",
+    "desktop:build": "node scripts/desktop-build.mjs",
+    "desktop:pack": "node scripts/desktop-build.mjs --dir"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.990.0",
@@ -76,6 +79,8 @@
     "esbuild": ">=0.25.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-socket": "^0.3.5",
     "@playwright/test": "^1.58.2",
     "@tailwindcss/postcss": "^4",
     "@testing-library/dom": "^10.4.1",
@@ -93,6 +98,8 @@
     "@types/uuid": "^10.0.0",
     "@types/ws": "^8.18.1",
     "drizzle-kit": "^0.31.8",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "eslint": "^9",
     "eslint-config-next": "16.1.4",
     "tailwindcss": "^4",
@@ -101,5 +108,70 @@
   },
   "engines": {
     "node": ">=20"
-  }
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.gestnexus.desktop",
+    "productName": "GestNexus",
+    "asar": false,
+    "directories": {
+      "output": "dist-electron",
+      "buildResources": "public/icons"
+    },
+    "files": [
+      "electron/**/*",
+      "server.js",
+      "package.json",
+      "next.config.*",
+      "drizzle.config.*",
+      ".next/**/*",
+      "!.next/dev/**",
+      "!.next/cache/**",
+      "!.next/types/**",
+      "!**/*.map",
+      "public/**/*",
+      "drizzle/**/*",
+      "scripts/**/*",
+      ".env.example",
+      "node_modules/@electric-sql/**/*",
+      "node_modules/bcryptjs/**/*",
+      "node_modules/dotenv/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": ".env.example",
+        "to": ".env.example"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/icons/icon.ico",
+      "artifactName": "GestNexus-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GestNexus"
+    },
+    "portable": {
+      "artifactName": "GestNexus-Portable-${version}.${ext}"
+    }
+  },
+  "description": "GestNexus - ERP e Ponto de Venda para Angola (Desktop e Web)",
+  "author": "GestNexus"
 }

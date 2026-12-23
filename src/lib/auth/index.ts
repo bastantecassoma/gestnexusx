@@ -39,11 +39,14 @@ async function clearLoginRateLimit(email: string): Promise<void> {
 
 // Determine cookie domain based on environment
 const getCookieDomain = () => {
+  // Desktop offline mode runs on 127.0.0.1 - never bind cookies to the public domain
+  if (process.env.DESKTOP_MODE === 'true') return undefined
   if (process.env.NODE_ENV === 'production') {
     return '.retailsmarterp.com' // Share cookies across all subdomains
   }
   return undefined // Local development: no domain restriction
 }
+const isSecureCookie = process.env.NODE_ENV === 'production' && process.env.DESKTOP_MODE !== 'true'
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   trustHost: true,
@@ -326,7 +329,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         httpOnly: true,
         sameSite: 'lax',
         path: '/',
-        secure: process.env.NODE_ENV === 'production',
+        secure: isSecureCookie,
         domain: getCookieDomain(),
       }
     },
@@ -336,7 +339,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         httpOnly: true,
         sameSite: 'lax',
         path: '/',
-        secure: process.env.NODE_ENV === 'production',
+        secure: isSecureCookie,
         domain: getCookieDomain(),
       }
     },
@@ -346,7 +349,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         httpOnly: true,
         sameSite: 'lax',
         path: '/',
-        secure: process.env.NODE_ENV === 'production',
+        secure: isSecureCookie,
         domain: getCookieDomain(),
       }
     },
@@ -356,7 +359,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         httpOnly: true,
         sameSite: 'lax',
         path: '/',
-        secure: process.env.NODE_ENV === 'production',
+        secure: isSecureCookie,
         domain: getCookieDomain(),
         maxAge: 60 * 15,
       }

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GestNexus - A iniciar</title>
+  <style>
+    body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#0b1220;color:#e5e7eb;display:flex;min-height:100vh;align-items:center;justify-content:center}
+    .card{text-align:center;max-width:480px;padding:40px}
+    .logo{width:72px;height:72px;border-radius:18px;background:linear-gradient(135deg,#10b981,#1e3a8a);display:inline-flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;color:#fff;margin-bottom:20px}
+    h1{margin:0 0 10px;font-size:26px;color:#fff}
+    p{margin:0;color:#94a3b8;line-height:1.6}
+    .bar{height:4px;width:220px;margin:26px auto 0;border-radius:4px;background:#1e293b;overflow:hidden}
+    .bar::after{content:'';display:block;height:100%;width:40%;background:#10b981;animation:slide 1.2s ease-in-out infinite}
+    @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">G</div>
+    <h1>GestNexus</h1>
+    <p>A preparar a base de dados local e o servidor...<br />Primeiro arranque pode demorar alguns segundos.</p>
+    <div class="bar"></div>
+  </div>
+</body>
+</html>

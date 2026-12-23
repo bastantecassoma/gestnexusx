@@ -16,7 +16,7 @@ if (!process.env.NEXTAUTH_URL && process.env.RAILWAY_PUBLIC_URL) {
 }
 
 if (!process.env.NEXTAUTH_SECRET) {
-  if (process.env.NODE_ENV === 'production') {
+  if (process.env.NODE_ENV === 'production' && process.env.DESKTOP_MODE !== 'true') {
     console.error('[Server] FATAL: NEXTAUTH_SECRET is required in production')
     process.exit(1)
   }
@@ -27,7 +27,8 @@ if (!process.env.NEXTAUTH_SECRET) {
 
 if (!process.env.DATABASE_URL) {
   console.error('[Server] ERROR: DATABASE_URL is required')
-  process.exit(1)
+  if (process.env.DESKTOP_MODE !== 'true') process.exit(1)
+  else console.error('[Server] DESKTOP_MODE: a continuar sem DATABASE_URL (configure no .env)')
 }
 
 // Global Node handlers: log uncaught errors to AI error logger, then exit (uncaughtException) or continue (unhandledRejection)
@@ -45,7 +46,7 @@ process.on('unhandledRejection', (reason: unknown) => {
 const dev = process.env.NODE_ENV !== 'production'
 // Use 0.0.0.0 to listen on all interfaces (localhost + network)
 // Avoid using HOSTNAME env var on Windows as it resolves to computer name
-const hostname = '0.0.0.0'
+const hostname = process.env.DESKTOP_MODE === 'true' ? '127.0.0.1' : '0.0.0.0'
 const port = parseInt(process.env.PORT || '3000', 10)
 
 const app = next({ dev, hostname, port })
